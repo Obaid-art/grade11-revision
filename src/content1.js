@@ -3,10 +3,10 @@ const PARA=x=>(x-2)*(x-2)-5;
 sec('cp','S1','Checkpoint 1 sheet','Functions and graphs, equations, linear models, inequalities, systems',[
 
 Q(1,'Which codomain makes this function onto? Explain your choice.',[
- ['"onto means:" ~ "codomain" = "range"','Onto means every number in the codomain is reached by the graph. So the codomain has to be exactly the range.'],
+ ['"onto means:" ~ "codomain" = "range"','Onto means every number in the codomain is reached by the graph. So the codomain must be the same as the range.'],
  ['','Find the range by looking at the heights the graph reaches. Its two highest points are at `y = 4`.'],
- ['"range:" ~ y ≤ 4','Both ends go down without stopping, so every height below 4 is reached too.'],
- ['','B and C contain heights above 4, which the graph never reaches. D leaves out the heights between 0 and 4, which the graph does reach.'],
+ ['"range:" ~ y ≤ 4','Both ends keep going down forever, so every height below 4 is reached too.'],
+ ['','B and C have heights above 4 in them, and the graph never reaches those. D does not have the heights between 0 and 4, and the graph does reach those.'],
 ],{opts:['A: all real `y` with `y ≤ 4`','B: all real `y` with `y ≥ 4`','C: all real numbers','D: all real `y` with `y ≤ 0`'],
  ans:'*A.* The range is `y ≤ 4`, and a function is onto when the codomain equals the range.',
  viz:{g:[-3,3,-6,6],tick:[1,2],alt:'A curve with two peaks at height 4 and both ends going down',items:[
@@ -15,11 +15,11 @@ Q(1,'Which codomain makes this function onto? Explain your choice.',[
   {yr:[-Infinity,4],c:'g',at:3}]}}),
 
 Q(2,'Give the domain and the range of this graph in interval notation. Why is the lowest y-value included?',[
- ['"Domain:" ~ (−∞, ∞)','Domain means the x-values the graph uses. The graph keeps going left and right without end, so every x is used.'],
- ['','Range means the y-values the graph reaches. The lowest point is the vertex `(2, −5)`.'],
- ['"Range:" ~ [−5, ∞)','From `−5` the graph goes up without end.'],
+ ['"Domain:" ~ (−∞, ∞)','Domain means the x-values the graph uses. The graph keeps going left and right forever, so every x is used.'],
+ ['','Range means the y-values the graph reaches. The lowest point of the graph is `(2, −5)`. It is called the vertex.'],
+ ['"Range:" ~ [−5, ∞)','From `−5` the graph keeps going up forever.'],
  ['f(2) = −5','`−5` gets a square bracket because the graph really reaches that height, at the point `(2, −5)`. Infinity is never reached, so it always gets a round bracket.'],
-],{ans:'Domain `(−∞, ∞)`. Range `[−5, ∞)`. The value `−5` is included because the vertex `(2, −5)` is a point on the graph.',
+],{ans:'Domain `(−∞, ∞)`. Range `[−5, ∞)`. `−5` is included because the lowest point `(2, −5)` is on the graph.',
  viz:{g:[-3,6.6,-7,10.6],tick:[1,2],lab:[2,2],alt:'A parabola opening upward with its lowest point at (2, −5)',items:[
   {f:PARA,c:'b'},{p:[2,-5],c:'b',t:'(2, −5)',d:'s'},
   {xr:[-Infinity,Infinity],c:'o',at:1,to:2},
@@ -27,8 +27,8 @@ Q(2,'Give the domain and the range of this graph in interval notation. Why is th
   {yr:[-5,Infinity],c:'g',at:3}]}}),
 
 Q(3,'Use the parabola from Question 2. Complete both statements and say what each means: as `x → −∞`, `f(x) → ?` and as `x → ∞`, `f(x) → ?`',[
- ['"As" x → −∞, ~ f(x) → ∞','Follow the graph far to the left. It climbs higher and higher, so `f(x)` grows without end.'],
- ['"As" x → ∞, ~ f(x) → ∞','Follow it far to the right. It climbs there too.'],
+ ['"As" x → −∞, ~ f(x) → ∞','Follow the graph far to the left. It goes higher and higher, so `f(x)` gets bigger and bigger.'],
+ ['"As" x → ∞, ~ f(x) → ∞','Follow it far to the right. It goes higher and higher there too.'],
  ['','Meaning: when x is a very large negative number or a very large positive number, `f(x)` is a very large positive number. Both ends of the graph point up.'],
 ],{ans:'Both blanks are `∞`. Both ends of the parabola go up.',
  viz:{g:[-3,6.6,-7,10.6],tick:[1,2],lab:[2,2],alt:'The same parabola with arrows showing both ends going up',items:[
@@ -36,8 +36,8 @@ Q(3,'Use the parabola from Question 2. Complete both statements and say what eac
   {ar:[[-1.55,4.6],[-2.2,8.6]],c:'o',at:1},{ar:[[5.55,4.6],[6.2,8.6]],c:'o',at:2}]}}),
 
 Q(4,'A linear function has y-intercept `(0, −40)`, is positive exactly when `x < −20`, and decreases for all real x. Sketch it. Mark both intercepts and show the direction at each end.',[
- ['','Plot the y-intercept `(0, −40)`.'],
- ['','“Positive exactly when `x < −20`” means the line is above the x-axis to the left of `−20` and below it to the right. So it crosses the x-axis at `(−20, 0)`.'],
+ ['','Mark the y-intercept `(0, −40)` on the grid.'],
+ ['','“Positive exactly when `x < −20`” means the line is above the x-axis on the left of `−20` and below the x-axis on the right of it. So it crosses the x-axis at `(−20, 0)`.'],
  ['m = @f{−40 − 0}{0 − (−20)} = @f{−40}{20} = −2','Two points are enough for a straight line. Join them. The slope is the change in y divided by the change in x.'],
  ['y = −2x − 40','Slope `−2` and y-intercept `−40` give the equation. The slope is negative, so the line goes down from left to right. It decreases for all x.'],
  ['','Ends: on the left the line keeps going up, on the right it keeps going down. Check with the corner of the grid: `x = −30` gives `y = 20`.'],
@@ -58,7 +58,7 @@ Q(5,'Tank A holds 850 litres less than twice the capacity of Tank B. Tank A hold
 
 Q(6,'Solve the equation, then check by substituting into the original.',[
  ['#b{(2x − 45)} + #o{(9 − x)} = #g{−15}','Both brackets have a third in front. Multiply every term by 3 to clear the fractions. The right side becomes `−5 × 3 = −15`.'],
- ['x − 36 = −15','Collect like terms: `2x − x = x` and `−45 + 9 = −36`.'],
+ ['x − 36 = −15','Put like terms together: `2x − x = x` and `−45 + 9 = −36`.'],
  ['x = 21','Add 36 to both sides.'],
  ['!@f{1}{3}(42 − 45) + @f{1}{3}(9 − 21) = −1 + (−4) = −5 ✓','Check: put 21 into the original equation. `2 × 21 = 42`. A third of `−3` is `−1`, and a third of `−12` is `−4`.'],
 ],{start:'@f{1}{3}#b{(2x − 45)} + @f{1}{3}#o{(9 − x)} = #g{−5}',ans:'`x = 21`'}),
@@ -107,9 +107,9 @@ Q(10,'A student makes 40 bracelets and necklaces altogether. Each bracelet takes
 sec('t1','1','The imaginary unit and complex numbers','Square roots of negative numbers, the form a + bi',[
 idea('Square roots of negative numbers',[
  ['3^2 = 9, ~ (−3)^2 = 9','Square any real number and the answer is never negative. So no real number is the square root of `−9`.'],
- ['i^2 = −1, ~ i = @s{−1}','A new number was defined to fix this. It is called `i`, and its square is `−1`.'],
+ ['i^2 = −1, ~ i = @s{−1}','So mathematicians made a new number. It is called `i`, and its square is `−1`.'],
  ['!@s{−25} = #r{i}@s{25} = 5#r{i}','To take the root of a negative number, the minus sign comes out as `i`. Then take the root as usual.'],
- ['!@s{−12} = i@s{#b{4} × 3} = #b{2}@s{3} i','If the number is not a perfect square, split off the biggest square inside it. Here `12 = 4 × 3` and `@s{4} = 2`.'],
+ ['!@s{−12} = i@s{#b{4} × 3} = #b{2}@s{3} i','Sometimes the root is not a whole number. Then take out the biggest square number inside it. Here `12 = 4 × 3` and `@s{4} = 2`.'],
  ['!#b{6} #o{− 2}i','A complex number `a + bi` has a real part `a` and an imaginary part `b`. In this one the real part is 6 and the imaginary part is `−2`.'],
 ]),
 Q(1,'Write in the form `a + bi`: (a) `@s{−64}` (b) `5 − @s{−18}`',[
@@ -146,7 +146,7 @@ Q(6,'Write `8 + @s{−32}` in the form `a + bi`.',[
 
 sec('t2','2','Adding and subtracting complex numbers','Real parts together, i parts together',[
 idea('Add the real parts together and the `i` parts together',[
- ['(#b{3} + #o{2i}) + (#b{1} − #o{4i})','Treat `i` like a letter. Blue numbers are real parts. Orange terms are the `i` parts.'],
+ ['(#b{3} + #o{2i}) + (#b{1} − #o{4i})','Work with `i` the same way you work with x. Blue numbers are real parts. Orange terms are the `i` parts.'],
  ['#b{(3 + 1)} + #o{(2i − 4i)}','Put the real parts together and the `i` parts together.'],
  ['#b{4} #o{− 2i}','`3 + 1 = 4` and `2i − 4i = −2i`.'],
  ['!(3 + 2i) − (1 − 4i) = 3 + 2i #r{− 1 + 4i} = 2 + 6i','Subtracting: the minus sign changes both signs in the second bracket. `+1` becomes `−1` and `−4i` becomes `+4i`. Then add as before.'],
@@ -162,7 +162,7 @@ Q(2,'Subtract.',[
 ],{start:'(7 − i) − #r{(−2 + 4i)}',ans:'`9 − 5i`'}),
 Q(3,'Add.',[
  ['#b{(6 − 6)} + #o{(−4i + 9i)}','Real parts together, `i` parts together.'],
- ['#b{0} + #o{5i} = 5i','The real parts cancel. Only the imaginary part is left.'],
+ ['#b{0} + #o{5i} = 5i','The real parts add to 0. Only the imaginary part is left.'],
 ],{start:'(#b{6} − #o{4i}) + (#b{−6} + #o{9i})',ans:'`5i`'}),
 Q(4,'Subtract.',[
  ['2 + 5i #r{− 7 + 3i}','The minus changes both signs in the second bracket.'],
@@ -171,13 +171,13 @@ Q(4,'Subtract.',[
 ],{start:'(2 + 5i) − #r{(7 − 3i)}',ans:'`−5 + 8i`'}),
 ]);
 
-sec('t3','3','Multiplying complex numbers and powers of i','The four-step cycle of i, multiplying brackets, conjugates',[
+sec('t3','3','Multiplying complex numbers and powers of i','The four values that repeat, multiplying brackets, conjugates',[
 idea('Powers of `i` repeat every 4',[
  ['i^1 = i','Start at 1 and multiply by `i`. On the wheel, each multiplication by `i` is one quarter turn.'],
- ['i^2 = −1','Multiply by `i` again. This is the definition of `i`.'],
+ ['i^2 = −1','Multiply by `i` again. `i × i = −1`. That is what `i` means.'],
  ['i^3 = i^2 · i = −i','And again.'],
  ['i^4 = i^2 · i^2 = (−1)(−1) = 1','Four steps bring you back to 1. After this the same four answers repeat.'],
- ['i^27: ~ 27 = 4 × 6 + 3','So only the remainder matters. Divide the exponent by 4. Here that is 6 full turns with 3 left over.'],
+ ['i^27: ~ 27 = 4 × 6 + 3','So you only need the remainder. Divide the exponent by 4. Here that is 6 full turns with 3 left over.'],
  ['i^27 = i^3 = −i','The 6 full turns change nothing. Take the 3 remaining steps.'],
 ],{viz:{wheel:{pos:[0,1,2,3,4,4,7]}}}),
 idea('Multiply every part by every part, then replace `i^2` by `−1`',[
@@ -186,7 +186,7 @@ idea('Multiply every part by every part, then replace `i^2` by `−1`',[
  ['8 #o{− 2i + 12i} #r{− 3i^2}','Add the four cells.'],
  ['8 #o{+ 10i} #r{+ 3}','`i^2 = −1`, so `−3i^2` becomes `+3`. And `−2i + 12i = 10i`.'],
  ['11 + 10i','Add the real numbers: `8 + 3 = 11`.'],
- ['!(3 + 2i)(3 − 2i) = 9 #o{− 6i + 6i} − 4i^2 = 9 + 4 = 13','Conjugates are the same numbers with the opposite sign in the middle. The `i` terms cancel, so the answer is real. The shortcut is `(a + bi)(a − bi) = a^2 + b^2`.'],
+ ['!(3 + 2i)(3 − 2i) = 9 #o{− 6i + 6i} − 4i^2 = 9 + 4 = 13','Conjugates are the same numbers with the opposite sign in the middle. The two `i` terms add to 0, so the answer is a real number. The quick way is `(a + bi)(a − bi) = a^2 + b^2`.'],
 ],{h:'Idea 2',start:'(2 + 3i)(4 − i)',viz:{box:{top:['4','−i'],side:['2','3i'],cells:[['8','−2i'],['12i','−3i^2']],c:[['k','o'],['o','r']],at:[[2,2],[2,2]]}}}),
 Q(1,'Multiply.',[
  ['10 #o{+ 15i − 2i} #r{− 3i^2}','Multiply every part by every part: `5 × 2`, `5 × 3i`, `−i × 2`, `−i × 3i`.'],
@@ -195,13 +195,13 @@ Q(1,'Multiply.',[
 ],{start:'(5 − i)(2 + 3i)',ans:'`13 + 13i`',viz:{box:{top:['2','3i'],side:['5','−i'],cells:[['10','15i'],['−2i','−3i^2']],c:[['k','o'],['o','r']],at:[[1,1],[1,1]]}}}),
 Q(2,'(a) Simplify `i^58`. (b) Multiply `(6 + i)(6 − i)`.',[
  ['58 = 4 × 14 + 2','(a) Divide the exponent by 4. That is 14 full turns with remainder 2.'],
- ['i^58 = i^2 = −1','Only the remainder matters.'],
- ['!(6 + i)(6 − i) = 36 #o{− 6i + 6i} − i^2','(b) These are conjugates. The `i` terms cancel.'],
- ['36 − (−1) = 37','`i^2 = −1`, so `−i^2 = +1`. Shortcut: `6^2 + 1^2 = 37`.'],
+ ['i^58 = i^2 = −1','You only need the remainder.'],
+ ['!(6 + i)(6 − i) = 36 #o{− 6i + 6i} − i^2','(b) These are conjugates. The two `i` terms add to 0.'],
+ ['36 − (−1) = 37','`i^2 = −1`, so `−i^2 = +1`. The quick way: `6^2 + 1^2 = 37`.'],
 ],{ans:'(a) `−1` (b) 37',viz:{wheel:{pos:[0,0,2]}}}),
 Q(3,'Simplify `i^39`.',[
  ['39 = 4 × 9 + 3','Divide the exponent by 4. That is 9 full turns with remainder 3.'],
- ['i^39 = i^3 = −i','Only the remainder matters. Three quarter turns land on `−i`.'],
+ ['i^39 = i^3 = −i','You only need the remainder. Three quarter turns stop at `−i`.'],
 ],{ans:'`−i`',viz:{wheel:{pos:[0,0,3]}}}),
 Q(4,'Multiply.',[
  ['3 #o{+ 12i − 2i} #r{− 8i^2}','Multiply every part by every part: `3 × 1`, `3 × 4i`, `−2i × 1`, `−2i × 4i`.'],
@@ -209,8 +209,8 @@ Q(4,'Multiply.',[
  ['11 + 10i','`3 + 8 = 11`.'],
 ],{start:'(3 − 2i)(1 + 4i)',ans:'`11 + 10i`',viz:{box:{top:['1','4i'],side:['3','−2i'],cells:[['3','12i'],['−2i','−8i^2']],c:[['k','o'],['o','r']],at:[[1,1],[1,1]]}}}),
 Q(5,'Multiply.',[
- ['49 #o{− 7i + 7i} − i^2','These are conjugates. The two `i` terms cancel.'],
- ['49 + 1 = 50','`−i^2 = +1`. Shortcut: `7^2 + 1^2 = 50`.'],
+ ['49 #o{− 7i + 7i} − i^2','These are conjugates. The two `i` terms add to 0.'],
+ ['49 + 1 = 50','`−i^2 = +1`. The quick way: `7^2 + 1^2 = 50`.'],
 ],{start:'(7 + i)(7 − i)',ans:'50'}),
 Q(6,'Expand `(1 + i)^2`.',[
  ['(1 + i)(1 + i)','Squaring means multiplying the bracket by itself.'],
@@ -223,22 +223,22 @@ Q(6,'Expand `(1 + i)^2`.',[
 sec('t4','4','Real and complex zeros of polynomials','Factor, then set each factor to zero',[
 idea('A zero is an x-value that makes the polynomial equal 0',[
  ['x^2 − 9 = 0 ~ "gives" ~ x = 3, −3','On a graph, real zeros are where the curve meets the x-axis. The blue curve `y = x^2 − 9` meets it at 3 and `−3`.'],
- ['x^2 + 9 = 0 ~ "gives" ~ x = 3i, −3i','The orange curve `y = x^2 + 9` never reaches the x-axis, because `x^2` is never negative. Its zeros are complex. They exist, but they are not on the graph.'],
+ ['x^2 + 9 = 0 ~ "gives" ~ x = 3i, −3i','The orange curve `y = x^2 + 9` never reaches the x-axis, because `x^2` is never negative. Its zeros are complex numbers. They are still zeros, but you cannot see them on the graph.'],
  ['!x^3 + 4x = x(x^2 + 4) = 0','Method: factor first. Here x is in both terms, so take it out.'],
  ['x = 0 ~ "or" ~ x^2 = −4','A product is 0 only when one of its factors is 0. So set each factor equal to 0.'],
- ['x = 0, ~ 2i, ~ −2i','`x^2 = −4` gives `x = ±2i`. The polynomial has degree 3, and it has 3 zeros. A polynomial of degree n always has n zeros when you count complex and repeated ones.'],
+ ['x = 0, ~ 2i, ~ −2i','`x^2 = −4` gives `x = ±2i`. The polynomial has degree 3, and it has 3 zeros. A polynomial of degree n always has n zeros, when you also count complex zeros and zeros that repeat.'],
 ],{viz:{g:[-5,5,-12,20],tick:[1,4],alt:'Two parabolas: one crosses the x-axis at −3 and 3, the other stays above the axis',items:[
   {f:x=>x*x-9,c:'b'},{p:[-3,0],c:'b'},{p:[3,0],c:'b'},{tx:[0.4,-11.2],s:'y = x² − 9',c:'b'},
   {f:x=>x*x+9,c:'o',at:2},{tx:[0.4,5.6],s:'y = x² + 9',c:'o',at:2}]}}),
 Q(1,'Find all zeros.',[
  ['#b{x^2(x − 2)} + #o{9(x − 2)} = 0','Group in pairs. Take `x^2` out of the first pair and 9 out of the second.'],
- ['(x − 2)(x^2 + 9) = 0','Both parts now contain `(x − 2)`. Take it out.'],
+ ['(x − 2)(x^2 + 9) = 0','Both parts now have `(x − 2)` in them. Take it out.'],
  ['x = 2 ~ "or" ~ x^2 = −9','Set each factor equal to 0.'],
  ['x = 2, ~ 3i, ~ −3i','`x^2 = −9` gives `x = ±3i`.'],
 ],{start:'#b{x^3 − 2x^2} #o{+ 9x − 18} = 0',ans:'`2`, `3i` and `−3i`'}),
 Q(2,'Find all zeros.',[
  ['#b{x^2(x + 1)} + #o{36(x + 1)} = 0','Group in pairs. Take `x^2` out of the first pair and 36 out of the second.'],
- ['(x + 1)(x^2 + 36) = 0','Both parts contain `(x + 1)`. Take it out.'],
+ ['(x + 1)(x^2 + 36) = 0','Both parts have `(x + 1)` in them. Take it out.'],
  ['x = −1 ~ "or" ~ x^2 = −36','Set each factor equal to 0.'],
  ['x = −1, ~ 6i, ~ −6i','`x^2 = −36` gives `x = ±6i`.'],
 ],{start:'#b{x^3 + x^2} #o{+ 36x + 36} = 0',ans:'`−1`, `6i` and `−6i`'}),
@@ -249,7 +249,7 @@ Q(3,'Find all zeros.',[
 ],{start:'x^3 + 9x = 0',ans:'`0`, `3i` and `−3i`'}),
 Q(4,'Find all zeros.',[
  ['#b{x^2(x − 5)} + #o{4(x − 5)} = 0','Group in pairs. Take `x^2` out of the first pair and 4 out of the second.'],
- ['(x − 5)(x^2 + 4) = 0','Both parts contain `(x − 5)`. Take it out.'],
+ ['(x − 5)(x^2 + 4) = 0','Both parts have `(x − 5)` in them. Take it out.'],
  ['x = 5 ~ "or" ~ x^2 = −4','Set each factor equal to 0.'],
  ['x = 5, ~ 2i, ~ −2i','`x^2 = −4` gives `x = ±2i`.'],
 ],{start:'#b{x^3 − 5x^2} #o{+ 4x − 20} = 0',ans:'`5`, `2i` and `−2i`'}),
@@ -299,7 +299,7 @@ Q(5,'Write in standard form. State the degree and the leading coefficient.',[
  ['"degree" 5, ~ "leading coefficient" −5','The biggest power is 5. The number in front of it is `−5`, and the sign is part of it.'],
 ],{start:'#b{2x} #o{− 5x^5} #g{+ x^2}',ans:'`−5x^5 + x^2 + 2x`, degree 5, leading coefficient `−5`. It is a quintic trinomial.'}),
 Q(6,'Is `@f{x + 1}{x}` a polynomial? Explain.',[
- ['@f{x + 1}{x} = @f{x}{x} + @f{1}{x} = 1 + @f{1}{x}','Split the fraction into two parts.'],
+ ['@f{x + 1}{x} = @f{x}{x} + @f{1}{x} = 1 + @f{1}{x}','Write the fraction as two fractions.'],
  ['@f{1}{x} = x^{−1}','There is still an x in a denominator. That is a power of `−1`.'],
 ],{ans:'No. It equals `1 + @f{1}{x}`, which has x in the denominator.'}),
 ]);
@@ -310,7 +310,7 @@ idea('Combine like terms. Multiply every term by every term.',[
  ['3x^2 + 2x − 5 #r{− x^2 + 4x − 1}','When you subtract, every sign in the second bracket changes.'],
  ['2x^2 + 6x − 6','`3x^2 − x^2 = 2x^2`, then `2x + 4x = 6x`, then `−5 − 1 = −6`.'],
  ['!(x + 2)(x^2 − 3x + 4)','To multiply, every term of one bracket multiplies every term of the other. A box keeps the six products in order.'],
- ['x^3 #o{− 3x^2 + 2x^2} #g{+ 4x − 6x} + 8','Like terms sit on the diagonals of the box. They have the same colour.'],
+ ['x^3 #o{− 3x^2 + 2x^2} #g{+ 4x − 6x} + 8','Like terms have the same colour in the box.'],
  ['x^3 #o{− x^2} #g{− 2x} + 8','Add each pair of like terms.'],
 ],{viz:{box:{top:['x^2','−3x','4'],side:['x','2'],cells:[['x^3','−3x^2','4x'],['2x^2','−6x','8']],c:[['k','o','g'],['o','g','k']],at:[[4,4,4],[4,4,4]]}}}),
 Q(1,'Subtract.',[
@@ -324,7 +324,7 @@ Q(2,'Multiply.',[
  ['3x^3 #o{+ 10x^2} #g{− 3x} + 20','Add each pair of like terms.'],
 ],{start:'(x + 4)(3x^2 − 2x + 5)',ans:'`3x^3 + 10x^2 − 3x + 20`',viz:{box:{top:['3x^2','−2x','5'],side:['x','4'],cells:[['3x^3','−2x^2','5x'],['12x^2','−8x','20']],c:[['k','o','g'],['o','g','k']],at:[[1,1,1],[1,1,1]]}}}),
 Q(3,'Add.',[
- ['#b{(3x^3 + x^3)} + 4x^2 − x + #g{(2 − 6)}','Put like terms together. Only the `x^3` terms and the plain numbers have partners.'],
+ ['#b{(3x^3 + x^3)} + 4x^2 − x + #g{(2 − 6)}','Put like terms together. Only the `x^3` terms and the numbers without x can be added together.'],
  ['#b{4x^3} + 4x^2 − x #g{− 4}','Add each group.'],
 ],{start:'(#b{3x^3} − x + #g{2}) + (#b{x^3} + 4x^2 #g{− 6})',ans:'`4x^3 + 4x^2 − x − 4`'}),
 Q(4,'Subtract.',[
@@ -360,12 +360,12 @@ Q(1,'The amount of medicine in the blood is `A = 500(0.9)^t` after t hours. Inte
 Q(2,'Rewrite `x^4 − 16` as a product of factors.',[
  ['(x^2)^2 − 4^2','`x^4` is `x^2` squared and 16 is 4 squared.'],
  ['(x^2 − 4)(x^2 + 4)','Difference of two squares: `a^2 − b^2 = (a − b)(a + b)`.'],
- ['(x − 2)(x + 2)(x^2 + 4)','`x^2 − 4` is again a difference of two squares. `x^2 + 4` is a sum, so it cannot be factored with real numbers.'],
+ ['(x − 2)(x + 2)(x^2 + 4)','`x^2 − 4` is again a difference of two squares. `x^2 + 4` is a sum, so it stays as it is.'],
 ],{ans:'`(x − 2)(x + 2)(x^2 + 4)`'}),
 Q(3,'`B = 300(1.08)^t` gives a balance after t years. Interpret 300 and 1.08.',[
  ['B = #b{300}(#o{1.08})^t','300 is the balance at the start, when `t = 0`.'],
  ['#o{1.08} = 1 + 0.08','The factor is above 1, so this is growth. The balance is multiplied by 1.08 every year.'],
- ['','Gaining 0.08 of the amount means gaining 8%. The balance grows by 8% each year.'],
+ ['','Adding 0.08 of the amount means adding 8%. The balance grows by 8% each year.'],
 ],{ans:'300 is the starting balance. 1.08 is a growth factor: the balance grows by 8% each year.',
  viz:{bars:{vals:[300,324,349.92],t:['start','1 year','2 years'],mult:'× 1.08',at:[1,2,2]}}}),
 Q(4,'Rewrite `x^4 − 625` as a product of factors.',[

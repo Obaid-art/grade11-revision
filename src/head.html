@@ -22,7 +22,7 @@
 
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--f-text);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.5 var(--f-text);-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #app{height:100%;display:flex;flex-direction:column}
@@ -46,6 +46,25 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink)}
 .dot.f{background:var(--ink)}
 body.athome #chips,body.athome #nav,body.athome #homeb{display:none}
+
+#qlab{display:none}
+/* film mode: one screen fills one 16:9 slide */
+body.film #chips,body.film #nav,body.film #homeb{display:none}
+body.film .gut{padding-left:40px;padding-right:40px}
+body.film #bar{padding-block:11px}
+body.film .barin{max-width:none;justify-content:space-between}
+body.film #where{font-size:21px}
+body.film #qlab{display:block;font:700 21px/1.25 var(--f-head);color:var(--blue);white-space:nowrap}
+body.film #stage{overflow:hidden;padding-block:16px}
+body.film .tag{display:none}
+body.film .screen{max-width:none;margin:0 auto}
+body.film .screen.hasviz{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+body.film .hasviz .viz{position:static}
+body.film .rw{max-width:none}
+body.film .row,body.film .num{transition:background-color .7s ease,color .7s ease}
+body.film .screen.two .rowsw{column-count:2;column-gap:40px;column-fill:auto}
+body.film .row,body.film .ans{break-inside:avoid}
+body.film .qtext{margin-top:0}
 
 /* home */
 .homew{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:16px}

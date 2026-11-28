@@ -3,7 +3,8 @@ const NS='http://www.w3.org/2000/svg';
 const $=(s,r=document)=>r.querySelector(s);
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
 const S=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
-const REDUCED=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const FILM=/[?&]film(&|$)/.test(location.search);
+const REDUCED=!FILM&&!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
 const SECTIONS=[];
@@ -226,10 +227,11 @@ function fly(prev,now){
       const g=o.cloneNode(true);g.classList.add('ghost');
       g.style.left=a.left+'px';g.style.top=a.top+'px';g.style.fontSize=getComputedStyle(o).fontSize;g.style.lineHeight=a.height+'px';
       document.body.appendChild(g);
-      const mv='translate('+(b.left-a.left)+'px,'+(b.top-a.top)+'px)';
-      g.animate([{transform:'translate(0,0)',opacity:1},{transform:mv,opacity:1,offset:.82},{transform:mv,opacity:0}],{duration:1300,easing:'cubic-bezier(.45,0,.3,1)'}).onfinish=()=>g.remove();
-      setTimeout(()=>g.remove(),1700);
-      if(k<N.length)t.animate([{opacity:0},{opacity:0,offset:.75},{opacity:1}],{duration:1300});
+      const mv='translate('+(b.left+b.width/2-a.left-a.width/2)+'px,'+(b.top+b.height/2-a.top-a.height/2)+'px)';
+      /* the piece travels, then melts into the new piece while that one appears */
+      g.animate([{transform:'translate(0,0)',opacity:1},{transform:mv,opacity:1,offset:.62},{transform:mv,opacity:0,offset:.9},{transform:mv,opacity:0}],{duration:1500,easing:'cubic-bezier(.45,0,.3,1)'}).onfinish=()=>g.remove();
+      if(!FILM)setTimeout(()=>g.remove(),1900);
+      if(k<N.length)t.animate([{opacity:0},{opacity:0,offset:.6},{opacity:1,offset:.92},{opacity:1}],{duration:1500});
     }}
 }
 
@@ -262,7 +264,8 @@ function show(s,k,full,animate){
   si=s;ki=k;const sc0=SECTIONS[s],sc=sc0.screens[k];
   document.body.classList.remove('athome');
   document.querySelectorAll('.ghost').forEach(g=>g.remove());
-  where.textContent=(sc0.n==='S1'?'':'Topic '+sc0.n+': ')+sc0.title;
+  where.textContent=(sc0.n==='S1'?'Sheet 1: ':'Topic '+sc0.n+': ')+sc0.title;
+  $('#qlab').textContent=sc.k==='idea'?'The idea':'Question '+sc.h.slice(1)+' of '+sc0.screens.filter(x=>x.k==='q').length;
   stage.innerHTML='';stage.scrollTop=0;
   const scr=el('div','screen'+(sc.viz?' hasviz':''));
   const q=el('div','q'),nq=sc0.screens.filter(x=>x.k==='q').length;
@@ -276,6 +279,7 @@ function show(s,k,full,animate){
   const rw=el('div','rowsw');rowsEl=el('ol','rows');ansEl=el('div','ans');ansEl.hidden=true;rw.append(rowsEl,ansEl);scr.append(rw);
   stage.append(scr);
   viz=sc.viz?makeViz(sc.viz,vh,sc0.id+'-'+(k+1)):null;
+  if(FILM)filmApply(scr,sc0.id+'-'+k);
   n=0;const upto=full?sc.steps.length:(sc.k==='idea'?1:0);
   while(n<upto)addRow(false);
   if(viz)viz.set(n,false);
@@ -295,7 +299,7 @@ function addRow(anim){
   const last=n===sc.steps.length;
   if(last&&sc.ans){ansEl.innerHTML='<span class="anst">Answer</span>'+T(sc.ans);ansEl.hidden=false;}
   if(anim){
-    (last&&sc.ans?ansEl:li).scrollIntoView({block:'nearest'});
+    if(!FILM)(last&&sc.ans?ansEl:li).scrollIntoView({block:'nearest'});
     if(!REDUCED){
       li.animate([{opacity:0},{opacity:1}],{duration:700,easing:'ease-out'});
       if(me&&!fresh){let src=null;for(let k=mathLog.length-1;k>=0&&!src;k--)if(mathLog[k].querySelector('.tk'))src=mathLog[k];if(src)fly(src,me);}
@@ -322,7 +326,7 @@ function back(){
 function refresh(){
   const sc0=SECTIONS[si],sc=cur(),N=sc.steps.length;
   chips.innerHTML='';
-  sc0.screens.forEach((x,k)=>{const c=el('button','chip'+(k===ki?' on':done[sc0.id+'-'+k]?' done':''),esc(x.h));c.type='button';c.onclick=()=>show(si,k,false,true);chips.append(c);if(k===ki)setTimeout(()=>c.scrollIntoView({block:'nearest',inline:'nearest'}),0);});
+  sc0.screens.forEach((x,k)=>{const c=el('button','chip'+(k===ki?' on':done[sc0.id+'-'+k]?' done':''),esc(x.h));c.type='button';c.onclick=()=>show(si,k,false,true);chips.append(c);if(k===ki&&!FILM)setTimeout(()=>c.scrollIntoView({block:'nearest',inline:'nearest'}),0);});
   dots.innerHTML='';for(let k=0;k<N;k++)dots.append(el('span','dot'+(k<n?' f':'')));
   let t;
   if(n<N)t=n===0?'Show step 1':'Next step';
@@ -344,6 +348,53 @@ function route(){
   if(si!==-1||!stage.firstChild)home();
 }
 window.addEventListener('hashchange',route);
+
+
+/* ---------- film mode (index.html?film): each screen is laid out to fill one 16:9 slide, and the
+   animations can be stepped frame by frame so they can be recorded as video clips ---------- */
+const FIT={},FMIN=13,FMAX=21;let FA=[];
+function filmLayout(scr,mode){
+  const H=stage.clientHeight-32,W=stage.clientWidth-80,rem=parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const q=scr.querySelector('.q'),rw=scr.querySelector('.rowsw'),svg=scr.querySelector('.viz svg');
+  scr.classList.toggle('two',mode==='C');
+  scr.style.width=(mode==='B'?Math.min(W,58*rem):W)+'px';
+  rw.style.height=mode==='C'?Math.max(60,H-q.offsetHeight-16)+'px':'';
+  if(svg)svg.style.maxHeight=(H-8)+'px';
+  return H;
+}
+function filmFits(scr,mode,f){
+  document.documentElement.style.fontSize=f+'px';
+  const H=filmLayout(scr,mode),rw=scr.querySelector('.rowsw');
+  return mode==='C'?(rw.scrollWidth<=rw.clientWidth+1&&scr.querySelector('.q').offsetHeight<H*.55):scr.offsetHeight<=H;
+}
+function filmApply(scr,key){const fit=FIT[key];if(!fit)return;document.documentElement.style.fontSize=fit.f+'px';filmLayout(scr,fit.mode);}
+const plain=t=>String(t||'').replace(/@f\{([^{}]*)\}\{([^{}]*)\}/g,'($1)/($2)').replace(/@s\{([^{}]*)\}/g,'√($1)').replace(/#[a-z]\{([^{}]*)\}/g,'$1').replace(/[`*"~!]/g,' ').replace(/\s+/g,' ').trim();
+window.__film={
+  list:()=>SECTIONS.map((s,a)=>s.screens.map((sc,b)=>({s:a,k:b,id:s.id+'-'+(b+1),sec:(s.n==='S1'?'Sheet 1: ':'Topic '+s.n+': ')+s.title,h:sc.h}))).flat(),
+  open(s,k){
+    const key=SECTIONS[s].id+'-'+k;delete FIT[key];show(s,k,true,false);
+    const scr=stage.firstChild,sc=cur();let best=null;
+    for(const m of (sc.viz?['A']:['B','C'])){let ok=null;
+      if(filmFits(scr,m,FMAX))ok=FMAX;
+      else if(filmFits(scr,m,FMIN)){let lo=FMIN,hi=FMAX;for(let i=0;i<8;i++){const mid=(lo+hi)/2;if(filmFits(scr,m,mid))lo=mid;else hi=mid;}ok=Math.floor(lo*4)/4;}
+      if(ok!=null&&(!best||ok>best.f+.5))best={mode:m,f:ok};}
+    if(!best)best={mode:sc.viz?'A':'C',f:FMIN,over:true};
+    FIT[key]=best;show(s,k,false,false);
+    return {id:SECTIONS[s].id+'-'+(k+1),n0:n,steps:sc.steps.length,fit:best,head:where.textContent+' | '+$('#qlab').textContent,
+      note:plain(sc.q)+(sc.start?'  '+plain(sc.start):'')+(sc.ans?'\nAnswer: '+plain(sc.ans):'')};
+  },
+  step(){
+    next();void document.body.offsetHeight;
+    FA=document.getAnimations();let D=0;
+    FA.forEach(a=>{a.pause();a._end=a.effect.getComputedTiming().endTime;if(a._end>D)D=a._end;});
+    FA.forEach(a=>{a.currentTime=0;});return D;
+  },
+  seek(t){FA.forEach(a=>{
+    if(t>=a._end){const g=a.effect&&a.effect.target;if(a.playState!=='finished'){try{a.finish();}catch(e){}}if(g&&g.classList&&g.classList.contains('ghost'))g.remove();}
+    else a.currentTime=t;});return 1;},
+  settle(){FA.forEach(a=>{try{a.finish();}catch(e){}});document.querySelectorAll('.ghost').forEach(g=>g.remove());FA=[];return n;}
+};
+if(FILM){document.body.classList.add('film');document.documentElement.setAttribute('data-theme','light');}
 
 /* checks used while building: every screen opens, nothing is wider than its column, no label sits on a line */
 window.__test=()=>{const errs=[];AUDIT.length=0;

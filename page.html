@@ -22,7 +22,7 @@
 
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--f-text);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.5 var(--f-text);-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #app{height:100%;display:flex;flex-direction:column}
@@ -46,6 +46,25 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink)}
 .dot.f{background:var(--ink)}
 body.athome #chips,body.athome #nav,body.athome #homeb{display:none}
+
+#qlab{display:none}
+/* film mode: one screen fills one 16:9 slide */
+body.film #chips,body.film #nav,body.film #homeb{display:none}
+body.film .gut{padding-left:40px;padding-right:40px}
+body.film #bar{padding-block:11px}
+body.film .barin{max-width:none;justify-content:space-between}
+body.film #where{font-size:21px}
+body.film #qlab{display:block;font:700 21px/1.25 var(--f-head);color:var(--blue);white-space:nowrap}
+body.film #stage{overflow:hidden;padding-block:16px}
+body.film .tag{display:none}
+body.film .screen{max-width:none;margin:0 auto}
+body.film .screen.hasviz{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+body.film .hasviz .viz{position:static}
+body.film .rw{max-width:none}
+body.film .row,body.film .num{transition:background-color .7s ease,color .7s ease}
+body.film .screen.two .rowsw{column-count:2;column-gap:40px;column-fill:auto}
+body.film .row,body.film .ans{break-inside:avoid}
+body.film .qtext{margin-top:0}
 
 /* home */
 .homew{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
@@ -141,6 +160,7 @@ svg.graph{width:100%;height:auto;display:block;background:var(--panel);border:1p
     <div class="barin">
       <button id="homeb" type="button">All topics</button>
       <div id="where">Grade 11 Maths Final Revision</div>
+      <div id="qlab"></div>
     </div>
     <div id="chips"></div>
   </header>
@@ -160,7 +180,8 @@ const NS='http://www.w3.org/2000/svg';
 const $=(s,r=document)=>r.querySelector(s);
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
 const S=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
-const REDUCED=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const FILM=/[?&]film(&|$)/.test(location.search);
+const REDUCED=!FILM&&!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
 const SECTIONS=[];
@@ -383,10 +404,11 @@ function fly(prev,now){
       const g=o.cloneNode(true);g.classList.add('ghost');
       g.style.left=a.left+'px';g.style.top=a.top+'px';g.style.fontSize=getComputedStyle(o).fontSize;g.style.lineHeight=a.height+'px';
       document.body.appendChild(g);
-      const mv='translate('+(b.left-a.left)+'px,'+(b.top-a.top)+'px)';
-      g.animate([{transform:'translate(0,0)',opacity:1},{transform:mv,opacity:1,offset:.82},{transform:mv,opacity:0}],{duration:1300,easing:'cubic-bezier(.45,0,.3,1)'}).onfinish=()=>g.remove();
-      setTimeout(()=>g.remove(),1700);
-      if(k<N.length)t.animate([{opacity:0},{opacity:0,offset:.75},{opacity:1}],{duration:1300});
+      const mv='translate('+(b.left+b.width/2-a.left-a.width/2)+'px,'+(b.top+b.height/2-a.top-a.height/2)+'px)';
+      /* the piece travels, then melts into the new piece while that one appears */
+      g.animate([{transform:'translate(0,0)',opacity:1},{transform:mv,opacity:1,offset:.62},{transform:mv,opacity:0,offset:.9},{transform:mv,opacity:0}],{duration:1500,easing:'cubic-bezier(.45,0,.3,1)'}).onfinish=()=>g.remove();
+      if(!FILM)setTimeout(()=>g.remove(),1900);
+      if(k<N.length)t.animate([{opacity:0},{opacity:0,offset:.6},{opacity:1,offset:.92},{opacity:1}],{duration:1500});
     }}
 }
 
@@ -419,7 +441,8 @@ function show(s,k,full,animate){
   si=s;ki=k;const sc0=SECTIONS[s],sc=sc0.screens[k];
   document.body.classList.remove('athome');
   document.querySelectorAll('.ghost').forEach(g=>g.remove());
-  where.textContent=(sc0.n==='S1'?'':'Topic '+sc0.n+': ')+sc0.title;
+  where.textContent=(sc0.n==='S1'?'Sheet 1: ':'Topic '+sc0.n+': ')+sc0.title;
+  $('#qlab').textContent=sc.k==='idea'?'The idea':'Question '+sc.h.slice(1)+' of '+sc0.screens.filter(x=>x.k==='q').length;
   stage.innerHTML='';stage.scrollTop=0;
   const scr=el('div','screen'+(sc.viz?' hasviz':''));
   const q=el('div','q'),nq=sc0.screens.filter(x=>x.k==='q').length;
@@ -433,6 +456,7 @@ function show(s,k,full,animate){
   const rw=el('div','rowsw');rowsEl=el('ol','rows');ansEl=el('div','ans');ansEl.hidden=true;rw.append(rowsEl,ansEl);scr.append(rw);
   stage.append(scr);
   viz=sc.viz?makeViz(sc.viz,vh,sc0.id+'-'+(k+1)):null;
+  if(FILM)filmApply(scr,sc0.id+'-'+k);
   n=0;const upto=full?sc.steps.length:(sc.k==='idea'?1:0);
   while(n<upto)addRow(false);
   if(viz)viz.set(n,false);
@@ -452,7 +476,7 @@ function addRow(anim){
   const last=n===sc.steps.length;
   if(last&&sc.ans){ansEl.innerHTML='<span class="anst">Answer</span>'+T(sc.ans);ansEl.hidden=false;}
   if(anim){
-    (last&&sc.ans?ansEl:li).scrollIntoView({block:'nearest'});
+    if(!FILM)(last&&sc.ans?ansEl:li).scrollIntoView({block:'nearest'});
     if(!REDUCED){
       li.animate([{opacity:0},{opacity:1}],{duration:700,easing:'ease-out'});
       if(me&&!fresh){let src=null;for(let k=mathLog.length-1;k>=0&&!src;k--)if(mathLog[k].querySelector('.tk'))src=mathLog[k];if(src)fly(src,me);}
@@ -479,7 +503,7 @@ function back(){
 function refresh(){
   const sc0=SECTIONS[si],sc=cur(),N=sc.steps.length;
   chips.innerHTML='';
-  sc0.screens.forEach((x,k)=>{const c=el('button','chip'+(k===ki?' on':done[sc0.id+'-'+k]?' done':''),esc(x.h));c.type='button';c.onclick=()=>show(si,k,false,true);chips.append(c);if(k===ki)setTimeout(()=>c.scrollIntoView({block:'nearest',inline:'nearest'}),0);});
+  sc0.screens.forEach((x,k)=>{const c=el('button','chip'+(k===ki?' on':done[sc0.id+'-'+k]?' done':''),esc(x.h));c.type='button';c.onclick=()=>show(si,k,false,true);chips.append(c);if(k===ki&&!FILM)setTimeout(()=>c.scrollIntoView({block:'nearest',inline:'nearest'}),0);});
   dots.innerHTML='';for(let k=0;k<N;k++)dots.append(el('span','dot'+(k<n?' f':'')));
   let t;
   if(n<N)t=n===0?'Show step 1':'Next step';
@@ -502,6 +526,53 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 
+
+/* ---------- film mode (index.html?film): each screen is laid out to fill one 16:9 slide, and the
+   animations can be stepped frame by frame so they can be recorded as video clips ---------- */
+const FIT={},FMIN=13,FMAX=21;let FA=[];
+function filmLayout(scr,mode){
+  const H=stage.clientHeight-32,W=stage.clientWidth-80,rem=parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const q=scr.querySelector('.q'),rw=scr.querySelector('.rowsw'),svg=scr.querySelector('.viz svg');
+  scr.classList.toggle('two',mode==='C');
+  scr.style.width=(mode==='B'?Math.min(W,58*rem):W)+'px';
+  rw.style.height=mode==='C'?Math.max(60,H-q.offsetHeight-16)+'px':'';
+  if(svg)svg.style.maxHeight=(H-8)+'px';
+  return H;
+}
+function filmFits(scr,mode,f){
+  document.documentElement.style.fontSize=f+'px';
+  const H=filmLayout(scr,mode),rw=scr.querySelector('.rowsw');
+  return mode==='C'?(rw.scrollWidth<=rw.clientWidth+1&&scr.querySelector('.q').offsetHeight<H*.55):scr.offsetHeight<=H;
+}
+function filmApply(scr,key){const fit=FIT[key];if(!fit)return;document.documentElement.style.fontSize=fit.f+'px';filmLayout(scr,fit.mode);}
+const plain=t=>String(t||'').replace(/@f\{([^{}]*)\}\{([^{}]*)\}/g,'($1)/($2)').replace(/@s\{([^{}]*)\}/g,'√($1)').replace(/#[a-z]\{([^{}]*)\}/g,'$1').replace(/[`*"~!]/g,' ').replace(/\s+/g,' ').trim();
+window.__film={
+  list:()=>SECTIONS.map((s,a)=>s.screens.map((sc,b)=>({s:a,k:b,id:s.id+'-'+(b+1),sec:(s.n==='S1'?'Sheet 1: ':'Topic '+s.n+': ')+s.title,h:sc.h}))).flat(),
+  open(s,k){
+    const key=SECTIONS[s].id+'-'+k;delete FIT[key];show(s,k,true,false);
+    const scr=stage.firstChild,sc=cur();let best=null;
+    for(const m of (sc.viz?['A']:['B','C'])){let ok=null;
+      if(filmFits(scr,m,FMAX))ok=FMAX;
+      else if(filmFits(scr,m,FMIN)){let lo=FMIN,hi=FMAX;for(let i=0;i<8;i++){const mid=(lo+hi)/2;if(filmFits(scr,m,mid))lo=mid;else hi=mid;}ok=Math.floor(lo*4)/4;}
+      if(ok!=null&&(!best||ok>best.f+.5))best={mode:m,f:ok};}
+    if(!best)best={mode:sc.viz?'A':'C',f:FMIN,over:true};
+    FIT[key]=best;show(s,k,false,false);
+    return {id:SECTIONS[s].id+'-'+(k+1),n0:n,steps:sc.steps.length,fit:best,head:where.textContent+' | '+$('#qlab').textContent,
+      note:plain(sc.q)+(sc.start?'  '+plain(sc.start):'')+(sc.ans?'\nAnswer: '+plain(sc.ans):'')};
+  },
+  step(){
+    next();void document.body.offsetHeight;
+    FA=document.getAnimations();let D=0;
+    FA.forEach(a=>{a.pause();a._end=a.effect.getComputedTiming().endTime;if(a._end>D)D=a._end;});
+    FA.forEach(a=>{a.currentTime=0;});return D;
+  },
+  seek(t){FA.forEach(a=>{
+    if(t>=a._end){const g=a.effect&&a.effect.target;if(a.playState!=='finished'){try{a.finish();}catch(e){}}if(g&&g.classList&&g.classList.contains('ghost'))g.remove();}
+    else a.currentTime=t;});return 1;},
+  settle(){FA.forEach(a=>{try{a.finish();}catch(e){}});document.querySelectorAll('.ghost').forEach(g=>g.remove());FA=[];return n;}
+};
+if(FILM){document.body.classList.add('film');document.documentElement.setAttribute('data-theme','light');}
+
 /* checks used while building: every screen opens, nothing is wider than its column, no label sits on a line */
 window.__test=()=>{const errs=[];AUDIT.length=0;
   SECTIONS.forEach((s,a)=>s.screens.forEach((sc,b)=>{const id=s.id+'-'+(b+1);
@@ -518,10 +589,10 @@ const PARA=x=>(x-2)*(x-2)-5;
 sec('cp','S1','Checkpoint 1 sheet','Functions and graphs, equations, linear models, inequalities, systems',[
 
 Q(1,'Which codomain makes this function onto? Explain your choice.',[
- ['"onto means:" ~ "codomain" = "range"','Onto means every number in the codomain is reached by the graph. So the codomain has to be exactly the range.'],
+ ['"onto means:" ~ "codomain" = "range"','Onto means every number in the codomain is reached by the graph. So the codomain must be the same as the range.'],
  ['','Find the range by looking at the heights the graph reaches. Its two highest points are at `y = 4`.'],
- ['"range:" ~ y ≤ 4','Both ends go down without stopping, so every height below 4 is reached too.'],
- ['','B and C contain heights above 4, which the graph never reaches. D leaves out the heights between 0 and 4, which the graph does reach.'],
+ ['"range:" ~ y ≤ 4','Both ends keep going down forever, so every height below 4 is reached too.'],
+ ['','B and C have heights above 4 in them, and the graph never reaches those. D does not have the heights between 0 and 4, and the graph does reach those.'],
 ],{opts:['A: all real `y` with `y ≤ 4`','B: all real `y` with `y ≥ 4`','C: all real numbers','D: all real `y` with `y ≤ 0`'],
  ans:'*A.* The range is `y ≤ 4`, and a function is onto when the codomain equals the range.',
  viz:{g:[-3,3,-6,6],tick:[1,2],alt:'A curve with two peaks at height 4 and both ends going down',items:[
@@ -530,11 +601,11 @@ Q(1,'Which codomain makes this function onto? Explain your choice.',[
   {yr:[-Infinity,4],c:'g',at:3}]}}),
 
 Q(2,'Give the domain and the range of this graph in interval notation. Why is the lowest y-value included?',[
- ['"Domain:" ~ (−∞, ∞)','Domain means the x-values the graph uses. The graph keeps going left and right without end, so every x is used.'],
- ['','Range means the y-values the graph reaches. The lowest point is the vertex `(2, −5)`.'],
- ['"Range:" ~ [−5, ∞)','From `−5` the graph goes up without end.'],
+ ['"Domain:" ~ (−∞, ∞)','Domain means the x-values the graph uses. The graph keeps going left and right forever, so every x is used.'],
+ ['','Range means the y-values the graph reaches. The lowest point of the graph is `(2, −5)`. It is called the vertex.'],
+ ['"Range:" ~ [−5, ∞)','From `−5` the graph keeps going up forever.'],
  ['f(2) = −5','`−5` gets a square bracket because the graph really reaches that height, at the point `(2, −5)`. Infinity is never reached, so it always gets a round bracket.'],
-],{ans:'Domain `(−∞, ∞)`. Range `[−5, ∞)`. The value `−5` is included because the vertex `(2, −5)` is a point on the graph.',
+],{ans:'Domain `(−∞, ∞)`. Range `[−5, ∞)`. `−5` is included because the lowest point `(2, −5)` is on the graph.',
  viz:{g:[-3,6.6,-7,10.6],tick:[1,2],lab:[2,2],alt:'A parabola opening upward with its lowest point at (2, −5)',items:[
   {f:PARA,c:'b'},{p:[2,-5],c:'b',t:'(2, −5)',d:'s'},
   {xr:[-Infinity,Infinity],c:'o',at:1,to:2},
@@ -542,8 +613,8 @@ Q(2,'Give the domain and the range of this graph in interval notation. Why is th
   {yr:[-5,Infinity],c:'g',at:3}]}}),
 
 Q(3,'Use the parabola from Question 2. Complete both statements and say what each means: as `x → −∞`, `f(x) → ?` and as `x → ∞`, `f(x) → ?`',[
- ['"As" x → −∞, ~ f(x) → ∞','Follow the graph far to the left. It climbs higher and higher, so `f(x)` grows without end.'],
- ['"As" x → ∞, ~ f(x) → ∞','Follow it far to the right. It climbs there too.'],
+ ['"As" x → −∞, ~ f(x) → ∞','Follow the graph far to the left. It goes higher and higher, so `f(x)` gets bigger and bigger.'],
+ ['"As" x → ∞, ~ f(x) → ∞','Follow it far to the right. It goes higher and higher there too.'],
  ['','Meaning: when x is a very large negative number or a very large positive number, `f(x)` is a very large positive number. Both ends of the graph point up.'],
 ],{ans:'Both blanks are `∞`. Both ends of the parabola go up.',
  viz:{g:[-3,6.6,-7,10.6],tick:[1,2],lab:[2,2],alt:'The same parabola with arrows showing both ends going up',items:[
@@ -551,8 +622,8 @@ Q(3,'Use the parabola from Question 2. Complete both statements and say what eac
   {ar:[[-1.55,4.6],[-2.2,8.6]],c:'o',at:1},{ar:[[5.55,4.6],[6.2,8.6]],c:'o',at:2}]}}),
 
 Q(4,'A linear function has y-intercept `(0, −40)`, is positive exactly when `x < −20`, and decreases for all real x. Sketch it. Mark both intercepts and show the direction at each end.',[
- ['','Plot the y-intercept `(0, −40)`.'],
- ['','“Positive exactly when `x < −20`” means the line is above the x-axis to the left of `−20` and below it to the right. So it crosses the x-axis at `(−20, 0)`.'],
+ ['','Mark the y-intercept `(0, −40)` on the grid.'],
+ ['','“Positive exactly when `x < −20`” means the line is above the x-axis on the left of `−20` and below the x-axis on the right of it. So it crosses the x-axis at `(−20, 0)`.'],
  ['m = @f{−40 − 0}{0 − (−20)} = @f{−40}{20} = −2','Two points are enough for a straight line. Join them. The slope is the change in y divided by the change in x.'],
  ['y = −2x − 40','Slope `−2` and y-intercept `−40` give the equation. The slope is negative, so the line goes down from left to right. It decreases for all x.'],
  ['','Ends: on the left the line keeps going up, on the right it keeps going down. Check with the corner of the grid: `x = −30` gives `y = 20`.'],
@@ -573,7 +644,7 @@ Q(5,'Tank A holds 850 litres less than twice the capacity of Tank B. Tank A hold
 
 Q(6,'Solve the equation, then check by substituting into the original.',[
  ['#b{(2x − 45)} + #o{(9 − x)} = #g{−15}','Both brackets have a third in front. Multiply every term by 3 to clear the fractions. The right side becomes `−5 × 3 = −15`.'],
- ['x − 36 = −15','Collect like terms: `2x − x = x` and `−45 + 9 = −36`.'],
+ ['x − 36 = −15','Put like terms together: `2x − x = x` and `−45 + 9 = −36`.'],
  ['x = 21','Add 36 to both sides.'],
  ['!@f{1}{3}(42 − 45) + @f{1}{3}(9 − 21) = −1 + (−4) = −5 ✓','Check: put 21 into the original equation. `2 × 21 = 42`. A third of `−3` is `−1`, and a third of `−12` is `−4`.'],
 ],{start:'@f{1}{3}#b{(2x − 45)} + @f{1}{3}#o{(9 − x)} = #g{−5}',ans:'`x = 21`'}),
@@ -622,9 +693,9 @@ Q(10,'A student makes 40 bracelets and necklaces altogether. Each bracelet takes
 sec('t1','1','The imaginary unit and complex numbers','Square roots of negative numbers, the form a + bi',[
 idea('Square roots of negative numbers',[
  ['3^2 = 9, ~ (−3)^2 = 9','Square any real number and the answer is never negative. So no real number is the square root of `−9`.'],
- ['i^2 = −1, ~ i = @s{−1}','A new number was defined to fix this. It is called `i`, and its square is `−1`.'],
+ ['i^2 = −1, ~ i = @s{−1}','So mathematicians made a new number. It is called `i`, and its square is `−1`.'],
  ['!@s{−25} = #r{i}@s{25} = 5#r{i}','To take the root of a negative number, the minus sign comes out as `i`. Then take the root as usual.'],
- ['!@s{−12} = i@s{#b{4} × 3} = #b{2}@s{3} i','If the number is not a perfect square, split off the biggest square inside it. Here `12 = 4 × 3` and `@s{4} = 2`.'],
+ ['!@s{−12} = i@s{#b{4} × 3} = #b{2}@s{3} i','Sometimes the root is not a whole number. Then take out the biggest square number inside it. Here `12 = 4 × 3` and `@s{4} = 2`.'],
  ['!#b{6} #o{− 2}i','A complex number `a + bi` has a real part `a` and an imaginary part `b`. In this one the real part is 6 and the imaginary part is `−2`.'],
 ]),
 Q(1,'Write in the form `a + bi`: (a) `@s{−64}` (b) `5 − @s{−18}`',[
@@ -661,7 +732,7 @@ Q(6,'Write `8 + @s{−32}` in the form `a + bi`.',[
 
 sec('t2','2','Adding and subtracting complex numbers','Real parts together, i parts together',[
 idea('Add the real parts together and the `i` parts together',[
- ['(#b{3} + #o{2i}) + (#b{1} − #o{4i})','Treat `i` like a letter. Blue numbers are real parts. Orange terms are the `i` parts.'],
+ ['(#b{3} + #o{2i}) + (#b{1} − #o{4i})','Work with `i` the same way you work with x. Blue numbers are real parts. Orange terms are the `i` parts.'],
  ['#b{(3 + 1)} + #o{(2i − 4i)}','Put the real parts together and the `i` parts together.'],
  ['#b{4} #o{− 2i}','`3 + 1 = 4` and `2i − 4i = −2i`.'],
  ['!(3 + 2i) − (1 − 4i) = 3 + 2i #r{− 1 + 4i} = 2 + 6i','Subtracting: the minus sign changes both signs in the second bracket. `+1` becomes `−1` and `−4i` becomes `+4i`. Then add as before.'],
@@ -677,7 +748,7 @@ Q(2,'Subtract.',[
 ],{start:'(7 − i) − #r{(−2 + 4i)}',ans:'`9 − 5i`'}),
 Q(3,'Add.',[
  ['#b{(6 − 6)} + #o{(−4i + 9i)}','Real parts together, `i` parts together.'],
- ['#b{0} + #o{5i} = 5i','The real parts cancel. Only the imaginary part is left.'],
+ ['#b{0} + #o{5i} = 5i','The real parts add to 0. Only the imaginary part is left.'],
 ],{start:'(#b{6} − #o{4i}) + (#b{−6} + #o{9i})',ans:'`5i`'}),
 Q(4,'Subtract.',[
  ['2 + 5i #r{− 7 + 3i}','The minus changes both signs in the second bracket.'],
@@ -686,13 +757,13 @@ Q(4,'Subtract.',[
 ],{start:'(2 + 5i) − #r{(7 − 3i)}',ans:'`−5 + 8i`'}),
 ]);
 
-sec('t3','3','Multiplying complex numbers and powers of i','The four-step cycle of i, multiplying brackets, conjugates',[
+sec('t3','3','Multiplying complex numbers and powers of i','The four values that repeat, multiplying brackets, conjugates',[
 idea('Powers of `i` repeat every 4',[
  ['i^1 = i','Start at 1 and multiply by `i`. On the wheel, each multiplication by `i` is one quarter turn.'],
- ['i^2 = −1','Multiply by `i` again. This is the definition of `i`.'],
+ ['i^2 = −1','Multiply by `i` again. `i × i = −1`. That is what `i` means.'],
  ['i^3 = i^2 · i = −i','And again.'],
  ['i^4 = i^2 · i^2 = (−1)(−1) = 1','Four steps bring you back to 1. After this the same four answers repeat.'],
- ['i^27: ~ 27 = 4 × 6 + 3','So only the remainder matters. Divide the exponent by 4. Here that is 6 full turns with 3 left over.'],
+ ['i^27: ~ 27 = 4 × 6 + 3','So you only need the remainder. Divide the exponent by 4. Here that is 6 full turns with 3 left over.'],
  ['i^27 = i^3 = −i','The 6 full turns change nothing. Take the 3 remaining steps.'],
 ],{viz:{wheel:{pos:[0,1,2,3,4,4,7]}}}),
 idea('Multiply every part by every part, then replace `i^2` by `−1`',[
@@ -701,7 +772,7 @@ idea('Multiply every part by every part, then replace `i^2` by `−1`',[
  ['8 #o{− 2i + 12i} #r{− 3i^2}','Add the four cells.'],
  ['8 #o{+ 10i} #r{+ 3}','`i^2 = −1`, so `−3i^2` becomes `+3`. And `−2i + 12i = 10i`.'],
  ['11 + 10i','Add the real numbers: `8 + 3 = 11`.'],
- ['!(3 + 2i)(3 − 2i) = 9 #o{− 6i + 6i} − 4i^2 = 9 + 4 = 13','Conjugates are the same numbers with the opposite sign in the middle. The `i` terms cancel, so the answer is real. The shortcut is `(a + bi)(a − bi) = a^2 + b^2`.'],
+ ['!(3 + 2i)(3 − 2i) = 9 #o{− 6i + 6i} − 4i^2 = 9 + 4 = 13','Conjugates are the same numbers with the opposite sign in the middle. The two `i` terms add to 0, so the answer is a real number. The quick way is `(a + bi)(a − bi) = a^2 + b^2`.'],
 ],{h:'Idea 2',start:'(2 + 3i)(4 − i)',viz:{box:{top:['4','−i'],side:['2','3i'],cells:[['8','−2i'],['12i','−3i^2']],c:[['k','o'],['o','r']],at:[[2,2],[2,2]]}}}),
 Q(1,'Multiply.',[
  ['10 #o{+ 15i − 2i} #r{− 3i^2}','Multiply every part by every part: `5 × 2`, `5 × 3i`, `−i × 2`, `−i × 3i`.'],
@@ -710,13 +781,13 @@ Q(1,'Multiply.',[
 ],{start:'(5 − i)(2 + 3i)',ans:'`13 + 13i`',viz:{box:{top:['2','3i'],side:['5','−i'],cells:[['10','15i'],['−2i','−3i^2']],c:[['k','o'],['o','r']],at:[[1,1],[1,1]]}}}),
 Q(2,'(a) Simplify `i^58`. (b) Multiply `(6 + i)(6 − i)`.',[
  ['58 = 4 × 14 + 2','(a) Divide the exponent by 4. That is 14 full turns with remainder 2.'],
- ['i^58 = i^2 = −1','Only the remainder matters.'],
- ['!(6 + i)(6 − i) = 36 #o{− 6i + 6i} − i^2','(b) These are conjugates. The `i` terms cancel.'],
- ['36 − (−1) = 37','`i^2 = −1`, so `−i^2 = +1`. Shortcut: `6^2 + 1^2 = 37`.'],
+ ['i^58 = i^2 = −1','You only need the remainder.'],
+ ['!(6 + i)(6 − i) = 36 #o{− 6i + 6i} − i^2','(b) These are conjugates. The two `i` terms add to 0.'],
+ ['36 − (−1) = 37','`i^2 = −1`, so `−i^2 = +1`. The quick way: `6^2 + 1^2 = 37`.'],
 ],{ans:'(a) `−1` (b) 37',viz:{wheel:{pos:[0,0,2]}}}),
 Q(3,'Simplify `i^39`.',[
  ['39 = 4 × 9 + 3','Divide the exponent by 4. That is 9 full turns with remainder 3.'],
- ['i^39 = i^3 = −i','Only the remainder matters. Three quarter turns land on `−i`.'],
+ ['i^39 = i^3 = −i','You only need the remainder. Three quarter turns stop at `−i`.'],
 ],{ans:'`−i`',viz:{wheel:{pos:[0,0,3]}}}),
 Q(4,'Multiply.',[
  ['3 #o{+ 12i − 2i} #r{− 8i^2}','Multiply every part by every part: `3 × 1`, `3 × 4i`, `−2i × 1`, `−2i × 4i`.'],
@@ -724,8 +795,8 @@ Q(4,'Multiply.',[
  ['11 + 10i','`3 + 8 = 11`.'],
 ],{start:'(3 − 2i)(1 + 4i)',ans:'`11 + 10i`',viz:{box:{top:['1','4i'],side:['3','−2i'],cells:[['3','12i'],['−2i','−8i^2']],c:[['k','o'],['o','r']],at:[[1,1],[1,1]]}}}),
 Q(5,'Multiply.',[
- ['49 #o{− 7i + 7i} − i^2','These are conjugates. The two `i` terms cancel.'],
- ['49 + 1 = 50','`−i^2 = +1`. Shortcut: `7^2 + 1^2 = 50`.'],
+ ['49 #o{− 7i + 7i} − i^2','These are conjugates. The two `i` terms add to 0.'],
+ ['49 + 1 = 50','`−i^2 = +1`. The quick way: `7^2 + 1^2 = 50`.'],
 ],{start:'(7 + i)(7 − i)',ans:'50'}),
 Q(6,'Expand `(1 + i)^2`.',[
  ['(1 + i)(1 + i)','Squaring means multiplying the bracket by itself.'],
@@ -738,22 +809,22 @@ Q(6,'Expand `(1 + i)^2`.',[
 sec('t4','4','Real and complex zeros of polynomials','Factor, then set each factor to zero',[
 idea('A zero is an x-value that makes the polynomial equal 0',[
  ['x^2 − 9 = 0 ~ "gives" ~ x = 3, −3','On a graph, real zeros are where the curve meets the x-axis. The blue curve `y = x^2 − 9` meets it at 3 and `−3`.'],
- ['x^2 + 9 = 0 ~ "gives" ~ x = 3i, −3i','The orange curve `y = x^2 + 9` never reaches the x-axis, because `x^2` is never negative. Its zeros are complex. They exist, but they are not on the graph.'],
+ ['x^2 + 9 = 0 ~ "gives" ~ x = 3i, −3i','The orange curve `y = x^2 + 9` never reaches the x-axis, because `x^2` is never negative. Its zeros are complex numbers. They are still zeros, but you cannot see them on the graph.'],
  ['!x^3 + 4x = x(x^2 + 4) = 0','Method: factor first. Here x is in both terms, so take it out.'],
  ['x = 0 ~ "or" ~ x^2 = −4','A product is 0 only when one of its factors is 0. So set each factor equal to 0.'],
- ['x = 0, ~ 2i, ~ −2i','`x^2 = −4` gives `x = ±2i`. The polynomial has degree 3, and it has 3 zeros. A polynomial of degree n always has n zeros when you count complex and repeated ones.'],
+ ['x = 0, ~ 2i, ~ −2i','`x^2 = −4` gives `x = ±2i`. The polynomial has degree 3, and it has 3 zeros. A polynomial of degree n always has n zeros, when you also count complex zeros and zeros that repeat.'],
 ],{viz:{g:[-5,5,-12,20],tick:[1,4],alt:'Two parabolas: one crosses the x-axis at −3 and 3, the other stays above the axis',items:[
   {f:x=>x*x-9,c:'b'},{p:[-3,0],c:'b'},{p:[3,0],c:'b'},{tx:[0.4,-11.2],s:'y = x² − 9',c:'b'},
   {f:x=>x*x+9,c:'o',at:2},{tx:[0.4,5.6],s:'y = x² + 9',c:'o',at:2}]}}),
 Q(1,'Find all zeros.',[
  ['#b{x^2(x − 2)} + #o{9(x − 2)} = 0','Group in pairs. Take `x^2` out of the first pair and 9 out of the second.'],
- ['(x − 2)(x^2 + 9) = 0','Both parts now contain `(x − 2)`. Take it out.'],
+ ['(x − 2)(x^2 + 9) = 0','Both parts now have `(x − 2)` in them. Take it out.'],
  ['x = 2 ~ "or" ~ x^2 = −9','Set each factor equal to 0.'],
  ['x = 2, ~ 3i, ~ −3i','`x^2 = −9` gives `x = ±3i`.'],
 ],{start:'#b{x^3 − 2x^2} #o{+ 9x − 18} = 0',ans:'`2`, `3i` and `−3i`'}),
 Q(2,'Find all zeros.',[
  ['#b{x^2(x + 1)} + #o{36(x + 1)} = 0','Group in pairs. Take `x^2` out of the first pair and 36 out of the second.'],
- ['(x + 1)(x^2 + 36) = 0','Both parts contain `(x + 1)`. Take it out.'],
+ ['(x + 1)(x^2 + 36) = 0','Both parts have `(x + 1)` in them. Take it out.'],
  ['x = −1 ~ "or" ~ x^2 = −36','Set each factor equal to 0.'],
  ['x = −1, ~ 6i, ~ −6i','`x^2 = −36` gives `x = ±6i`.'],
 ],{start:'#b{x^3 + x^2} #o{+ 36x + 36} = 0',ans:'`−1`, `6i` and `−6i`'}),
@@ -764,7 +835,7 @@ Q(3,'Find all zeros.',[
 ],{start:'x^3 + 9x = 0',ans:'`0`, `3i` and `−3i`'}),
 Q(4,'Find all zeros.',[
  ['#b{x^2(x − 5)} + #o{4(x − 5)} = 0','Group in pairs. Take `x^2` out of the first pair and 4 out of the second.'],
- ['(x − 5)(x^2 + 4) = 0','Both parts contain `(x − 5)`. Take it out.'],
+ ['(x − 5)(x^2 + 4) = 0','Both parts have `(x − 5)` in them. Take it out.'],
  ['x = 5 ~ "or" ~ x^2 = −4','Set each factor equal to 0.'],
  ['x = 5, ~ 2i, ~ −2i','`x^2 = −4` gives `x = ±2i`.'],
 ],{start:'#b{x^3 − 5x^2} #o{+ 4x − 20} = 0',ans:'`5`, `2i` and `−2i`'}),
@@ -814,7 +885,7 @@ Q(5,'Write in standard form. State the degree and the leading coefficient.',[
  ['"degree" 5, ~ "leading coefficient" −5','The biggest power is 5. The number in front of it is `−5`, and the sign is part of it.'],
 ],{start:'#b{2x} #o{− 5x^5} #g{+ x^2}',ans:'`−5x^5 + x^2 + 2x`, degree 5, leading coefficient `−5`. It is a quintic trinomial.'}),
 Q(6,'Is `@f{x + 1}{x}` a polynomial? Explain.',[
- ['@f{x + 1}{x} = @f{x}{x} + @f{1}{x} = 1 + @f{1}{x}','Split the fraction into two parts.'],
+ ['@f{x + 1}{x} = @f{x}{x} + @f{1}{x} = 1 + @f{1}{x}','Write the fraction as two fractions.'],
  ['@f{1}{x} = x^{−1}','There is still an x in a denominator. That is a power of `−1`.'],
 ],{ans:'No. It equals `1 + @f{1}{x}`, which has x in the denominator.'}),
 ]);
@@ -825,7 +896,7 @@ idea('Combine like terms. Multiply every term by every term.',[
  ['3x^2 + 2x − 5 #r{− x^2 + 4x − 1}','When you subtract, every sign in the second bracket changes.'],
  ['2x^2 + 6x − 6','`3x^2 − x^2 = 2x^2`, then `2x + 4x = 6x`, then `−5 − 1 = −6`.'],
  ['!(x + 2)(x^2 − 3x + 4)','To multiply, every term of one bracket multiplies every term of the other. A box keeps the six products in order.'],
- ['x^3 #o{− 3x^2 + 2x^2} #g{+ 4x − 6x} + 8','Like terms sit on the diagonals of the box. They have the same colour.'],
+ ['x^3 #o{− 3x^2 + 2x^2} #g{+ 4x − 6x} + 8','Like terms have the same colour in the box.'],
  ['x^3 #o{− x^2} #g{− 2x} + 8','Add each pair of like terms.'],
 ],{viz:{box:{top:['x^2','−3x','4'],side:['x','2'],cells:[['x^3','−3x^2','4x'],['2x^2','−6x','8']],c:[['k','o','g'],['o','g','k']],at:[[4,4,4],[4,4,4]]}}}),
 Q(1,'Subtract.',[
@@ -839,7 +910,7 @@ Q(2,'Multiply.',[
  ['3x^3 #o{+ 10x^2} #g{− 3x} + 20','Add each pair of like terms.'],
 ],{start:'(x + 4)(3x^2 − 2x + 5)',ans:'`3x^3 + 10x^2 − 3x + 20`',viz:{box:{top:['3x^2','−2x','5'],side:['x','4'],cells:[['3x^3','−2x^2','5x'],['12x^2','−8x','20']],c:[['k','o','g'],['o','g','k']],at:[[1,1,1],[1,1,1]]}}}),
 Q(3,'Add.',[
- ['#b{(3x^3 + x^3)} + 4x^2 − x + #g{(2 − 6)}','Put like terms together. Only the `x^3` terms and the plain numbers have partners.'],
+ ['#b{(3x^3 + x^3)} + 4x^2 − x + #g{(2 − 6)}','Put like terms together. Only the `x^3` terms and the numbers without x can be added together.'],
  ['#b{4x^3} + 4x^2 − x #g{− 4}','Add each group.'],
 ],{start:'(#b{3x^3} − x + #g{2}) + (#b{x^3} + 4x^2 #g{− 6})',ans:'`4x^3 + 4x^2 − x − 4`'}),
 Q(4,'Subtract.',[
@@ -875,12 +946,12 @@ Q(1,'The amount of medicine in the blood is `A = 500(0.9)^t` after t hours. Inte
 Q(2,'Rewrite `x^4 − 16` as a product of factors.',[
  ['(x^2)^2 − 4^2','`x^4` is `x^2` squared and 16 is 4 squared.'],
  ['(x^2 − 4)(x^2 + 4)','Difference of two squares: `a^2 − b^2 = (a − b)(a + b)`.'],
- ['(x − 2)(x + 2)(x^2 + 4)','`x^2 − 4` is again a difference of two squares. `x^2 + 4` is a sum, so it cannot be factored with real numbers.'],
+ ['(x − 2)(x + 2)(x^2 + 4)','`x^2 − 4` is again a difference of two squares. `x^2 + 4` is a sum, so it stays as it is.'],
 ],{ans:'`(x − 2)(x + 2)(x^2 + 4)`'}),
 Q(3,'`B = 300(1.08)^t` gives a balance after t years. Interpret 300 and 1.08.',[
  ['B = #b{300}(#o{1.08})^t','300 is the balance at the start, when `t = 0`.'],
  ['#o{1.08} = 1 + 0.08','The factor is above 1, so this is growth. The balance is multiplied by 1.08 every year.'],
- ['','Gaining 0.08 of the amount means gaining 8%. The balance grows by 8% each year.'],
+ ['','Adding 0.08 of the amount means adding 8%. The balance grows by 8% each year.'],
 ],{ans:'300 is the starting balance. 1.08 is a growth factor: the balance grows by 8% each year.',
  viz:{bars:{vals:[300,324,349.92],t:['start','1 year','2 years'],mult:'× 1.08',at:[1,2,2]}}}),
 Q(4,'Rewrite `x^4 − 625` as a product of factors.',[
@@ -946,8 +1017,8 @@ idea('The remainder after dividing by `(x − c)` is `P(c)`',[
  ['P(x) = x^3 − 2x^2 + 5x − 1 ~ "divided by" ~ (x − #b{2})','Remainder Theorem: when `P(x)` is divided by `(x − c)`, the remainder is `P(c)`. There is no need for long division. Substitute instead.'],
  ['P(#b{2}) = (#b{2})^3 − 2(#b{2})^2 + 5(#b{2}) − 1','Here `c = 2`. Put 2 in place of every x.'],
  ['8 − 8 + 10 − 1 = 9','The remainder is 9.'],
- ['!P(x) = (x − c) · "quotient" + "remainder"','Why it works: every division can be written like this. Put `x = c` and the first part becomes 0, so only the remainder is left.'],
- ['!P(c) = 0 ~ "means" ~ (x − c) ~ "is a factor"','Factor Theorem: if the remainder is 0, then `(x − c)` divides exactly. That makes it a factor.'],
+ ['!P(x) = (x − c) · "quotient" + "remainder"','Why it works: every division can be written like this. The quotient is the result of the division. Put `x = c` and the first part becomes 0, so only the remainder is left.'],
+ ['!P(c) = 0 ~ "means" ~ (x − c) ~ "is a factor"','Factor Theorem: if the remainder is 0, then `(x − c)` divides with nothing left over. That makes it a factor.'],
  ['!x + 2 = x − (−2), ~ "so" c = −2','Take care with the sign. For `(x + 2)` use `c = −2`.'],
 ]),
 Q(1,'Find the remainder when `P(x) = 2x^3 − x^2 − 4x + 3` is divided by `(x + 2)`.',[
@@ -956,24 +1027,24 @@ Q(1,'Find the remainder when `P(x) = 2x^3 − x^2 − 4x + 3` is divided by `(x 
  ['−16 − 4 + 8 + 3 = −9','`(−2)^3 = −8`, so `2(−8) = −16`. `(−2)^2 = 4`. And `−4(−2) = +8`.'],
 ],{ans:'The remainder is `−9`.'}),
 Q(2,'Find k so that `(x − 3)` is a factor of `P(x) = x^3 − 4x^2 + kx + 6`.',[
- ['P(#b{3}) = 0','`(x − 3)` is a factor exactly when `P(3) = 0`.'],
+ ['P(#b{3}) = 0','`(x − 3)` is a factor only when `P(3) = 0`.'],
  ['(#b{3})^3 − 4(#b{3})^2 + k(#b{3}) + 6 = 0','Put 3 in place of every x.'],
  ['27 − 36 + 3k + 6 = 0','`3^3 = 27` and `4 × 9 = 36`.'],
  ['3k − 3 = 0, ~ "so" k = 1','`27 − 36 + 6 = −3`. Add 3 to both sides, then divide by 3.'],
 ],{ans:'`k = 1`'}),
 Q(3,'Find the remainder when `x^3 − 6x + 2` is divided by `(x − 3)`.',[
- ['c = #b{3}','The divisor is `(x − 3)`, so `c = 3`. The remainder is `P(3)`.'],
+ ['c = #b{3}','We divide by `(x − 3)`, so `c = 3`. The remainder is `P(3)`.'],
  ['P(#b{3}) = (#b{3})^3 − 6(#b{3}) + 2','Put 3 in place of every x.'],
  ['27 − 18 + 2 = 11','`3^3 = 27` and `6 × 3 = 18`.'],
 ],{ans:'The remainder is 11.'}),
 Q(4,'Show that `(x − 1)` is a factor of `x^3 − x^2 − 4x + 4`, and factor it fully.',[
  ['P(1) = 1 − 1 − 4 + 4 = 0','Factor Theorem: `(x − 1)` is a factor if `P(1) = 0`. It is.'],
  ['!x^2(x − 1) − 4(x − 1)','Now factor by grouping. Take `x^2` out of the first two terms and `−4` out of the last two.'],
- ['(x − 1)(x^2 − 4)','Both parts contain `(x − 1)`. Take it out.'],
+ ['(x − 1)(x^2 − 4)','Both parts have `(x − 1)` in them. Take it out.'],
  ['(x − 1)(x − 2)(x + 2)','`x^2 − 4` is a difference of two squares.'],
 ],{ans:'`P(1) = 0`, so `(x − 1)` is a factor. Fully factored: `(x − 1)(x − 2)(x + 2)`.'}),
 Q(5,'Find k so that `(x − 2)` is a factor of `x^3 + kx − 10`.',[
- ['P(#b{2}) = 0','`(x − 2)` is a factor exactly when `P(2) = 0`.'],
+ ['P(#b{2}) = 0','`(x − 2)` is a factor only when `P(2) = 0`.'],
  ['(#b{2})^3 + k(#b{2}) − 10 = 0','Put 2 in place of every x.'],
  ['8 + 2k − 10 = 0','`2^3 = 8`.'],
  ['2k − 2 = 0, ~ "so" k = 1','`8 − 10 = −2`. Add 2 to both sides, then divide by 2.'],
@@ -992,7 +1063,7 @@ idea('Four facts are enough to sketch a factored polynomial',[
  ['f(0) = (0 + 2)(0 − 1)^2 = (2)(1) = 2','y-intercept: put `x = 0`.'],
  ['x · x^2 = x^3','End behaviour: multiply the leading terms of the factors. Degree 3 with a positive sign means the graph falls on the left and rises on the right.'],
  ['','Join it up. Come up through `−2`, pass `(0, 2)`, come down to touch the axis at 1, then rise.'],
- ['','All four end-behaviour cases: odd degree and positive, down then up. Odd and negative, up then down. Even and positive, both ends up. Even and negative, both ends down.'],
+ ['','The four possible end behaviours: odd degree and positive, down then up. Odd and negative, up then down. Even and positive, both ends up. Even and negative, both ends down.'],
 ],{start:'f(x) = (x + 2)(x − 1)^2',viz:{g:[-3.4,2.9,-5,9],tick:[1,2],alt:'Graph of f(x) = (x + 2)(x − 1) squared',items:[
   {p:[-2,0],c:'o'},{p:[1,0],c:'o'},
   {tx:[-2.2,1],s:'crosses',an:'end',c:'o',at:2},{tx:[1,-1.9],s:'touches',an:'middle',c:'o',at:2},
@@ -1004,7 +1075,7 @@ Q(1,'Sketch `f(x) = (x − 1)(x + 3)^2`. Give the zeros, the y-intercept and the
  ['','`(x − 1)` has power 1, so the graph crosses the axis at 1. `(x + 3)` is squared, so the graph touches the axis at `−3` and turns back.'],
  ['f(0) = (0 − 1)(0 + 3)^2 = (−1)(9) = −9','y-intercept: put `x = 0`.'],
  ['x · x^2 = x^3','Leading terms multiplied give degree 3 with a positive sign. The graph falls on the left and rises on the right.'],
- ['','Join it up. Come up from the bottom left, touch the axis at `−3`, dip down, pass through `(0, −9)`, then rise and cross at 1.'],
+ ['','Join it up. Come up from the bottom left, touch the axis at `−3`, go down again, pass through `(0, −9)`, then go up and cross at 1.'],
 ],{ans:'Zeros: `−3` (touches) and 1 (crosses). y-intercept `(0, −9)`. Falls on the left, rises on the right.',
  viz:{g:[-5,2.4,-13,8],tick:[1,2],lab:[1,4],alt:'Graph of f(x) = (x − 1)(x + 3) squared',items:[
   {p:[1,0],c:'o',at:1},{p:[-3,0],c:'o',at:1},
@@ -1014,7 +1085,7 @@ Q(1,'Sketch `f(x) = (x − 1)(x + 3)^2`. Give the zeros, the y-intercept and the
   {f:x=>(x-1)*(x+3)*(x+3),c:'b',at:5}]}}),
 Q(2,'For `f(x) = x(x − 4)(x + 1)` give the zeros, the y-intercept, the end behaviour and the intervals where `f(x) > 0`.',[
  ['x = 0, ~ x = 4, ~ x = −1','Zeros: set each factor equal to 0. Every factor has power 1, so the graph crosses the axis at all three.'],
- ['f(0) = 0','y-intercept: put `x = 0`. The graph passes through the origin.'],
+ ['f(0) = 0','y-intercept: put `x = 0`. The graph passes through the point `(0, 0)`.'],
  ['x · x · x = x^3','Degree 3 with a positive sign. The graph falls on the left and rises on the right.'],
  ['f(−2) = −12, ~ f(−0.5) = 1.125, ~ f(1) = −6, ~ f(5) = 30','The zeros cut the x-axis into four parts. Test one x-value in each part to find the sign there.'],
  ['f(x) > 0 ~ "on" ~ (−1, 0) ~ "and" ~ (4, ∞)','The graph is above the x-axis in the two parts where the test value was positive.'],
@@ -1027,9 +1098,9 @@ Q(2,'For `f(x) = x(x − 4)(x + 1)` give the zeros, the y-intercept, the end beh
 Q(3,'Sketch `f(x) = x(x + 2)^2`. Give the zeros, the y-intercept and the end behaviour.',[
  ['x = 0 ~ "and" ~ x = −2','Zeros: set each factor equal to 0.'],
  ['','`x` has power 1, so the graph crosses the axis at 0. `(x + 2)` is squared, so the graph touches the axis at `−2` and turns back.'],
- ['f(0) = 0','y-intercept: put `x = 0`. The graph passes through the origin.'],
+ ['f(0) = 0','y-intercept: put `x = 0`. The graph passes through the point `(0, 0)`.'],
  ['x · x^2 = x^3','Degree 3 with a positive sign. The graph falls on the left and rises on the right.'],
- ['','Join it up. Come up from the bottom left, touch the axis at `−2`, dip a little, then cross at 0 and keep rising.'],
+ ['','Join it up. Come up from the bottom left, touch the axis at `−2`, go down a little, then cross at 0 and keep going up.'],
 ],{ans:'Zeros: `−2` (touches) and 0 (crosses). y-intercept `(0, 0)`. Falls on the left, rises on the right.',
  viz:{g:[-3.7,1.5,-4,5],tick:[1,1],alt:'Graph of f(x) = x(x + 2) squared',items:[
   {p:[0,0],c:'o',at:1},{p:[-2,0],c:'o',at:1},
@@ -1050,9 +1121,9 @@ Q(4,'For `f(x) = −(x − 1)(x + 2)(x − 3)` give the zeros, the y-intercept, 
   {xb:[-3.3,-2],c:'g',at:5},{xb:[1,3],c:'g',at:5}]}}),
 Q(5,'Solve `(x + 1)(x − 3) < 0` using a graph.',[
  ['x = −1 ~ "and" ~ x = 3','Think of the graph of `y = (x + 1)(x − 3)`. Its zeros are `−1` and 3.'],
- ['(x + 1)(x − 3) = x^2 − 2x − 3','Expanded, the `x^2` term is positive. So this is a parabola that opens upward.'],
- ['','“Less than 0” means below the x-axis. A parabola that opens upward is below the axis between its two zeros.'],
- ['−1 < x < 3','The endpoints are left out. At `−1` and 3 the product equals 0, and 0 is not less than 0. Test `x = 0`: `(1)(−3) = −3`, which is below 0.'],
+ ['(x + 1)(x − 3) = x^2 − 2x − 3','After expanding, the `x^2` term is positive. So this is a parabola that opens up.'],
+ ['','“Less than 0” means below the x-axis. A parabola that opens up is below the axis between its two zeros.'],
+ ['−1 < x < 3','The endpoints are not included. At `−1` and 3 the product equals 0, and 0 is not less than 0. Test `x = 0`: `(1)(−3) = −3`, which is below 0.'],
 ],{ans:'`−1 < x < 3`',
  viz:{g:[-3,5,-5,6],tick:[1,1],lab:[1,2],alt:'Parabola through −1 and 3, below the x-axis between them',items:[
   {p:[-1,0],open:1,c:'o',at:1},{p:[3,0],open:1,c:'o',at:1},
@@ -1062,7 +1133,7 @@ Q(6,'Sketch `f(x) = x^2(x − 2)^2`. Say which zeros cross or touch, and describ
  ['x = 0 ~ "and" ~ x = 2','Zeros: `x^2 = 0` gives 0 and `(x − 2)^2 = 0` gives 2.'],
  ['','Both factors are squared. So the graph touches the axis at 0 and at 2, and does not cross at either.'],
  ['x^2 · x^2 = x^4','Degree 4 with a positive sign. Both ends of the graph rise.'],
- ['f(1) = (1)^2(1 − 2)^2 = 1','Between the zeros the graph makes a small hill. Halfway, at `x = 1`, the height is 1.'],
+ ['f(1) = (1)^2(1 − 2)^2 = 1','Between the zeros the graph goes up and comes back down. In the middle, at `x = 1`, the height is 1.'],
  ['f(x) ≥ 0 ~ "for every" x','Squares are never negative, so the graph never goes below the x-axis.'],
 ],{ans:'Zeros 0 and 2, and the graph touches at both. Both ends rise. `f(x) ≥ 0` everywhere.',
  viz:{g:[-1.3,3.3,-1,5],tick:[1,1],alt:'Graph of f(x) = x squared times (x − 2) squared',items:[
@@ -1078,8 +1149,8 @@ idea('Write the restrictions first, then clear the fractions',[
  ['#b{3}#v{(x + 4)} = #g{5}#o{(x − 2)}','One fraction equals one fraction, so cross-multiply. Each top multiplies the other bottom.'],
  ['3x + 12 = 5x − 10','Expand both sides.'],
  ['22 = 2x, ~ "so" x = 11','Add 10 to both sides and subtract `3x`. Then divide by 2.'],
- ['!@f{3}{11 − 2} = @f{3}{9} = @f{1}{3}, ~ @f{5}{11 + 4} = @f{5}{15} = @f{1}{3} ✓','11 is not a restricted value, so it is allowed. Check: both sides give one third.'],
- ['','If an answer is one of the restricted values, reject it. It would mean dividing by 0.'],
+ ['!@f{3}{11 − 2} = @f{3}{9} = @f{1}{3}, ~ @f{5}{11 + 4} = @f{5}{15} = @f{1}{3} ✓','11 is not one of the restrictions, so it is allowed. Check: both sides give one third.'],
+ ['','If an answer is one of the restrictions, reject it. It would mean dividing by 0.'],
 ],{start:'@f{#b{3}}{#o{x − 2}} = @f{#g{5}}{#v{x + 4}}',viz:{nl:1,g:[-6,12],alt:'Number line with 2 and −4 crossed out and 11 marked',items:[
   {p:[2,0],x:1,c:'r',at:1,t:'not allowed',d:'n'},{p:[-4,0],x:1,c:'r',at:1,t:'not allowed',d:'n'},
   {p:[11,0],c:'g',at:5,t:'x = 11',d:'n'}]}}),
@@ -1088,40 +1159,40 @@ Q(1,'Solve. State the restrictions first.',[
  ['#b{4}#v{(x + 1)} = #g{6}#o{(x − 3)}','Cross-multiply. Each top multiplies the other bottom.'],
  ['4x + 4 = 6x − 18','Expand both sides.'],
  ['22 = 2x, ~ "so" x = 11','Add 18 to both sides and subtract `4x`. Then divide by 2.'],
- ['!@f{4}{11 − 3} = @f{4}{8} = @f{1}{2}, ~ @f{6}{11 + 1} = @f{6}{12} = @f{1}{2} ✓','11 is not restricted. Check: both sides give one half.'],
+ ['!@f{4}{11 − 3} = @f{4}{8} = @f{1}{2}, ~ @f{6}{11 + 1} = @f{6}{12} = @f{1}{2} ✓','11 is allowed. Check: both sides give one half.'],
 ],{start:'@f{#b{4}}{#o{x − 3}} = @f{#g{6}}{#v{x + 1}}',ans:'Restrictions `x ≠ 3` and `x ≠ −1`. Solution `x = 11`.'}),
 Q(2,'Solve. State the restrictions and check both answers.',[
  ['x ≠ 0, ~ x ≠ −2','Restrictions: `x` and `x + 2` must not be 0.'],
- ['4(x + 2) + 4x = 3x(x + 2)','There are three fractions, so multiply every term by the common denominator `4x(x + 2)`. In each term its own denominator cancels.'],
+ ['4(x + 2) + 4x = 3x(x + 2)','There are three fractions, so multiply every term by the common denominator `4x(x + 2)`. In each term the denominator goes away.'],
  ['8x + 8 = 3x^2 + 6x','Expand both sides. On the left, `4x + 8 + 4x = 8x + 8`.'],
  ['3x^2 − 2x − 8 = 0','Move everything to one side.'],
  ['(3x + 4)(x − 2) = 0','Factor. Check by expanding: `3x^2 − 6x + 4x − 8`.'],
  ['x = 2 ~ "or" ~ x = −@f{4}{3}','Set each factor equal to 0.'],
- ['@f{1}{2} + @f{1}{4} = @f{3}{4} ✓ ~~ −@f{3}{4} + @f{3}{2} = @f{3}{4} ✓','Neither value is restricted. Check both. For `x = −@f{4}{3}`: `@f{1}{x} = −@f{3}{4}`, and `x + 2 = @f{2}{3}`, so `@f{1}{x + 2} = @f{3}{2}`.'],
+ ['@f{1}{2} + @f{1}{4} = @f{3}{4} ✓ ~~ −@f{3}{4} + @f{3}{2} = @f{3}{4} ✓','Both values are allowed. Check both. For `x = −@f{4}{3}`: `@f{1}{x} = −@f{3}{4}`, and `x + 2 = @f{2}{3}`, so `@f{1}{x + 2} = @f{3}{2}`.'],
 ],{start:'@f{1}{x} + @f{1}{x + 2} = @f{3}{4}',ans:'Restrictions `x ≠ 0` and `x ≠ −2`. Solutions `x = 2` and `x = −@f{4}{3}`.'}),
 Q(3,'Solve.',[
  ['!x ≠ −2, ~ x ≠ 4','Restrictions: `x + 2` and `x − 4` must not be 0.'],
  ['#b{5}#v{(x − 4)} = #g{3}#o{(x + 2)}','Cross-multiply.'],
  ['5x − 20 = 3x + 6','Expand both sides.'],
  ['2x = 26, ~ "so" x = 13','Subtract `3x` and add 20. Then divide by 2.'],
- ['!@f{5}{13 + 2} = @f{5}{15} = @f{1}{3}, ~ @f{3}{13 − 4} = @f{3}{9} = @f{1}{3} ✓','13 is not restricted. Check: both sides give one third.'],
+ ['!@f{5}{13 + 2} = @f{5}{15} = @f{1}{3}, ~ @f{3}{13 − 4} = @f{3}{9} = @f{1}{3} ✓','13 is allowed. Check: both sides give one third.'],
 ],{start:'@f{#b{5}}{#o{x + 2}} = @f{#g{3}}{#v{x − 4}}',ans:'`x = 13`'}),
 Q(4,'Solve.',[
  ['x ≠ 5','Restriction: `x − 5` must not be 0.'],
  ['x = 5 + 2(x − 5)','Multiply every term by `(x − 5)`. The two fractions lose their denominators, and the 2 becomes `2(x − 5)`.'],
  ['x = 2x − 5','Expand: `5 + 2x − 10 = 2x − 5`.'],
- ['#x{x = 5}','Subtract x and add 5. But 5 is the restricted value. It would make the denominators 0, so reject it.'],
-],{start:'@f{x}{x − 5} = @f{5}{x − 5} + 2',ans:'*No solution.* The only candidate, `x = 5`, is restricted.'}),
+ ['#x{x = 5}','Subtract x and add 5. But 5 is not allowed. It would make the denominators 0, so reject it.'],
+],{start:'@f{x}{x − 5} = @f{5}{x − 5} + 2',ans:'*No solution.* The only possible answer, `x = 5`, is not allowed.'}),
 Q(5,'Solve.',[
  ['x ≠ 0','Restriction: x must not be 0.'],
  ['8 + 6 = 7x','Multiply every term by the common denominator `4x`. `@f{2}{x} × 4x = 8`, `@f{3}{2x} × 4x = 6`, and `@f{7}{4} × 4x = 7x`.'],
  ['x = 2','`14 = 7x`. Divide by 7.'],
- ['@f{2}{2} + @f{3}{4} = 1 + @f{3}{4} = @f{7}{4} ✓','2 is not restricted. Check in the original equation.'],
+ ['@f{2}{2} + @f{3}{4} = 1 + @f{3}{4} = @f{7}{4} ✓','2 is allowed. Check in the original equation.'],
 ],{start:'@f{2}{x} + @f{3}{2x} = @f{7}{4}',ans:'`x = 2`'}),
 Q(6,'Solve.',[
  ['x ≠ 3','Restriction: `x − 3` must not be 0.'],
- ['x^2 = 9','Multiply both sides by `(x − 3)`. The denominators cancel.'],
- ['#x{x = 3} ~ "or" ~ x = −3','Take the square root of both sides. 3 is the restricted value, so reject it.'],
+ ['x^2 = 9','Multiply both sides by `(x − 3)`. The denominators go away.'],
+ ['#x{x = 3} ~ "or" ~ x = −3','Take the square root of both sides. 3 is not allowed, so reject it.'],
  ['@f{(−3)^2}{−3 − 3} = @f{9}{−6} = −@f{3}{2} ✓','Check `x = −3`. Both sides have the same top, 9, and the same bottom, `−6`.'],
 ],{start:'@f{x^2}{x − 3} = @f{9}{x − 3}',ans:'`x = −3`'}),
 ]);
@@ -1132,7 +1203,7 @@ idea('Squaring can add an answer that does not work',[
  ['x + 7 = x^2 + 2x + 1','Expand `(x + 1)^2 = (x + 1)(x + 1)`.'],
  ['x^2 + x − 6 = 0','Move everything to one side.'],
  ['(x + 3)(x − 2) = 0, ~ "so" x = −3 ~ "or" ~ x = 2','Factor and set each factor equal to 0.'],
- ['x = −3: ~ @s{4} = 2 ~ "but" ~ x + 1 = −2 ✗','Squaring hides signs, because `2^2` and `(−2)^2` are both 4. So always check each answer in the original equation. For `−3` the two sides are 2 and `−2`.'],
+ ['x = −3: ~ @s{4} = 2 ~ "but" ~ x + 1 = −2 ✗','Squaring loses the minus sign, because `2^2` and `(−2)^2` are both 4. So always check each answer in the original equation. For `−3` the two sides are 2 and `−2`.'],
  ['x = 2: ~ @s{9} = 3 ~ "and" ~ x + 1 = 3 ✓','This one works. An answer that fails the check, like `−3`, is called extraneous. The graph shows it too: the curve and the line meet only at `x = 2`.'],
 ],{start:'@s{x + 7} = x + 1',viz:{g:[-8,5,-4,5],tick:[1,1],lab:[2,1],alt:'The curve y = root of (x + 7) and the line y = x + 1 meet once, at (2, 3)',items:[
   {f:x=>x>=-7?Math.sqrt(x+7):NaN,dom:[-7,5],c:'b'},{f:x=>x+1,c:'o'},
@@ -1198,7 +1269,7 @@ Q(2,'(a) Justify each step of `x^2 − x − 12 = 0 → (x − 4)(x + 3) = 0 →
  ['x = 4 ~ "or" ~ x = −3','*Zero-product property.* If a product is 0, one of the factors is 0.'],
  ['!@s{x} = −3 ~ → ~ x = 9','(b) Squaring both sides gives 9.'],
  ['@s{9} = 3 ≠ −3 ✗','Check it: the root of 9 is 3. A square root is never negative, so the original equation has no solution. Squaring removed the minus sign and made the false answer 9.'],
-],{ans:'(a) Factoring, then the zero-product property. (b) Squaring loses the sign, so 9 appears, but `@s{9} = 3`. The value 9 is extraneous.'}),
+],{ans:'(a) Factoring, then the zero-product property. (b) Squaring loses the minus sign, so you get 9. But `@s{9} = 3`, so 9 is extraneous.'}),
 Q(3,'Give a reason for each step.',[
  ['5x − 5 = 2x + 7','*Distributive property.* The 5 multiplies both x and `−1`.'],
  ['3x − 5 = 7','*Subtraction property of equality.* `2x` is subtracted from both sides.'],
@@ -1217,7 +1288,7 @@ idea('The solutions of `f(x) = g(x)` are where the two graphs meet',[
  ['x^2 − x − 6 = 0','By algebra: set the two expressions equal and move everything to one side.'],
  ['(x − 3)(x + 2) = 0, ~ "so" x = 3 ~ "or" ~ x = −2','Factor and set each factor equal to 0. These are the x-values of the meeting points.'],
  ['y = 3 + 2 = 5, ~ y = −2 + 2 = 0','Put each x into the line `y = x + 2` to get its y-value. The meeting points are `(3, 5)` and `(−2, 0)`.'],
- ['x^2 − 4 < x + 2 ~ "when" ~ −2 < x < 3','For an inequality, compare heights. Between the meeting points the parabola is below the line. Outside them it is above the line.'],
+ ['x^2 − 4 < x + 2 ~ "when" ~ −2 < x < 3','For an inequality, look at which graph is higher. Between the meeting points the parabola is below the line. Outside them it is above the line.'],
 ],{start:'x^2 − 4 = x + 2',viz:{g:[-5,5,-6,9],tick:[1,1],lab:[1,2],alt:'A parabola and a line meeting at (−2, 0) and (3, 5)',items:[
   {f:x=>x*x-4,c:'b'},{f:x=>x+2,c:'o'},
   {tx:[0.4,-5.5],s:'y = x² − 4',c:'b'},{tx:[-4.8,-4.4],s:'y = x + 2',c:'o'},
@@ -1232,10 +1303,10 @@ Q(1,'Find the intersection points of `y = x^2 + 2` and `y = 3x`.',[
   {f:x=>x*x+2,c:'b'},{f:x=>3*x,c:'o'},
   {p:[1,3],c:'g',at:3,t:'(1, 3)',d:'se'},{p:[2,6],c:'g',at:3,t:'(2, 6)',d:'se'}]}}),
 Q(2,'For the same functions, find the x-values where `x^2 + 2 > 3x`. Explain using the intersection points.',[
- ['x = 1 ~ "and" ~ x = 2','From Question 1, the graphs meet at these x-values. They split the x-axis into three parts.'],
- ['','The parabola opens upward. So it is above the line outside the meeting points and below the line between them.'],
+ ['x = 1 ~ "and" ~ x = 2','From Question 1, the graphs meet at these x-values. They cut the x-axis into three parts.'],
+ ['','The parabola opens up. So it is above the line outside the meeting points and below the line between them.'],
  ['x = 0: ~ 2 > 0 ✓ ~~ x = 1.5: ~ 4.25 > 4.5 ✗ ~~ x = 3: ~ 11 > 9 ✓','Test one value in each part to make sure.'],
- ['x < 1 ~ "or" ~ x > 2','The endpoints are left out, because there the two sides are equal.'],
+ ['x < 1 ~ "or" ~ x > 2','The endpoints are not included, because there the two sides are equal.'],
 ],{ans:'`x < 1` or `x > 2`',
  viz:{g:[-2,4.2,-2,12],tick:[1,2],alt:'The same parabola and line, shaded where the parabola is higher',items:[
   {f:x=>x*x+2,c:'b'},{f:x=>3*x,c:'o'},{p:[1,3],open:1,c:'g'},{p:[2,6],open:1,c:'g'},
@@ -1250,9 +1321,9 @@ Q(3,'Find the intersection points of `y = x^2 − 3` and `y = x − 1`.',[
   {p:[2,1],c:'g',at:3,t:'(2, 1)',d:'se'},{p:[-1,-2],c:'g',at:3,t:'(−1, −2)',d:'nw'}]}}),
 Q(4,'For the same functions, find where `x^2 − 3 < x − 1`.',[
  ['x = −1 ~ "and" ~ x = 2','From Question 3, the graphs meet at these x-values.'],
- ['','The parabola opens upward, so it is below the line between the meeting points.'],
+ ['','The parabola opens up, so it is below the line between the meeting points.'],
  ['x = 0: ~ −3 < −1 ✓','Test a value between them.'],
- ['−1 < x < 2','The endpoints are left out, because there the two sides are equal.'],
+ ['−1 < x < 2','The endpoints are not included, because there the two sides are equal.'],
 ],{ans:'`−1 < x < 2`',
  viz:{g:[-3.5,4,-5,7],tick:[1,1],lab:[1,2],alt:'The same parabola and line, shaded where the parabola is lower',items:[
   {f:x=>x*x-3,c:'b'},{f:x=>x-1,c:'o'},{p:[2,1],open:1,c:'g'},{p:[-1,-2],open:1,c:'g'},
