@@ -65,6 +65,12 @@ body.film .row,body.film .num{transition:background-color .7s ease,color .7s eas
 body.film .screen.two .rowsw{column-count:2;column-gap:40px;column-fill:auto}
 body.film .row,body.film .ans{break-inside:avoid}
 body.film .qtext{margin-top:0}
+body.film .qtext.long{font-size:1.08rem}
+body.film .screen.hasviz.stack{grid-template-areas:"q" "viz" "rows"}
+body.film .screen.hasviz.stack .viz{max-width:46rem}
+body.film .screen.hasviz.tee{grid-template-areas:"q viz" "rows viz" "rows rows2"}
+body.film .screen.tee .rows2w{grid-area:rows2}
+body.film .screen.tee .viz svg.graph{width:auto;max-width:100%;margin:0 auto}
 
 /* home */
 .homew{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
@@ -414,7 +420,7 @@ function fly(prev,now){
 
 /* ---------- the player ---------- */
 const stage=$('#stage'),chips=$('#chips'),where=$('#where'),nextB=$('#next'),backB=$('#back'),dots=$('#dots');
-let si=-1,ki=0,n=0,viz=null,rowsEl=null,ansEl=null,mathLog=[];
+let si=-1,ki=0,n=0,viz=null,rowsEl=null,rows2El=null,splitAt=null,ansEl=null,mathLog=[];
 let done={};try{done=JSON.parse(localStorage.getItem('g11rev')||'{}')||{};}catch(e){done={};}
 const save=()=>{try{localStorage.setItem('g11rev',JSON.stringify(done));}catch(e){}};
 const cur=()=>SECTIONS[si].screens[ki];
@@ -447,12 +453,13 @@ function show(s,k,full,animate){
   const scr=el('div','screen'+(sc.viz?' hasviz':''));
   const q=el('div','q'),nq=sc0.screens.filter(x=>x.k==='q').length;
   q.append(el('div','tag',sc.k==='idea'?'The idea':'Question '+sc.h.slice(1)+' of '+nq));
-  q.append(el('h2','qtext',T(sc.q)));
+  const qt=el('h2','qtext',T(sc.q));if(FILM&&sc.q.replace(/[`*]/g,'').length>150)qt.classList.add('long');q.append(qt);
   if(sc.opts){const ul=el('ul','opts');sc.opts.forEach(o=>ul.append(el('li','',T(o))));q.append(ul);}
   mathLog=[];
   if(sc.start){const st=el('div','start',M(sc.start));q.append(st);mathLog.push(st);}
   scr.append(q);
   let vh=null;if(sc.viz){vh=el('div','viz');scr.append(vh);}
+  rows2El=null;splitAt=null;
   const rw=el('div','rowsw');rowsEl=el('ol','rows');ansEl=el('div','ans');ansEl.hidden=true;rw.append(rowsEl,ansEl);scr.append(rw);
   stage.append(scr);
   viz=sc.viz?makeViz(sc.viz,vh,sc0.id+'-'+(k+1)):null;
@@ -472,7 +479,7 @@ function addRow(anim){
   if(m){me=el('div','rm',M(m));b.append(me);}
   if(w)b.append(el('div','rw',T(w)));
   li.append(b);
-  rowsEl.querySelectorAll('.cur').forEach(e=>e.classList.remove('cur'));li.classList.add('cur');rowsEl.append(li);
+  stage.querySelectorAll('.row.cur').forEach(e=>e.classList.remove('cur'));li.classList.add('cur');(rows2El&&splitAt!=null&&n>splitAt?rows2El:rowsEl).append(li);
   const last=n===sc.steps.length;
   if(last&&sc.ans){ansEl.innerHTML='<span class="anst">Answer</span>'+T(sc.ans);ansEl.hidden=false;}
   if(anim){
@@ -530,32 +537,66 @@ window.addEventListener('hashchange',route);
 /* ---------- film mode (index.html?film): each screen is laid out to fill one 16:9 slide, and the
    animations can be stepped frame by frame so they can be recorded as video clips ---------- */
 const FIT={},FMIN=13,FMAX=21;let FA=[];
-function filmLayout(scr,mode){
+const FRATIO={A1:1.2,A2:1.6,A3:2.1,T:1.2};
+/* layout T: the first k steps sit beside the picture, the rest continue under it */
+function filmSplit(scr,k){
+  const rw=scr.querySelector('.rowsw');let r2=scr.querySelector('.rows2w');
+  if(k==null){if(r2){[...rows2El.children].forEach(li=>rowsEl.append(li));rw.append(ansEl);r2.remove();}rows2El=null;splitAt=null;return;}
+  if(!r2){r2=el('div','rows2w');rows2El=el('ol','rows');r2.append(rows2El);scr.append(r2);}
+  r2.append(ansEl);
+  const all=[...rowsEl.children,...rows2El.children];
+  all.forEach((li,i)=>(i<k?rowsEl:rows2El).append(li));
+  splitAt=k;
+}
+function filmLayout(scr,mode,k){
   const H=stage.clientHeight-32,W=stage.clientWidth-80,rem=parseFloat(getComputedStyle(document.documentElement).fontSize);
-  const q=scr.querySelector('.q'),rw=scr.querySelector('.rowsw'),svg=scr.querySelector('.viz svg');
-  scr.classList.toggle('two',mode==='C');
+  const q=scr.querySelector('.q'),rw=scr.querySelector('.rowsw'),vz=scr.querySelector('.viz'),svg=scr.querySelector('.viz svg');
+  filmSplit(scr,mode==='T'?k:null);
+  scr.classList.toggle('two',mode==='C'||mode==='S');
+  scr.classList.toggle('stack',mode==='S');
+  scr.classList.toggle('tee',mode==='T');
   scr.style.width=(mode==='B'?Math.min(W,58*rem):W)+'px';
-  rw.style.height=mode==='C'?Math.max(60,H-q.offsetHeight-16)+'px':'';
-  if(svg)svg.style.maxHeight=(H-8)+'px';
+  scr.style.gridTemplateColumns=FRATIO[mode]?'minmax(0,'+FRATIO[mode]+'fr) minmax(0,1fr)':'';
+  scr.style.gridTemplateRows='';
+  if(svg)svg.style.maxHeight=(mode==='T'?Math.round(H*.52):H-8)+'px';
+  if(mode==='T')scr.style.gridTemplateRows='auto '+Math.max(0,vz.offsetHeight-q.offsetHeight-16)+'px auto';
+  rw.style.height=mode==='C'?Math.max(60,H-q.offsetHeight-16)+'px':mode==='S'?Math.max(60,H-q.offsetHeight-vz.offsetHeight-32)+'px':'';
   return H;
 }
 function filmFits(scr,mode,f){
   document.documentElement.style.fontSize=f+'px';
+  if(mode==='T'){            /* try every place to break the steps; keep the first that fits */
+    const N=cur().steps.length,H=stage.clientHeight-32;
+    for(let k=N-1;k>=1;k--){filmLayout(scr,'T',k);if(scr.offsetHeight<=H){filmFits.k=k;return true;}}
+    return false;}
   const H=filmLayout(scr,mode),rw=scr.querySelector('.rowsw');
-  return mode==='C'?(rw.scrollWidth<=rw.clientWidth+1&&scr.querySelector('.q').offsetHeight<H*.55):scr.offsetHeight<=H;
+  return (mode==='C'||mode==='S')?(rw.scrollWidth<=rw.clientWidth+1&&rw.offsetHeight>H*.3):scr.offsetHeight<=H;
 }
-function filmApply(scr,key){const fit=FIT[key];if(!fit)return;document.documentElement.style.fontSize=fit.f+'px';filmLayout(scr,fit.mode);}
+function filmApply(scr,key){const fit=FIT[key];if(!fit)return;document.documentElement.style.fontSize=fit.f+'px';filmLayout(scr,fit.mode,fit.k);}
 const plain=t=>String(t||'').replace(/@f\{([^{}]*)\}\{([^{}]*)\}/g,'($1)/($2)').replace(/@s\{([^{}]*)\}/g,'√($1)').replace(/#[a-z]\{([^{}]*)\}/g,'$1').replace(/[`*"~!]/g,' ').replace(/\s+/g,' ').trim();
 window.__film={
   list:()=>SECTIONS.map((s,a)=>s.screens.map((sc,b)=>({s:a,k:b,id:s.id+'-'+(b+1),sec:(s.n==='S1'?'Sheet 1: ':'Topic '+s.n+': ')+s.title,h:sc.h}))).flat(),
   open(s,k){
     const key=SECTIONS[s].id+'-'+k;delete FIT[key];show(s,k,true,false);
-    const scr=stage.firstChild,sc=cur();let best=null;
-    for(const m of (sc.viz?['A']:['B','C'])){let ok=null;
-      if(filmFits(scr,m,FMAX))ok=FMAX;
-      else if(filmFits(scr,m,FMIN)){let lo=FMIN,hi=FMAX;for(let i=0;i<8;i++){const mid=(lo+hi)/2;if(filmFits(scr,m,mid))lo=mid;else hi=mid;}ok=Math.floor(lo*4)/4;}
-      if(ok!=null&&(!best||ok>best.f+.5))best={mode:m,f:ok};}
-    if(!best)best={mode:sc.viz?'A':'C',f:FMIN,over:true};
+    const scr=stage.firstChild,sc=cur();let best=null;const got={};
+    const fitOf=m=>{
+      if(filmFits(scr,m,FMAX))return FMAX;
+      if(!filmFits(scr,m,FMIN))return null;
+      let lo=FMIN,hi=FMAX;for(let i=0;i<8;i++){const mid=(lo+hi)/2;if(filmFits(scr,m,mid))lo=mid;else hi=mid;}
+      return Math.floor(lo*4)/4;};
+    if(sc.viz){
+      /* give the picture less room only when that makes the words clearly bigger */
+      for(const m of (sc.viz.nl?['A1','A2','A3','S']:['A1','A2','A3'])){const f=got[m]=fitOf(m);if(f!=null&&(!best||f>best.f+.75))best={mode:m,f};}
+      if(!best)best={mode:'A3',f:FMIN,over:true};
+      if(best.f<17&&cur().steps.length>=4){const t=got.T=fitOf('T');if(t!=null&&t>best.f+1){filmFits(scr,'T',t);best={mode:'T',f:t,k:filmFits.k};}}
+    }else{
+      const b=fitOf('B'),c=fitOf('C');got.B=b;got.C=c;
+      /* one column when it is big enough to read easily, two columns only when one would be small */
+      if(b!=null&&(b>=17.5||c==null||c<=b+.5))best={mode:'B',f:b};
+      else if(c!=null)best={mode:'C',f:c};
+      else best={mode:'C',f:FMIN,over:true};
+    }
+    best.tried=got;
     FIT[key]=best;show(s,k,false,false);
     return {id:SECTIONS[s].id+'-'+(k+1),n0:n,steps:sc.steps.length,fit:best,head:where.textContent+' | '+$('#qlab').textContent,
       note:plain(sc.q)+(sc.start?'  '+plain(sc.start):'')+(sc.ans?'\nAnswer: '+plain(sc.ans):'')};

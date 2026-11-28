@@ -60,7 +60,7 @@ bg(s)
 nq = sum(1 for r in man if r['h'].startswith('Q'))
 text(s, 0.9, 1.15, 11.5, 0.5, 'GRADE 11 MATHS  ·  FINAL EXAM REVISION', 20, True, BLUE)
 text(s, 0.9, 1.8, 11.5, 2.2, 'Every revision question, solved one step at a time', 54, True)
-text(s, 0.9, 4.35, 11.2, 1.0, 'Both revision sheets are here: %d questions. Each slide is one question.' % nq, 24)
+text(s, 0.9, 4.35, 11.2, 1.0, 'Both revision sheets are here: %d questions. Each slide is one question, or one short idea that opens a topic.' % nq, 24)
 card = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.9), Inches(5.35), Inches(11.5), Inches(1.35))
 card.adjustments[0] = 0.18
 card.fill.solid()
@@ -90,17 +90,16 @@ for r in man:
         mv.name = 'vd%02d_%03d' % (k, k)
     s.notes_slide.notes_text_frame.text = r['head'] + '\n' + r['note']
 
-# contents entries: two columns of linked rows
+# contents entries: one linked row per topic
 names = list(first_of)
-half = (len(names) + 1) // 2
 for i, name in enumerate(names):
-    col, row = divmod(i, half)
     idx, target = first_of[name]
     count = sum(1 for r in man if r['sec'] == name and r['h'].startswith('Q'))
-    tb = text(toc, 0.9 + col * 6.0, 2.0 + row * 0.62, 5.7, 0.5, name, 18, True, BLUE)
+    tb = text(toc, 0.9, 1.95 + i * 0.35, 11.5, 0.33, name, 17, True, BLUE)
+    tb.text_frame.word_wrap = False
     tb.click_action.target_slide = target
     r2 = tb.text_frame.paragraphs[0].add_run()
-    r2.text = '   %d questions' % count
+    r2.text = '     %d questions' % count
     r2.font.size, r2.font.name = Pt(15), 'Segoe UI'
     r2.font.color.rgb = RGBColor.from_string(INK)
 

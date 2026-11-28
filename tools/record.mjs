@@ -66,6 +66,13 @@ for (const sc of mine) {
   const info = await ev(`__film.open(${sc.s},${sc.k})`);
   const rec = { ...sc, ...info, clips: [] };
   fs.writeFileSync(path.join(OUT, info.id + '_s00.png'), await shot());
+  if (process.env.FITONLY) {            // layout check only: no clips, just the final picture
+    for (let step = info.n0 + 1; step <= info.steps; step++) { await ev('__film.step()'); await ev('__film.settle()'); }
+    fs.writeFileSync(path.join(OUT, info.id + '_final.png'), await shot());
+    manifest.push(rec);
+    console.log(`${info.id}: font ${info.fit.f}px, layout ${info.fit.mode}  ${JSON.stringify(info.fit.tried)}`);
+    continue;
+  }
   for (let step = info.n0 + 1; step <= info.steps; step++) {
     const D = await ev('__film.step()');
     const N = Math.max(12, Math.ceil(D * STRETCH / 1000 * FPS));

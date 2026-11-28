@@ -65,6 +65,12 @@ body.film .row,body.film .num{transition:background-color .7s ease,color .7s eas
 body.film .screen.two .rowsw{column-count:2;column-gap:40px;column-fill:auto}
 body.film .row,body.film .ans{break-inside:avoid}
 body.film .qtext{margin-top:0}
+body.film .qtext.long{font-size:1.08rem}
+body.film .screen.hasviz.stack{grid-template-areas:"q" "viz" "rows"}
+body.film .screen.hasviz.stack .viz{max-width:46rem}
+body.film .screen.hasviz.tee{grid-template-areas:"q viz" "rows viz" "rows rows2"}
+body.film .screen.tee .rows2w{grid-area:rows2}
+body.film .screen.tee .viz svg.graph{width:auto;max-width:100%;margin:0 auto}
 
 /* home */
 .homew{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
