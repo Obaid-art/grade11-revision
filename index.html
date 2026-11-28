@@ -1,0 +1,1291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grade 11 Maths Final Revision</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap">
+<style>
+/* Layout: a one-screen lesson player. Top bar names the topic, the board shows the working on the left and the picture on the right, big Back and Next sit at the bottom. */
+:root{
+  --bg:#f2f5fb; --panel:#ffffff; --ink:#101d3d; --ink2:#33446b; --line:#cdd6ea; --tint:#e3ebfb; --cur:#fff3c9;
+  --blue:#1450c4; --orange:#b54700; --green:#08744f; --violet:#6632c2; --red:#b81d3a;
+  --btn:#101d3d; --btnink:#ffffff;
+  --f-text:"Figtree",system-ui,"Segoe UI",Roboto,Arial,sans-serif;
+  --f-head:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
+  --f-math:"STIX Two Text","Cambria Math",Cambria,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0e1524; --panel:#172036; --ink:#eef2fc; --ink2:#c5cfe6; --line:#2e3c5e; --tint:#1e2b4a; --cur:#3d340f;
+  --blue:#8db6ff; --orange:#ffb27a; --green:#63d8ab; --violet:#c3abff; --red:#ff93a4;
+  --btn:#e9eefb; --btnink:#0e1524; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0e1524; --panel:#172036; --ink:#eef2fc; --ink2:#c5cfe6; --line:#2e3c5e; --tint:#1e2b4a; --cur:#3d340f;
+  --blue:#8db6ff; --orange:#ffb27a; --green:#63d8ab; --violet:#c3abff; --red:#ff93a4;
+  --btn:#e9eefb; --btnink:#0e1524; color-scheme:dark }
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--f-text);-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#app{height:100%;display:flex;flex-direction:column}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+#bar{background:var(--panel);border-bottom:1px solid var(--line);padding-block:8px}
+.barin{display:flex;align-items:center;gap:12px;max-width:1100px;margin:0 auto}
+#homeb{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:6px 14px;font-weight:700;white-space:nowrap}
+#where{font:700 1.05rem/1.25 var(--f-head);min-width:0}
+#chips{display:flex;gap:6px;overflow-x:auto;max-width:1100px;margin:8px auto 0;padding:2px}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--panel);border-radius:8px;padding:4px 11px;font-weight:700;font-size:.95rem}
+.chip.done{border-color:var(--green);color:var(--green)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+
+#stage{flex:1;min-height:0;overflow-y:auto;padding-block:20px}
+#nav{background:var(--panel);border-top:1px solid var(--line);padding-block:10px}
+.navin{display:flex;align-items:center;gap:12px;max-width:1100px;margin:0 auto}
+#back{border:1.5px solid var(--ink);background:transparent;border-radius:12px;padding:12px 18px;font-weight:700}
+#next{border:0;background:var(--btn);color:var(--btnink);border-radius:12px;padding:12px 22px;font-weight:700;font-size:1.1rem;min-width:9.5rem}
+#dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;flex:1;min-width:0}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink)}
+.dot.f{background:var(--ink)}
+body.athome #chips,body.athome #nav,body.athome #homeb{display:none}
+
+/* home */
+.homew{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.homew h1{font:700 clamp(1.9rem,5vw,2.8rem)/1.08 var(--f-head);margin:6px 0 0;text-wrap:balance}
+.lead{font-size:1.15rem;max-width:64ch;margin:0}
+.grp{font:700 1.2rem/1.3 var(--f-head);margin:10px 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.card{text-align:left;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:2px;align-content:start}
+.card:hover{border-color:var(--ink)}
+.cn{grid-row:1 / span 3;font:700 1.5rem/1.15 var(--f-head);min-width:2.1rem;color:var(--blue)}
+.ct{font-weight:700;font-size:1.08rem;line-height:1.3}
+.cs{color:var(--ink2);font-size:.98rem;line-height:1.35}
+.cpg{font-size:.95rem;font-weight:700;color:var(--green)}
+
+/* a lesson screen */
+.screen{display:grid;gap:16px 28px;max-width:780px;margin:0 auto;grid-template-columns:minmax(0,1fr)}
+.screen.hasviz{max-width:1100px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"q viz" "rows viz";align-items:start}
+.hasviz .q{grid-area:q}
+.hasviz .rowsw{grid-area:rows}
+.hasviz .viz{grid-area:viz;position:sticky;top:0}
+@media (max-width:800px){
+  .screen.hasviz{grid-template-columns:minmax(0,1fr);grid-template-areas:"q" "viz" "rows"}
+  .hasviz .viz{z-index:3;background:var(--bg);padding-block:4px}
+  .viz svg.graph{max-width:330px;margin:0 auto}
+}
+.tag{font:700 .9rem/1.3 var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.qtext{font:700 1.3rem/1.4 var(--f-text);margin:4px 0 0;text-wrap:pretty}
+.opts{margin:8px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 16px;font-size:1.1rem}
+.start{font:400 1.7rem/1.7 var(--f-math);margin-top:8px}
+.rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.row{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:12px;padding:10px 12px;border-radius:12px}
+.row.cur{background:var(--cur)}
+.num{font:700 .95rem/1 var(--f-head);width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;background:var(--tint);margin-top:.3rem}
+.row.cur .num{background:var(--ink);color:var(--panel)}
+.rm{font:400 1.5rem/1.75 var(--f-math)}
+.rw{font-size:1.05rem;color:var(--ink2);max-width:62ch}
+.row.cur .rw{color:var(--ink)}
+.ans{margin-top:12px;border:2px solid var(--green);border-radius:12px;padding:12px 16px;font-size:1.15rem}
+.anst{font:700 .9rem/1.3 var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:var(--green);display:block}
+.vcap{margin:8px 0 0;font-size:1rem;color:var(--ink2)}
+
+/* maths */
+.m{font-family:var(--f-math);font-size:1.14em;font-variant-numeric:lining-nums}
+.rm .m,.start .m,.boxm .m{font-size:1em}
+.m i{font-style:italic}
+.m sup,.m sub{font-size:.66em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;font-size:.86em;line-height:1.25}
+.fr .nu{border-bottom:.075em solid currentColor;padding:0 .28em .04em}
+.fr .de{padding:.04em .28em 0}
+.rt{display:inline-flex;align-items:flex-end;white-space:nowrap;margin-left:.05em}
+.rs{line-height:1.08;font-size:1.04em}
+.rb{border-top:.07em solid currentColor;padding:0 .1em 0 .04em;line-height:1.12;margin-left:-.03em}
+.tx{font-family:var(--f-text);font-size:.8em}
+.gap{display:inline-block;width:.8em}
+.tk{display:inline-block}
+.sg{display:inline-block;max-width:100%}
+.c-b{color:var(--blue)} .c-o{color:var(--orange)} .c-g{color:var(--green)} .c-v{color:var(--violet)} .c-r{color:var(--red)}
+.c-x{color:var(--red);text-decoration:line-through;text-decoration-thickness:.09em}
+.ok{color:var(--green);font-weight:600} .no{color:var(--red);font-weight:600}
+.ghost{position:fixed;z-index:60;pointer-events:none;margin:0;white-space:nowrap;font-family:var(--f-math)}
+
+/* pictures */
+svg.graph{width:100%;height:auto;display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.grid{stroke:var(--line);stroke-width:1}
+.axis{stroke:var(--ink);stroke-width:1.6}
+.tl{font:13px var(--f-text);fill:var(--ink)}
+.an{font:italic 15px var(--f-math);fill:var(--ink)}
+.lb{font:700 14px var(--f-text);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.lb.big{font-size:22px}
+.cv{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
+.seg{stroke-width:2.2;stroke-linecap:round}
+.dash{stroke-dasharray:6 5}
+.rng{stroke-width:7;stroke-linecap:round}
+.pt{stroke:var(--panel);stroke-width:1.5}
+.pt.open{fill:var(--panel);stroke-width:2.8}
+.xmark{stroke-width:3.4;stroke-linecap:round;fill:none}
+.band{fill-opacity:.17}
+.s-b{stroke:var(--blue)} .s-o{stroke:var(--orange)} .s-g{stroke:var(--green)} .s-v{stroke:var(--violet)} .s-r{stroke:var(--red)} .s-k{stroke:var(--ink)}
+.f-b{fill:var(--blue)} .f-o{fill:var(--orange)} .f-g{fill:var(--green)} .f-v{fill:var(--violet)} .f-r{fill:var(--red)} .f-k{fill:var(--ink)}
+.ring{fill:none;stroke:var(--line);stroke-width:3}
+.stn{fill:var(--panel);stroke:var(--ink);stroke-width:2}
+.stv{font:600 20px var(--f-math);fill:var(--ink)}
+.armline{stroke:var(--orange);stroke-width:5;stroke-linecap:round}
+.armhub{fill:var(--orange)}
+.bar{rx:4}
+.boxwrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.boxm{border-collapse:collapse;margin:0 auto;font:400 1.35rem/1.3 var(--f-math)}
+.boxm th,.boxm td{border:1.5px solid var(--line);padding:10px 16px;text-align:center;min-width:4.2rem}
+.boxm th{background:var(--tint);font-weight:400}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="bar" class="gut">
+    <div class="barin">
+      <button id="homeb" type="button">All topics</button>
+      <div id="where">Grade 11 Maths Final Revision</div>
+    </div>
+    <div id="chips"></div>
+  </header>
+  <main id="stage" class="gut"></main>
+  <footer id="nav" class="gut">
+    <div class="navin">
+      <button id="back" type="button">Back</button>
+      <div id="dots" aria-hidden="true"></div>
+      <button id="next" type="button">Next</button>
+    </div>
+  </footer>
+</div>
+<script>
+(()=>{
+'use strict';
+const NS='http://www.w3.org/2000/svg';
+const $=(s,r=document)=>r.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const S=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const REDUCED=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+const SECTIONS=[];
+const sec=(id,n,title,sub,screens)=>SECTIONS.push({id,n,title,sub,screens});
+const idea=(q,steps,o)=>Object.assign({h:'Idea',k:'idea',q,steps},o||{});
+const Q=(n,q,steps,o)=>Object.assign({h:'Q'+n,k:'q',q,steps},o||{});
+
+/* ---------- maths markup -> HTML ----------
+   #b{..} coloured piece (b o g v r, x = struck out)   @f{a}{b} fraction   @s{..} square root
+   ^ and _ raise / lower the next number, letter or {group}   "words" upright text   ~ wide gap */
+function M(src){
+  let i=0;const s=String(src);
+  const fail=()=>{throw new Error('Bad maths markup: '+src);};
+  function grp(){if(s[i]!=='{')fail();i++;const h=seq('}');if(s[i]!=='}')fail();i++;return h;}
+  function small(){if(s[i]==='{')return grp();const m=/^[-−]?\d+/.exec(s.slice(i));if(m){i+=m[0].length;return m[0].replace('-','−');}const c=s[i++];return /[a-zA-Z]/.test(c)?'<i>'+c+'</i>':esc(c);}
+  function seq(end){let o='';
+    while(i<s.length&&s[i]!==end){const c=s[i];
+      if(c==='#'){const k=s[i+1];i+=2;o+='<span class="tk c-'+k+'" data-c="'+k+'">'+grp()+'</span>';}
+      else if(c==='@'){const k=s[i+1];i+=2;
+        if(k==='f'){const a=grp(),b=grp();o+='<span class="fr"><span class="nu">'+a+'</span><span class="de">'+b+'</span></span>';}
+        else if(k==='s'){o+='<span class="rt"><span class="rs">√</span><span class="rb">'+grp()+'</span></span>';}
+        else fail();}
+      else if(c==='^'){i++;o+='<sup>'+small()+'</sup>';}
+      else if(c==='_'){i++;o+='<sub>'+small()+'</sub>';}
+      else if(c==='"'){const j=s.indexOf('"',i+1);if(j<0)fail();o+='<span class="tx">'+esc(s.slice(i+1,j))+'</span>';i=j+1;}
+      else if(c==='{'){o+=grp();}
+      else if(c==='}'){fail();}
+      else if(c==='-'){i++;o+='−';}
+      else if(c==='~'){i++;if(end===null){segs.push(o);o='';}else o+='<span class="gap"></span>';}
+      else if(c==='✓'){i++;o+='<span class="ok">✓</span>';}
+      else if(c==='✗'){i++;o+='<span class="no">✗</span>';}
+      else if(/[a-zA-Z]/.test(c)){o+='<i>'+c+'</i>';i++;}
+      else{o+=esc(c);i++;}
+    }return o;}
+  const segs=[];segs.push(seq(null));if(i<s.length)fail();
+  /* pieces separated by ~ stay whole when a line has to wrap */
+  const h=segs.length>1?segs.map(g=>'<span class="sg">'+g.trim()+'</span>').join('<span class="gap"></span> '):segs[0];
+  return '<span class="m">'+h+'</span>';
+}
+/* prose: `maths` between backticks, *bold* between stars */
+function T(src){return String(src).split('`').map((p,k)=>k%2?M(p):esc(p).replace(/\*(.+?)\*/g,'<b>$1</b>')).join('');}
+
+/* ---------- pictures ---------- */
+let UID=0;const AUDIT=[];
+const hit=(a,b,p)=>a.x-p<b.x+b.w&&a.x+a.w+p>b.x&&a.y-p<b.y+b.h&&a.y+a.h+p>b.y;
+const fadeIn=(nd,ms,delay)=>nd.animate([{opacity:0},{opacity:1}],{duration:ms||900,delay:delay||0,easing:'ease-out',fill:'backwards'});
+
+function Graph(spec,host,ctx){
+  const nl=!!spec.nl,x0=spec.g[0],x1=spec.g[1],y0=nl?-1:spec.g[2],y1=nl?1:spec.g[3];
+  const W=400,H=nl?112:(spec.h||330);
+  const mL=nl?22:(x0>=0?42:16),mR=24,mT=nl?0:22,mB=nl?0:(y0>=0?30:16);
+  const X=x=>mL+(x-x0)/(x1-x0)*(W-mL-mR);
+  const Y=nl?()=>50:y=>H-mB-(y-y0)/(y1-y0)*(H-mT-mB);
+  const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const svg=S('svg',{viewBox:'0 0 '+W+' '+H,class:'graph',role:'img','aria-label':spec.alt||'Graph'},host);
+  const cid='cp'+(++UID);
+  S('rect',{x:mL,y:mT,width:W-mL-mR,height:nl?H:H-mT-mB},S('clipPath',{id:cid},S('defs',{},svg)));
+  const gGrid=S('g',{},svg),gBand=S('g',{'clip-path':'url(#'+cid+')'},svg),gAx=S('g',{},svg),gCv=S('g',{'clip-path':'url(#'+cid+')'},svg),gTop=S('g',{},svg),gTxt=S('g',{},svg);
+  const tk=spec.tick||[1,1],lb=spec.lab||tk;
+  const ax=cl(0,x0,x1),ay=nl?0:cl(0,y0,y1);
+  const fmt=v=>{const r=Math.round(v*1000)/1000;return (r<0?'−':'')+Math.abs(r);};
+  const ticks=[];
+  if(!nl){
+    for(let k=Math.ceil(x0/tk[0]-1e-9);k*tk[0]<=x1+1e-9;k++)S('line',{x1:X(k*tk[0]),x2:X(k*tk[0]),y1:mT,y2:H-mB,class:'grid'},gGrid);
+    for(let k=Math.ceil(y0/tk[1]-1e-9);k*tk[1]<=y1+1e-9;k++)S('line',{x1:mL,x2:W-mR,y1:Y(k*tk[1]),y2:Y(k*tk[1]),class:'grid'},gGrid);
+  }
+  S('line',{x1:mL-(nl?10:0),x2:W-mR+(nl?10:0),y1:Y(ay),y2:Y(ay),class:'axis'},gAx);
+  if(!nl)S('line',{x1:X(ax),x2:X(ax),y1:mT,y2:H-mB,class:'axis'},gAx);
+  for(let k=Math.ceil(x0/lb[0]-1e-9);k*lb[0]<=x1+1e-9;k++){const x=k*lb[0];
+    if(!nl&&Math.abs(x-ax)<1e-9)continue;
+    S('line',{x1:X(x),x2:X(x),y1:Y(ay)-(nl?6:4),y2:Y(ay)+(nl?6:4),class:'axis'},gAx);
+    const t=S('text',{x:X(x),y:Y(ay)+(nl?26:17),'text-anchor':'middle',class:'tl'},gAx);t.textContent=fmt(x);ticks.push(t);}
+  if(!nl)for(let k=Math.ceil(y0/lb[1]-1e-9);k*lb[1]<=y1+1e-9;k++){const y=k*lb[1];
+    if(Math.abs(y-ay)<1e-9)continue;
+    S('line',{x1:X(ax)-4,x2:X(ax)+4,y1:Y(y),y2:Y(y),class:'axis'},gAx);
+    const t=S('text',{x:X(ax)-9,y:Y(y)+4.5,'text-anchor':'end',class:'tl'},gAx);t.textContent=fmt(y);ticks.push(t);}
+  if(!nl){const nm=spec.ax||['x','y'];
+    const a=S('text',{x:W-4,y:Y(ay)-7,'text-anchor':'end',class:'an'},gAx);a.textContent=nm[0];
+    const b=S('text',{x:X(ax)+8,y:mT-7,'text-anchor':'start',class:'an'},gAx);b.textContent=nm[1];}
+
+  const head=(xa,ya,xb,yb,sz,cls,par)=>{const a=Math.atan2(yb-ya,xb-xa);const p=[[xb,yb],[xb-sz*Math.cos(a-.42),yb-sz*Math.sin(a-.42)],[xb-sz*Math.cos(a+.42),yb-sz*Math.sin(a+.42)]];return S('polygon',{points:p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' '),class:cls},par);};
+  const obs=[],items=[],fixed=[],pend=[];
+  const samp=(xa,ya,xb,yb,w)=>{const n=Math.max(1,Math.ceil(Math.hypot(xb-xa,yb-ya)/4));for(let k=0;k<=n;k++)obs.push([xa+(xb-xa)*k/n,ya+(yb-ya)*k/n,w]);};
+  samp(mL,Y(ay),W-mR,Y(ay),.3);if(!nl)samp(X(ax),mT,X(ax),H-mB,.3);
+  const reg=(it,nodes,draw)=>items.push({at:it.at||0,to:it.to,nodes,draw});
+
+  for(const it of spec.items||[]){const c=it.c||'b';
+    if(it.f){const a=it.dom?it.dom[0]:x0,b=it.dom?it.dom[1]:x1,N=260,lo=y0-(y1-y0)*.25,hi=y1+(y1-y0)*.25;let d='',pen=false,qx=0,qy=0;
+      for(let k=0;k<=N;k++){const x=a+(b-a)*k/N;let y=it.f(x);if(!isFinite(y)){pen=false;continue;}
+        const inside=y>=y0&&y<=y1;y=cl(y,lo,hi);const px=X(x),py=Y(y);
+        d+=(pen?'L':'M')+px.toFixed(1)+' '+py.toFixed(1);if(pen&&inside)samp(qx,qy,px,py,1);pen=true;qx=px;qy=py;}
+      reg(it,[S('path',{d,class:'cv s-'+c,pathLength:1},gCv)],true);}
+    else if(it.p){const px=X(it.p[0]),py=Y(it.p[1]);let nd;
+      if(it.x)nd=S('path',{d:'M'+(px-6)+' '+(py-6)+'L'+(px+6)+' '+(py+6)+'M'+(px+6)+' '+(py-6)+'L'+(px-6)+' '+(py+6),class:'xmark s-'+c},gTop);
+      else nd=S('circle',{cx:px,cy:py,r:6,class:it.open?'pt open s-'+c:'pt f-'+c},gTop);
+      for(let k=0;k<8;k++)obs.push([px+8*Math.cos(k*Math.PI/4),py+8*Math.sin(k*Math.PI/4),2]);obs.push([px,py,2]);
+      const nodes=[nd];
+      if(it.t){const t=S('text',{class:'lb f-'+c},gTxt);t.textContent=it.t;nodes.push(t);pend.push({t,px,py,d:it.d,off:11});}
+      reg(it,nodes);}
+    else if(it.l){const xa=X(it.l[0][0]),ya=Y(it.l[0][1]),xb=X(it.l[1][0]),yb=Y(it.l[1][1]);
+      const nodes=[S('line',{x1:xa,y1:ya,x2:xb,y2:yb,class:'seg s-'+c+(it.dash?' dash':'')},gTop)];samp(xa,ya,xb,yb,1);
+      if(it.t){const t=S('text',{class:'lb f-'+c},gTxt);t.textContent=it.t;nodes.push(t);pend.push({t,px:(xa+xb)/2,py:(ya+yb)/2,d:it.d,off:8});}
+      reg(it,nodes);}
+    else if(it.ar){const xa=X(it.ar[0][0]),ya=Y(it.ar[0][1]),xb=X(it.ar[1][0]),yb=Y(it.ar[1][1]);
+      samp(xa,ya,xb,yb,1);
+      reg(it,[S('line',{x1:xa,y1:ya,x2:xb,y2:yb,class:'seg s-'+c,'stroke-width':3},gTop),head(xa,ya,xb,yb,13,'f-'+c,gTop)]);}
+    else if(it.xb){const a=X(cl(it.xb[0],x0,x1)),b=X(cl(it.xb[1],x0,x1));
+      reg(it,[S('rect',{x:a,y:mT,width:b-a,height:H-mT-mB,class:'band f-'+c},gBand)]);}
+    else if(it.xr||it.yr){const v=it.xr||it.yr,inf=[!isFinite(v[0]),!isFinite(v[1])];let xa,ya,xb,yb;
+      if(it.xr){xa=X(cl(v[0],x0,x1));xb=X(cl(v[1],x0,x1));ya=yb=Y(ay);}else{ya=Y(cl(v[0],y0,y1));yb=Y(cl(v[1],y0,y1));xa=xb=X(ax);}
+      const nodes=[S('line',{x1:xa,y1:ya,x2:xb,y2:yb,class:'rng s-'+c},gTop)];samp(xa,ya,xb,yb,1);
+      if(inf[0])nodes.push(head(xb,yb,xa,ya,15,'f-'+c,gTop));else if(!nl)nodes.push(S('circle',{cx:xa,cy:ya,r:6,class:'pt f-'+c},gTop));
+      if(inf[1])nodes.push(head(xa,ya,xb,yb,15,'f-'+c,gTop));else if(!nl)nodes.push(S('circle',{cx:xb,cy:yb,r:6,class:'pt f-'+c},gTop));
+      reg(it,nodes);}
+    else if(it.tx){const t=S('text',{x:X(it.tx[0]).toFixed(1),y:Y(it.tx[1]).toFixed(1),'text-anchor':it.an||'start',class:'lb f-'+c+(it.big?' big':'')},gTxt);t.textContent=it.s;fixed.push(t);reg(it,[t]);}
+  }
+
+  /* place the point labels where nothing is in the way, then check every label */
+  const box=t=>{const b=t.getBBox();return {x:b.x,y:b.y,w:b.width,h:b.height};};
+  const placed=fixed.map(t=>({b:box(t),t}));
+  const tickB=ticks.map(t=>({t,b:box(t)}));
+  const DIR={n:[0,-1],ne:[1,-1],e:[1,0],se:[1,1],s:[0,1],sw:[-1,1],w:[-1,0],nw:[-1,-1]};
+  const cost=b=>{let s=0;
+    for(const o of obs)if(o[0]>b.x-3&&o[0]<b.x+b.w+3&&o[1]>b.y-3&&o[1]<b.y+b.h+3)s+=o[2];
+    for(const p of placed)if(hit(b,p.b,3))s+=100;
+    for(const k of tickB)if(hit(b,k.b,1))s+=1.5;
+    if(b.x<3||b.x+b.w>W-3||b.y<3||b.y+b.h>H-3)s+=1000;return s;};
+  for(const p of pend){const w=p.t.getComputedTextLength();let best=null;
+    [1,2,3.2].forEach((far,ring)=>[p.d||'ne','ne','nw','se','sw','n','s','e','w'].forEach((d,rank)=>{const dx=DIR[d][0],dy=DIR[d][1];
+      const an=dx>0?'start':dx<0?'end':'middle',o=p.off*far*(dx&&dy?.8:1);
+      const tx=p.px+dx*o,base=dy<0?p.py-o:dy>0?p.py+o+11:p.py+5;
+      const b={x:an==='start'?tx:an==='end'?tx-w:tx-w/2,y:base-12,w,h:16};
+      const sc=cost(b)+rank*.01+ring*.2;if(!best||sc<best.sc)best={sc,tx,base,an,b};}));
+    p.t.setAttribute('x',best.tx.toFixed(1));p.t.setAttribute('y',best.base.toFixed(1));p.t.setAttribute('text-anchor',best.an);
+    placed.push({b:best.b,t:p.t});}
+  for(const k of tickB)if(placed.some(p=>hit(k.b,p.b,2)))k.t.remove();
+  placed.forEach((p,i)=>{let s=0;
+    for(const o of obs)if(o[2]>=1&&o[0]>p.b.x&&o[0]<p.b.x+p.b.w&&o[1]>p.b.y+1&&o[1]<p.b.y+p.b.h-1)s++;
+    let lab=false;placed.forEach((q,j)=>{if(j>i&&hit(p.b,q.b,0))lab=true;});
+    const out=p.b.x<1||p.b.x+p.b.w>W-1||p.b.y<1||p.b.y+p.b.h>H-1;
+    if(s||lab||out)AUDIT.push(ctx+': "'+p.t.textContent+'" '+(lab?'overlaps another label ':'')+(out?'leaves the picture ':'')+(s?'crosses '+s+' drawn points':''));});
+
+  return {set(n,anim){for(const it of items){const vis=n>=it.at&&(it.to==null||n<it.to);
+    for(const nd of it.nodes){nd.style.display=vis?'':'none';
+      if(vis&&anim&&n===it.at&&!REDUCED){
+        if(it.draw)nd.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:2000,easing:'ease-in-out'});
+        else fadeIn(nd,900);}}}}};
+}
+
+function Wheel(spec,host){
+  const svg=S('svg',{viewBox:'0 0 400 292',class:'graph',role:'img','aria-label':'The powers of i go round four values: i, −1, −i and 1'},host);
+  const cx=200,cy=146,r=70;
+  S('circle',{cx,cy,r,class:'ring'},svg);
+  const arm=S('g',{},svg);
+  S('line',{x1:cx,y1:cy,x2:cx,y2:cy-r+34,class:'armline'},arm);
+  S('polygon',{points:(cx-9)+','+(cy-r+38)+' '+(cx+9)+','+(cy-r+38)+' '+cx+','+(cy-r+22),class:'armhub'},arm);
+  S('circle',{cx,cy,r:7,class:'armhub'},svg);
+  [['1','remainder 0'],['i','remainder 1'],['−1','remainder 2'],['−i','remainder 3']].forEach((st,k)=>{
+    const a=k*Math.PI/2,x=cx+r*Math.sin(a),y=cy-r*Math.cos(a);
+    S('circle',{cx:x,cy:y,r:22,class:'stn'},svg);
+    const t=S('text',{x,y:y+7,'text-anchor':'middle',class:'stv'},svg);t.textContent=st[0];
+    const p=[[cx,y-32,'middle'],[x+32,y+5,'start'],[cx,y+44,'middle'],[x-32,y+5,'end']][k];
+    const l=S('text',{x:p[0],y:p[1],'text-anchor':p[2],class:'lb f-k'},svg);l.textContent=st[1];});
+  arm.style.transformOrigin=cx+'px '+cy+'px';
+  return {set(n,anim){const q=spec.pos[Math.min(n,spec.pos.length-1)]||0;
+    arm.style.transition=anim&&!REDUCED?'transform 1.5s cubic-bezier(.45,0,.25,1)':'none';
+    arm.style.transform='rotate('+(q*90)+'deg)';}};
+}
+
+function Box(spec,host){
+  const wrap=el('div','boxwrap'),t=el('table','boxm'),tr0=el('tr');
+  tr0.append(el('th','','×'));spec.top.forEach(h=>tr0.append(el('th','',M(h))));t.append(tr0);
+  const cells=[];
+  spec.side.forEach((h,r)=>{const tr=el('tr');tr.append(el('th','',M(h)));
+    spec.cells[r].forEach((v,c)=>{const td=el('td',spec.c?'c-'+spec.c[r][c]:'',M(v));tr.append(td);cells.push({nd:td.firstChild,at:spec.at?spec.at[r][c]:1});});
+    t.append(tr);});
+  wrap.append(t);host.append(wrap);
+  return {set(n,anim){let k=0;for(const c of cells){const vis=n>=c.at;c.nd.style.visibility=vis?'visible':'hidden';
+    if(vis&&anim&&n===c.at&&!REDUCED){fadeIn(c.nd,800,k*550);k++;}}}};
+}
+
+function Bars(spec,host){
+  const W=400,H=290,n=spec.vals.length,base=236,bw=58,gap=(W-56-n*bw)/(n-1),mx=Math.max.apply(null,spec.vals),c=spec.c||'b';
+  const svg=S('svg',{viewBox:'0 0 '+W+' '+H,class:'graph',role:'img','aria-label':spec.alt||'Bar chart of the amount after each period'},host);
+  S('line',{x1:14,x2:W-14,y1:base,y2:base,class:'axis'},svg);
+  const fmtv=v=>{const r=Math.round(v*100)/100;return (Math.abs(r-v)>1e-9?'≈ ':'')+r.toLocaleString('en-US');};
+  const bars=[];
+  spec.vals.forEach((v,k)=>{const h=v/mx*138,x=28+k*(bw+gap),xc=x+bw/2,nodes=[];
+    const r=S('rect',{x,y:base-h,width:bw,height:h,class:'bar f-'+c},svg);r.style.transformBox='fill-box';r.style.transformOrigin='50% 100%';
+    const lv=S('text',{x:xc,y:base-h-8,'text-anchor':'middle',class:'lb f-k'},svg);lv.textContent=fmtv(v);
+    const lt=S('text',{x:xc,y:base+22,'text-anchor':'middle',class:'tl'},svg);lt.textContent=spec.t[k];
+    nodes.push(lv,lt);
+    if(k>0){const hp=spec.vals[k-1]/mx*138,xp=xc-(bw+gap),ya=base-Math.max(h,hp)-30;
+      nodes.push(S('path',{d:'M'+(xp+8)+' '+(ya)+'Q'+((xp+xc)/2)+' '+(ya-20)+' '+(xc-10)+' '+(ya-2),class:'seg s-o',fill:'none'},svg));
+      nodes.push(S('polygon',{points:(xc-4)+','+(ya+3)+' '+(xc-15)+','+(ya-1)+' '+(xc-9)+','+(ya-11),class:'f-o'},svg));
+      const lm=S('text',{x:(xp+xc)/2,y:ya-18,'text-anchor':'middle',class:'lb f-o'},svg);lm.textContent=spec.mult;nodes.push(lm);}
+    bars.push({r,nodes,at:spec.at?spec.at[k]:1});});
+  return {set(m,anim){let k=0;for(const b of bars){const vis=m>=b.at;[b.r].concat(b.nodes).forEach(nd=>nd.style.display=vis?'':'none');
+    if(vis&&anim&&m===b.at&&!REDUCED){const d=k*900;
+      b.r.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:1000,delay:d,easing:'ease-out',fill:'backwards'});
+      b.nodes.forEach(nd=>fadeIn(nd,700,d+500));k++;}}}};
+}
+
+function makeViz(v,host,ctx){
+  let z;
+  if(v.g)z=Graph(v,host,ctx);else if(v.wheel)z=Wheel(v.wheel,host);else if(v.box)z=Box(v.box,host);else if(v.bars)z=Bars(v.bars,host);
+  if(v.cap)host.append(el('p','vcap',T(v.cap)));
+  return z;
+}
+
+/* ---------- pieces that travel from one line to the next ---------- */
+function fly(prev,now){
+  const olds={},news={};
+  prev.querySelectorAll('.tk').forEach(e=>(olds[e.dataset.c]=olds[e.dataset.c]||[]).push(e));
+  now.querySelectorAll('.tk').forEach(e=>(news[e.dataset.c]=news[e.dataset.c]||[]).push(e));
+  for(const c in news){const O=olds[c],N=news[c];if(!O)continue;
+    const cnt=Math.max(O.length,N.length);
+    for(let k=0;k<cnt;k++){const o=O[Math.min(k,O.length-1)],t=N[Math.min(k,N.length-1)];
+      const a=o.getBoundingClientRect(),b=t.getBoundingClientRect();
+      const g=o.cloneNode(true);g.classList.add('ghost');
+      g.style.left=a.left+'px';g.style.top=a.top+'px';g.style.fontSize=getComputedStyle(o).fontSize;g.style.lineHeight=a.height+'px';
+      document.body.appendChild(g);
+      const mv='translate('+(b.left-a.left)+'px,'+(b.top-a.top)+'px)';
+      g.animate([{transform:'translate(0,0)',opacity:1},{transform:mv,opacity:1,offset:.82},{transform:mv,opacity:0}],{duration:1300,easing:'cubic-bezier(.45,0,.3,1)'}).onfinish=()=>g.remove();
+      setTimeout(()=>g.remove(),1700);
+      if(k<N.length)t.animate([{opacity:0},{opacity:0,offset:.75},{opacity:1}],{duration:1300});
+    }}
+}
+
+/* ---------- the player ---------- */
+const stage=$('#stage'),chips=$('#chips'),where=$('#where'),nextB=$('#next'),backB=$('#back'),dots=$('#dots');
+let si=-1,ki=0,n=0,viz=null,rowsEl=null,ansEl=null,mathLog=[];
+let done={};try{done=JSON.parse(localStorage.getItem('g11rev')||'{}')||{};}catch(e){done={};}
+const save=()=>{try{localStorage.setItem('g11rev',JSON.stringify(done));}catch(e){}};
+const cur=()=>SECTIONS[si].screens[ki];
+const setHash=h=>{try{history.replaceState(null,'','#'+h);}catch(e){}};
+
+function home(){
+  si=-1;viz=null;document.body.classList.add('athome');where.textContent='Grade 11 Maths Final Revision';
+  stage.innerHTML='';stage.scrollTop=0;
+  const w=el('div','homew');
+  const total=SECTIONS.reduce((a,s)=>a+s.screens.filter(x=>x.k==='q').length,0);
+  w.append(el('h1','','Every revision question, solved one step at a time'));
+  w.append(el('p','lead','Both revision sheets are here: '+total+' questions. Pick a topic, read the question and try it on paper. Then press <b>Next</b> to see each step with its reason. Going through everything takes about three hours.'));
+  let grid=null;
+  SECTIONS.forEach((sc,s)=>{
+    if(s===0||s===1){w.append(el('h2','grp',s===0?'Sheet 1: Checkpoint 1 Revision':'Sheet 2: Revision Worksheet, Term 1 topics'));grid=el('div','cards');w.append(grid);}
+    const nq=sc.screens.filter(x=>x.k==='q').length,dn=sc.screens.filter((x,k)=>done[sc.id+'-'+k]).length;
+    const b=el('button','card');b.type='button';
+    b.innerHTML='<span class="cn">'+esc(sc.n)+'</span><span class="ct">'+esc(sc.title)+'</span><span class="cs">'+esc(sc.sub)+'</span><span class="cpg">'+nq+' questions'+(dn?' · '+dn+' of '+sc.screens.length+' screens done':'')+'</span>';
+    b.onclick=()=>show(s,0,false,true);grid.append(b);});
+  stage.append(w);setHash('home');
+}
+
+function show(s,k,full,animate){
+  si=s;ki=k;const sc0=SECTIONS[s],sc=sc0.screens[k];
+  document.body.classList.remove('athome');
+  document.querySelectorAll('.ghost').forEach(g=>g.remove());
+  where.textContent=(sc0.n==='S1'?'':'Topic '+sc0.n+': ')+sc0.title;
+  stage.innerHTML='';stage.scrollTop=0;
+  const scr=el('div','screen'+(sc.viz?' hasviz':''));
+  const q=el('div','q'),nq=sc0.screens.filter(x=>x.k==='q').length;
+  q.append(el('div','tag',sc.k==='idea'?'The idea':'Question '+sc.h.slice(1)+' of '+nq));
+  q.append(el('h2','qtext',T(sc.q)));
+  if(sc.opts){const ul=el('ul','opts');sc.opts.forEach(o=>ul.append(el('li','',T(o))));q.append(ul);}
+  mathLog=[];
+  if(sc.start){const st=el('div','start',M(sc.start));q.append(st);mathLog.push(st);}
+  scr.append(q);
+  let vh=null;if(sc.viz){vh=el('div','viz');scr.append(vh);}
+  const rw=el('div','rowsw');rowsEl=el('ol','rows');ansEl=el('div','ans');ansEl.hidden=true;rw.append(rowsEl,ansEl);scr.append(rw);
+  stage.append(scr);
+  viz=sc.viz?makeViz(sc.viz,vh,sc0.id+'-'+(k+1)):null;
+  n=0;const upto=full?sc.steps.length:(sc.k==='idea'?1:0);
+  while(n<upto)addRow(false);
+  if(viz)viz.set(n,false);
+  if(animate&&!REDUCED)scr.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-out'});
+  setHash(sc0.id+'-'+(k+1));refresh();
+}
+
+function addRow(anim){
+  const sc=cur(),st=sc.steps[n];n++;
+  let m=st[0];const w=st[1],fresh=m&&m[0]==='!';if(fresh)m=m.slice(1);
+  const li=el('li','row');li.append(el('span','num',String(n)));
+  const b=el('div','rbody');let me=null;
+  if(m){me=el('div','rm',M(m));b.append(me);}
+  if(w)b.append(el('div','rw',T(w)));
+  li.append(b);
+  rowsEl.querySelectorAll('.cur').forEach(e=>e.classList.remove('cur'));li.classList.add('cur');rowsEl.append(li);
+  const last=n===sc.steps.length;
+  if(last&&sc.ans){ansEl.innerHTML='<span class="anst">Answer</span>'+T(sc.ans);ansEl.hidden=false;}
+  if(anim){
+    (last&&sc.ans?ansEl:li).scrollIntoView({block:'nearest'});
+    if(!REDUCED){
+      li.animate([{opacity:0},{opacity:1}],{duration:700,easing:'ease-out'});
+      if(me&&!fresh){let src=null;for(let k=mathLog.length-1;k>=0&&!src;k--)if(mathLog[k].querySelector('.tk'))src=mathLog[k];if(src)fly(src,me);}
+      if(last&&sc.ans)ansEl.animate([{opacity:0},{opacity:0,offset:.55},{opacity:1}],{duration:1600});
+    }
+  }
+  if(me)mathLog.push(me);
+  if(last){done[SECTIONS[si].id+'-'+ki]=1;save();}
+}
+
+function next(){
+  if(si<0)return;const sc=cur();
+  if(n<sc.steps.length){addRow(true);if(viz)viz.set(n,true);refresh();}
+  else if(ki+1<SECTIONS[si].screens.length)show(si,ki+1,false,true);
+  else if(si+1<SECTIONS.length)show(si+1,0,false,true);
+  else home();
+}
+function back(){
+  if(si<0)return;const sc=cur(),min=sc.k==='idea'?1:0;
+  if(n>min){const t=n-1;show(si,ki,false,false);while(n<t)addRow(false);if(viz)viz.set(n,false);refresh();}
+  else if(ki>0)show(si,ki-1,true,true);
+  else home();
+}
+function refresh(){
+  const sc0=SECTIONS[si],sc=cur(),N=sc.steps.length;
+  chips.innerHTML='';
+  sc0.screens.forEach((x,k)=>{const c=el('button','chip'+(k===ki?' on':done[sc0.id+'-'+k]?' done':''),esc(x.h));c.type='button';c.onclick=()=>show(si,k,false,true);chips.append(c);if(k===ki)setTimeout(()=>c.scrollIntoView({block:'nearest',inline:'nearest'}),0);});
+  dots.innerHTML='';for(let k=0;k<N;k++)dots.append(el('span','dot'+(k<n?' f':'')));
+  let t;
+  if(n<N)t=n===0?'Show step 1':'Next step';
+  else if(ki+1<sc0.screens.length)t=sc0.screens[ki+1].k==='q'?'Next question':'Next idea';
+  else t=si+1<SECTIONS.length?'Next topic':'All topics';
+  nextB.textContent=t;
+}
+
+nextB.onclick=next;backB.onclick=back;$('#homeb').onclick=home;
+document.addEventListener('keydown',e=>{
+  if(si<0||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();next();}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();back();}
+  else if((e.key===' '||e.key==='Enter')&&e.target.tagName!=='BUTTON'){e.preventDefault();next();}
+});
+function route(){
+  const m=/^#([a-z0-9]+)-(\d+)$/.exec(location.hash||'');
+  if(m){const s=SECTIONS.findIndex(x=>x.id===m[1]),k=+m[2]-1;if(s>=0&&SECTIONS[s].screens[k]){if(s!==si||k!==ki)show(s,k,false,false);return;}}
+  if(si!==-1||!stage.firstChild)home();
+}
+window.addEventListener('hashchange',route);
+
+/* checks used while building: every screen opens, nothing is wider than its column, no label sits on a line */
+window.__test=()=>{const errs=[];AUDIT.length=0;
+  SECTIONS.forEach((s,a)=>s.screens.forEach((sc,b)=>{const id=s.id+'-'+(b+1);
+    try{show(a,b,true,false);
+      if(stage.scrollWidth>stage.clientWidth+1)errs.push(id+': page wider than the screen');
+      stage.querySelectorAll('.rm,.start,.qtext,.rw,.ans').forEach(e=>{if(e.scrollWidth>e.clientWidth+1)errs.push(id+': a line is wider than its column');});
+    }catch(e){errs.push(id+': '+e.message);}}));
+  home();return {screens:SECTIONS.reduce((a,s)=>a+s.screens.length,0),questions:SECTIONS.reduce((a,s)=>a+s.screens.filter(x=>x.k==='q').length,0),errs,audit:AUDIT.slice()};};
+window.__sheet=(from,to)=>{document.body.classList.add('athome');stage.innerHTML='';const g=el('div','');g.style.cssText='display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px';stage.append(g);let c=0;
+  SECTIONS.forEach(s=>s.screens.forEach((sc,b)=>{if(!sc.viz)return;c++;if(c<from||c>to)return;const d=el('div','');d.append(el('div','',s.id+'-'+(b+1)));g.append(d);makeViz(sc.viz,d,'x').set(99,false);}));return c;};
+
+/* ===== Sheet 1: Checkpoint 1 Revision ===== */
+const PARA=x=>(x-2)*(x-2)-5;
+sec('cp','S1','Checkpoint 1 sheet','Functions and graphs, equations, linear models, inequalities, systems',[
+
+Q(1,'Which codomain makes this function onto? Explain your choice.',[
+ ['"onto means:" ~ "codomain" = "range"','Onto means every number in the codomain is reached by the graph. So the codomain has to be exactly the range.'],
+ ['','Find the range by looking at the heights the graph reaches. Its two highest points are at `y = 4`.'],
+ ['"range:" ~ y ≤ 4','Both ends go down without stopping, so every height below 4 is reached too.'],
+ ['','B and C contain heights above 4, which the graph never reaches. D leaves out the heights between 0 and 4, which the graph does reach.'],
+],{opts:['A: all real `y` with `y ≤ 4`','B: all real `y` with `y ≥ 4`','C: all real numbers','D: all real `y` with `y ≤ 0`'],
+ ans:'*A.* The range is `y ≤ 4`, and a function is onto when the codomain equals the range.',
+ viz:{g:[-3,3,-6,6],tick:[1,2],alt:'A curve with two peaks at height 4 and both ends going down',items:[
+  {f:x=>-2*x**4+4*x*x+2,c:'b'},
+  {l:[[-3,4],[3,4]],dash:1,c:'o',at:2},{p:[-1,4],c:'o',at:2},{p:[1,4],c:'o',at:2,t:'highest: y = 4',d:'ne'},
+  {yr:[-Infinity,4],c:'g',at:3}]}}),
+
+Q(2,'Give the domain and the range of this graph in interval notation. Why is the lowest y-value included?',[
+ ['"Domain:" ~ (−∞, ∞)','Domain means the x-values the graph uses. The graph keeps going left and right without end, so every x is used.'],
+ ['','Range means the y-values the graph reaches. The lowest point is the vertex `(2, −5)`.'],
+ ['"Range:" ~ [−5, ∞)','From `−5` the graph goes up without end.'],
+ ['f(2) = −5','`−5` gets a square bracket because the graph really reaches that height, at the point `(2, −5)`. Infinity is never reached, so it always gets a round bracket.'],
+],{ans:'Domain `(−∞, ∞)`. Range `[−5, ∞)`. The value `−5` is included because the vertex `(2, −5)` is a point on the graph.',
+ viz:{g:[-3,6.6,-7,10.6],tick:[1,2],lab:[2,2],alt:'A parabola opening upward with its lowest point at (2, −5)',items:[
+  {f:PARA,c:'b'},{p:[2,-5],c:'b',t:'(2, −5)',d:'s'},
+  {xr:[-Infinity,Infinity],c:'o',at:1,to:2},
+  {l:[[0,-5],[2,-5]],dash:1,c:'g',at:2},
+  {yr:[-5,Infinity],c:'g',at:3}]}}),
+
+Q(3,'Use the parabola from Question 2. Complete both statements and say what each means: as `x → −∞`, `f(x) → ?` and as `x → ∞`, `f(x) → ?`',[
+ ['"As" x → −∞, ~ f(x) → ∞','Follow the graph far to the left. It climbs higher and higher, so `f(x)` grows without end.'],
+ ['"As" x → ∞, ~ f(x) → ∞','Follow it far to the right. It climbs there too.'],
+ ['','Meaning: when x is a very large negative number or a very large positive number, `f(x)` is a very large positive number. Both ends of the graph point up.'],
+],{ans:'Both blanks are `∞`. Both ends of the parabola go up.',
+ viz:{g:[-3,6.6,-7,10.6],tick:[1,2],lab:[2,2],alt:'The same parabola with arrows showing both ends going up',items:[
+  {f:PARA,c:'b'},{p:[2,-5],c:'b'},
+  {ar:[[-1.55,4.6],[-2.2,8.6]],c:'o',at:1},{ar:[[5.55,4.6],[6.2,8.6]],c:'o',at:2}]}}),
+
+Q(4,'A linear function has y-intercept `(0, −40)`, is positive exactly when `x < −20`, and decreases for all real x. Sketch it. Mark both intercepts and show the direction at each end.',[
+ ['','Plot the y-intercept `(0, −40)`.'],
+ ['','“Positive exactly when `x < −20`” means the line is above the x-axis to the left of `−20` and below it to the right. So it crosses the x-axis at `(−20, 0)`.'],
+ ['m = @f{−40 − 0}{0 − (−20)} = @f{−40}{20} = −2','Two points are enough for a straight line. Join them. The slope is the change in y divided by the change in x.'],
+ ['y = −2x − 40','Slope `−2` and y-intercept `−40` give the equation. The slope is negative, so the line goes down from left to right. It decreases for all x.'],
+ ['','Ends: on the left the line keeps going up, on the right it keeps going down. Check with the corner of the grid: `x = −30` gives `y = 20`.'],
+],{ans:'A straight line through `(−20, 0)` and `(0, −40)`, going up on the left and down on the right. Its equation is `y = −2x − 40`.',
+ viz:{g:[-30,10,-60,20],tick:[5,10],alt:'A line through (−20, 0) and (0, −40)',items:[
+  {p:[0,-40],c:'b',at:1,t:'(0, −40)',d:'ne'},
+  {xb:[-30,-20],c:'g',at:2},{p:[-20,0],c:'o',at:2,t:'(−20, 0)',d:'ne'},
+  {f:x=>-2*x-40,c:'b',at:3},
+  {ar:[[-27.5,15],[-29.6,19.2]],c:'b',at:5},{ar:[[7.5,-55],[9.6,-59.2]],c:'b',at:5}]}}),
+
+Q(5,'Tank A holds 850 litres less than twice the capacity of Tank B. Tank A holds 12,750 litres. Let `b` be the capacity of Tank B. Write an equation, solve it, and give the answer with units.',[
+ ['#b{2b} #o{− 850} = #g{12750}','Twice Tank B is `2b`. “850 less than” that is `2b − 850`. This is Tank A, which is 12,750.'],
+ ['#b{2b} = #g{12750} #o{+ 850}','Add 850 to both sides.'],
+ ['#b{2b} = #g{13600}','12,750 + 850 = 13,600.'],
+ ['#b{b} = #g{6800} "litres"','Divide both sides by 2.'],
+ ['!2(6800) − 850 = 13600 − 850 = 12750 ✓','Check with the words: twice 6800 is 13,600, and 850 less than that is 12,750.'],
+],{ans:'Tank B holds *6800 litres*.'}),
+
+Q(6,'Solve the equation, then check by substituting into the original.',[
+ ['#b{(2x − 45)} + #o{(9 − x)} = #g{−15}','Both brackets have a third in front. Multiply every term by 3 to clear the fractions. The right side becomes `−5 × 3 = −15`.'],
+ ['x − 36 = −15','Collect like terms: `2x − x = x` and `−45 + 9 = −36`.'],
+ ['x = 21','Add 36 to both sides.'],
+ ['!@f{1}{3}(42 − 45) + @f{1}{3}(9 − 21) = −1 + (−4) = −5 ✓','Check: put 21 into the original equation. `2 × 21 = 42`. A third of `−3` is `−1`, and a third of `−12` is `−4`.'],
+],{start:'@f{1}{3}#b{(2x − 45)} + @f{1}{3}#o{(9 − x)} = #g{−5}',ans:'`x = 21`'}),
+
+Q(7,'Write this equation in slope-intercept form. Give the slope and the y-intercept.',[
+ ['#o{−4y} = #b{−8x} + #g{20}','Slope-intercept form is `y = mx + b`, so get y alone. First subtract `8x` from both sides.'],
+ ['#o{y} = #b{2x} #g{− 5}','Divide every term by `−4`. Negative divided by negative is positive, so `−8x ÷ −4 = 2x`. And `20 ÷ −4 = −5`.'],
+ ['m = #b{2}, ~ b = #g{−5}','Compare with `y = mx + b`. The number in front of x is the slope. The number on its own is the y-intercept.'],
+],{start:'#b{8x} #o{− 4y} = #g{20}',ans:'`y = 2x − 5`, slope `m = 2`, y-intercept `b = −5`.'}),
+
+Q(8,'A UAE coach operator uses a linear model for trip distance `x` (km) and fuel `y` (litres). A 200 km trip uses 60 L and a 600 km trip uses 140 L. (a) Find the slope and write the model in point-slope form. (b) Interpret the slope with its units.',[
+ ['(200, 60) ~ "and" ~ (600, 140)','Write each trip as a point (distance, fuel).'],
+ ['m = @f{140 − 60}{600 − 200} = @f{80}{400} = 0.2','(a) Slope is the change in fuel divided by the change in distance.'],
+ ['y − 60 = 0.2(x − 200)','Point-slope form is `y − y_1 = m(x − x_1)`. Use the slope and the point `(200, 60)`.'],
+ ['m = 0.2 "litres per km"','(b) The coach uses 0.2 litres of fuel for each extra kilometre. That is 1 litre for every 5 km.'],
+ ['!y − 60 = 0.2(600 − 200) = 80, ~ "so" y = 140 ✓','Check the other point: put `x = 600` into the model. It gives 140, as it should.'],
+],{ans:'(a) `m = 0.2` and `y − 60 = 0.2(x − 200)`. (b) Fuel use rises by 0.2 litres for every kilometre travelled.',
+ viz:{g:[0,800,0,160],tick:[100,20],lab:[200,40],ax:['km','L'],alt:'The two trips as points, with a line through them',items:[
+  {p:[200,60],c:'b',at:1,t:'(200, 60)',d:'nw'},{p:[600,140],c:'b',at:1,t:'(600, 140)',d:'nw'},
+  {l:[[200,60],[600,60]],dash:1,c:'o',at:2,t:'400 km',d:'s'},{l:[[600,60],[600,140]],dash:1,c:'g',at:2,t:'80 L',d:'e'},
+  {f:x=>0.2*x+20,c:'b',at:3}]}}),
+
+Q(9,'Solve the inequality. State the solution and graph it on the number line.',[
+ ['|3x − 6| < 12','Get the absolute value alone. Add 4 to both sides.'],
+ ['−12 < 3x − 6 < 12','`|u| < 12` says u is less than 12 steps away from zero. So u is between `−12` and 12.'],
+ ['−6 < 3x < 18','Add 6 to all three parts.'],
+ ['−2 < x < 6','Divide all three parts by 3.'],
+ ['','On the number line, draw open circles at `−2` and 6 because the sign is `<`, and shade between them. Test `x = 0`: `|−6| − 4 = 2`, and `2 < 8` is true.'],
+],{start:'|3x − 6| − 4 < 8',ans:'`−2 < x < 6`, shown with open circles at `−2` and 6 and shading between them.',
+ viz:{nl:1,g:[-6,10],alt:'Number line shaded between −2 and 6 with open circles',items:[
+  {xr:[-2,6],c:'b',at:5},{p:[-2,0],open:1,c:'b',at:5},{p:[6,0],open:1,c:'b',at:5}]}}),
+
+Q(10,'A student makes 40 bracelets and necklaces altogether. Each bracelet takes 7 minutes and each necklace takes 10 minutes. The total making time is 5 hours 10 minutes. (a) Define variables and write a system of two equations. (b) Solve it.',[
+ ['b + n = 40','(a) Let `b` be the number of bracelets and `n` the number of necklaces. There are 40 items altogether.'],
+ ['5 × 60 + 10 = 310 "minutes"','The making times are in minutes, so change the total time to minutes too.'],
+ ['7b + 10n = 310','Each bracelet takes 7 minutes and each necklace takes 10 minutes.'],
+ ['7b + 10(40 − b) = 310','(b) The first equation gives `n = 40 − b`. Put that in place of `n` in the second equation.'],
+ ['400 − 3b = 310','Expand: `10 × 40 = 400` and `7b − 10b = −3b`.'],
+ ['3b = 90, ~ "so" b = 30','Add `3b` to both sides and subtract 310. Then divide by 3.'],
+ ['n = 40 − 30 = 10','Use `n = 40 − b`.'],
+ ['!7(30) + 10(10) = 210 + 100 = 310 ✓','Check the time equation. Both answers are whole numbers, and `30 + 10 = 40`.'],
+],{ans:'*30 bracelets and 10 necklaces.*'}),
+]);
+
+/* ===== Sheet 2 ===== */
+sec('t1','1','The imaginary unit and complex numbers','Square roots of negative numbers, the form a + bi',[
+idea('Square roots of negative numbers',[
+ ['3^2 = 9, ~ (−3)^2 = 9','Square any real number and the answer is never negative. So no real number is the square root of `−9`.'],
+ ['i^2 = −1, ~ i = @s{−1}','A new number was defined to fix this. It is called `i`, and its square is `−1`.'],
+ ['!@s{−25} = #r{i}@s{25} = 5#r{i}','To take the root of a negative number, the minus sign comes out as `i`. Then take the root as usual.'],
+ ['!@s{−12} = i@s{#b{4} × 3} = #b{2}@s{3} i','If the number is not a perfect square, split off the biggest square inside it. Here `12 = 4 × 3` and `@s{4} = 2`.'],
+ ['!#b{6} #o{− 2}i','A complex number `a + bi` has a real part `a` and an imaginary part `b`. In this one the real part is 6 and the imaginary part is `−2`.'],
+]),
+Q(1,'Write in the form `a + bi`: (a) `@s{−64}` (b) `5 − @s{−18}`',[
+ ['@s{−64} = i@s{64} = 8i','(a) The minus sign comes out as `i`, and `@s{64} = 8`.'],
+ ['0 + 8i','There is no real part, so in the form `a + bi` it is 0.'],
+ ['!@s{−18} = i@s{#b{9} × 2} = #b{3}@s{2} i','(b) Do the root first. `18 = 9 × 2` and `@s{9} = 3`.'],
+ ['5 − @s{−18} = 5 − 3@s{2} i','Put it back into the expression.'],
+],{ans:'(a) `0 + 8i` (b) `5 − 3@s{2} i`'}),
+Q(2,'(a) Solve `x^2 + 27 = 0`. (b) State the real and imaginary parts of `−3 + 8i`.',[
+ ['x^2 = −27','(a) Subtract 27 from both sides.'],
+ ['x = ±@s{−27} = ±i@s{27}','Take the square root of both sides. There are two answers, so write ±.'],
+ ['x = ±i@s{#b{9} × 3} = ±#b{3}@s{3} i','`27 = 9 × 3` and `@s{9} = 3`.'],
+ ['!#b{−3} + #o{8}i','(b) The real part is the number without `i`. The imaginary part is the number in front of `i`.'],
+],{ans:'(a) `x = ±3@s{3} i` (b) Real part `−3`, imaginary part 8.'}),
+Q(3,'Write (a) `@s{−100}` and (b) `@s{−28}` in the form `a + bi`.',[
+ ['@s{−100} = i@s{100} = 10i','(a) The minus sign comes out as `i`, and `@s{100} = 10`.'],
+ ['!@s{−28} = i@s{#b{4} × 7} = #b{2}@s{7} i','(b) `28 = 4 × 7` and `@s{4} = 2`.'],
+],{ans:'(a) `0 + 10i` (b) `0 + 2@s{7} i`'}),
+Q(4,'Solve `x^2 + 49 = 0`.',[
+ ['x^2 = −49','Subtract 49 from both sides.'],
+ ['x = ±@s{−49} = ±7i','Take the square root of both sides. The minus comes out as `i`, and `@s{49} = 7`.'],
+ ['!(7i)^2 = 49i^2 = 49(−1) = −49 ✓','Check: squaring `7i` gives `−49`, and `−49 + 49 = 0`.'],
+],{ans:'`x = 7i` or `x = −7i`'}),
+Q(5,'Solve `3x^2 + 75 = 0`.',[
+ ['3x^2 = −75','Subtract 75 from both sides.'],
+ ['x^2 = −25','Divide both sides by 3.'],
+ ['x = ±@s{−25} = ±5i','Take the square root of both sides.'],
+],{ans:'`x = 5i` or `x = −5i`'}),
+Q(6,'Write `8 + @s{−32}` in the form `a + bi`.',[
+ ['@s{−32} = i@s{#b{16} × 2} = #b{4}@s{2} i','Do the root first. `32 = 16 × 2` and `@s{16} = 4`.'],
+ ['8 + @s{−32} = 8 + 4@s{2} i','Put it back. The real part is 8 and the imaginary part is `4@s{2}`.'],
+],{ans:'`8 + 4@s{2} i`'}),
+]);
+
+sec('t2','2','Adding and subtracting complex numbers','Real parts together, i parts together',[
+idea('Add the real parts together and the `i` parts together',[
+ ['(#b{3} + #o{2i}) + (#b{1} − #o{4i})','Treat `i` like a letter. Blue numbers are real parts. Orange terms are the `i` parts.'],
+ ['#b{(3 + 1)} + #o{(2i − 4i)}','Put the real parts together and the `i` parts together.'],
+ ['#b{4} #o{− 2i}','`3 + 1 = 4` and `2i − 4i = −2i`.'],
+ ['!(3 + 2i) − (1 − 4i) = 3 + 2i #r{− 1 + 4i} = 2 + 6i','Subtracting: the minus sign changes both signs in the second bracket. `+1` becomes `−1` and `−4i` becomes `+4i`. Then add as before.'],
+]),
+Q(1,'Add.',[
+ ['#b{(−3 + 8)} + #o{(5i − 2i)}','Real parts together, `i` parts together.'],
+ ['#b{5} + #o{3i}','`−3 + 8 = 5` and `5i − 2i = 3i`.'],
+],{start:'(#b{−3} + #o{5i}) + (#b{8} − #o{2i})',ans:'`5 + 3i`'}),
+Q(2,'Subtract.',[
+ ['7 − i #r{+ 2 − 4i}','The minus changes both signs in the second bracket. `−2` becomes `+2` and `+4i` becomes `−4i`.'],
+ ['#b{(7 + 2)} + #o{(−i − 4i)}','Real parts together, `i` parts together.'],
+ ['#b{9} #o{− 5i}','`7 + 2 = 9` and `−i − 4i = −5i`.'],
+],{start:'(7 − i) − #r{(−2 + 4i)}',ans:'`9 − 5i`'}),
+Q(3,'Add.',[
+ ['#b{(6 − 6)} + #o{(−4i + 9i)}','Real parts together, `i` parts together.'],
+ ['#b{0} + #o{5i} = 5i','The real parts cancel. Only the imaginary part is left.'],
+],{start:'(#b{6} − #o{4i}) + (#b{−6} + #o{9i})',ans:'`5i`'}),
+Q(4,'Subtract.',[
+ ['2 + 5i #r{− 7 + 3i}','The minus changes both signs in the second bracket.'],
+ ['#b{(2 − 7)} + #o{(5i + 3i)}','Real parts together, `i` parts together.'],
+ ['#b{−5} + #o{8i}','`2 − 7 = −5` and `5i + 3i = 8i`.'],
+],{start:'(2 + 5i) − #r{(7 − 3i)}',ans:'`−5 + 8i`'}),
+]);
+
+sec('t3','3','Multiplying complex numbers and powers of i','The four-step cycle of i, multiplying brackets, conjugates',[
+idea('Powers of `i` repeat every 4',[
+ ['i^1 = i','Start at 1 and multiply by `i`. On the wheel, each multiplication by `i` is one quarter turn.'],
+ ['i^2 = −1','Multiply by `i` again. This is the definition of `i`.'],
+ ['i^3 = i^2 · i = −i','And again.'],
+ ['i^4 = i^2 · i^2 = (−1)(−1) = 1','Four steps bring you back to 1. After this the same four answers repeat.'],
+ ['i^27: ~ 27 = 4 × 6 + 3','So only the remainder matters. Divide the exponent by 4. Here that is 6 full turns with 3 left over.'],
+ ['i^27 = i^3 = −i','The 6 full turns change nothing. Take the 3 remaining steps.'],
+],{viz:{wheel:{pos:[0,1,2,3,4,4,7]}}}),
+idea('Multiply every part by every part, then replace `i^2` by `−1`',[
+ ['','Put one bracket along the top of a box and the other down the side.'],
+ ['','Fill each cell with the product of its row and its column. For example `3i × (−i) = −3i^2`.'],
+ ['8 #o{− 2i + 12i} #r{− 3i^2}','Add the four cells.'],
+ ['8 #o{+ 10i} #r{+ 3}','`i^2 = −1`, so `−3i^2` becomes `+3`. And `−2i + 12i = 10i`.'],
+ ['11 + 10i','Add the real numbers: `8 + 3 = 11`.'],
+ ['!(3 + 2i)(3 − 2i) = 9 #o{− 6i + 6i} − 4i^2 = 9 + 4 = 13','Conjugates are the same numbers with the opposite sign in the middle. The `i` terms cancel, so the answer is real. The shortcut is `(a + bi)(a − bi) = a^2 + b^2`.'],
+],{h:'Idea 2',start:'(2 + 3i)(4 − i)',viz:{box:{top:['4','−i'],side:['2','3i'],cells:[['8','−2i'],['12i','−3i^2']],c:[['k','o'],['o','r']],at:[[2,2],[2,2]]}}}),
+Q(1,'Multiply.',[
+ ['10 #o{+ 15i − 2i} #r{− 3i^2}','Multiply every part by every part: `5 × 2`, `5 × 3i`, `−i × 2`, `−i × 3i`.'],
+ ['10 #o{+ 13i} #r{+ 3}','`i^2 = −1`, so `−3i^2 = +3`. And `15i − 2i = 13i`.'],
+ ['13 + 13i','`10 + 3 = 13`.'],
+],{start:'(5 − i)(2 + 3i)',ans:'`13 + 13i`',viz:{box:{top:['2','3i'],side:['5','−i'],cells:[['10','15i'],['−2i','−3i^2']],c:[['k','o'],['o','r']],at:[[1,1],[1,1]]}}}),
+Q(2,'(a) Simplify `i^58`. (b) Multiply `(6 + i)(6 − i)`.',[
+ ['58 = 4 × 14 + 2','(a) Divide the exponent by 4. That is 14 full turns with remainder 2.'],
+ ['i^58 = i^2 = −1','Only the remainder matters.'],
+ ['!(6 + i)(6 − i) = 36 #o{− 6i + 6i} − i^2','(b) These are conjugates. The `i` terms cancel.'],
+ ['36 − (−1) = 37','`i^2 = −1`, so `−i^2 = +1`. Shortcut: `6^2 + 1^2 = 37`.'],
+],{ans:'(a) `−1` (b) 37',viz:{wheel:{pos:[0,0,2]}}}),
+Q(3,'Simplify `i^39`.',[
+ ['39 = 4 × 9 + 3','Divide the exponent by 4. That is 9 full turns with remainder 3.'],
+ ['i^39 = i^3 = −i','Only the remainder matters. Three quarter turns land on `−i`.'],
+],{ans:'`−i`',viz:{wheel:{pos:[0,0,3]}}}),
+Q(4,'Multiply.',[
+ ['3 #o{+ 12i − 2i} #r{− 8i^2}','Multiply every part by every part: `3 × 1`, `3 × 4i`, `−2i × 1`, `−2i × 4i`.'],
+ ['3 #o{+ 10i} #r{+ 8}','`i^2 = −1`, so `−8i^2 = +8`. And `12i − 2i = 10i`.'],
+ ['11 + 10i','`3 + 8 = 11`.'],
+],{start:'(3 − 2i)(1 + 4i)',ans:'`11 + 10i`',viz:{box:{top:['1','4i'],side:['3','−2i'],cells:[['3','12i'],['−2i','−8i^2']],c:[['k','o'],['o','r']],at:[[1,1],[1,1]]}}}),
+Q(5,'Multiply.',[
+ ['49 #o{− 7i + 7i} − i^2','These are conjugates. The two `i` terms cancel.'],
+ ['49 + 1 = 50','`−i^2 = +1`. Shortcut: `7^2 + 1^2 = 50`.'],
+],{start:'(7 + i)(7 − i)',ans:'50'}),
+Q(6,'Expand `(1 + i)^2`.',[
+ ['(1 + i)(1 + i)','Squaring means multiplying the bracket by itself.'],
+ ['1 #o{+ i + i} #r{+ i^2}','Multiply every part by every part.'],
+ ['1 #o{+ 2i} #r{− 1}','`i^2 = −1`.'],
+ ['2i','`1 − 1 = 0`, so only `2i` is left.'],
+],{ans:'`2i`'}),
+]);
+
+sec('t4','4','Real and complex zeros of polynomials','Factor, then set each factor to zero',[
+idea('A zero is an x-value that makes the polynomial equal 0',[
+ ['x^2 − 9 = 0 ~ "gives" ~ x = 3, −3','On a graph, real zeros are where the curve meets the x-axis. The blue curve `y = x^2 − 9` meets it at 3 and `−3`.'],
+ ['x^2 + 9 = 0 ~ "gives" ~ x = 3i, −3i','The orange curve `y = x^2 + 9` never reaches the x-axis, because `x^2` is never negative. Its zeros are complex. They exist, but they are not on the graph.'],
+ ['!x^3 + 4x = x(x^2 + 4) = 0','Method: factor first. Here x is in both terms, so take it out.'],
+ ['x = 0 ~ "or" ~ x^2 = −4','A product is 0 only when one of its factors is 0. So set each factor equal to 0.'],
+ ['x = 0, ~ 2i, ~ −2i','`x^2 = −4` gives `x = ±2i`. The polynomial has degree 3, and it has 3 zeros. A polynomial of degree n always has n zeros when you count complex and repeated ones.'],
+],{viz:{g:[-5,5,-12,20],tick:[1,4],alt:'Two parabolas: one crosses the x-axis at −3 and 3, the other stays above the axis',items:[
+  {f:x=>x*x-9,c:'b'},{p:[-3,0],c:'b'},{p:[3,0],c:'b'},{tx:[0.4,-11.2],s:'y = x² − 9',c:'b'},
+  {f:x=>x*x+9,c:'o',at:2},{tx:[0.4,5.6],s:'y = x² + 9',c:'o',at:2}]}}),
+Q(1,'Find all zeros.',[
+ ['#b{x^2(x − 2)} + #o{9(x − 2)} = 0','Group in pairs. Take `x^2` out of the first pair and 9 out of the second.'],
+ ['(x − 2)(x^2 + 9) = 0','Both parts now contain `(x − 2)`. Take it out.'],
+ ['x = 2 ~ "or" ~ x^2 = −9','Set each factor equal to 0.'],
+ ['x = 2, ~ 3i, ~ −3i','`x^2 = −9` gives `x = ±3i`.'],
+],{start:'#b{x^3 − 2x^2} #o{+ 9x − 18} = 0',ans:'`2`, `3i` and `−3i`'}),
+Q(2,'Find all zeros.',[
+ ['#b{x^2(x + 1)} + #o{36(x + 1)} = 0','Group in pairs. Take `x^2` out of the first pair and 36 out of the second.'],
+ ['(x + 1)(x^2 + 36) = 0','Both parts contain `(x + 1)`. Take it out.'],
+ ['x = −1 ~ "or" ~ x^2 = −36','Set each factor equal to 0.'],
+ ['x = −1, ~ 6i, ~ −6i','`x^2 = −36` gives `x = ±6i`.'],
+],{start:'#b{x^3 + x^2} #o{+ 36x + 36} = 0',ans:'`−1`, `6i` and `−6i`'}),
+Q(3,'Find all zeros.',[
+ ['x(x^2 + 9) = 0','x is in both terms. Take it out.'],
+ ['x = 0 ~ "or" ~ x^2 = −9','Set each factor equal to 0.'],
+ ['x = 0, ~ 3i, ~ −3i','`x^2 = −9` gives `x = ±3i`.'],
+],{start:'x^3 + 9x = 0',ans:'`0`, `3i` and `−3i`'}),
+Q(4,'Find all zeros.',[
+ ['#b{x^2(x − 5)} + #o{4(x − 5)} = 0','Group in pairs. Take `x^2` out of the first pair and 4 out of the second.'],
+ ['(x − 5)(x^2 + 4) = 0','Both parts contain `(x − 5)`. Take it out.'],
+ ['x = 5 ~ "or" ~ x^2 = −4','Set each factor equal to 0.'],
+ ['x = 5, ~ 2i, ~ −2i','`x^2 = −4` gives `x = ±2i`.'],
+],{start:'#b{x^3 − 5x^2} #o{+ 4x − 20} = 0',ans:'`5`, `2i` and `−2i`'}),
+Q(5,'Find all zeros.',[
+ ['(x^2)^2 − 9^2 = 0','`x^4` is `x^2` squared and 81 is 9 squared. This is a difference of two squares.'],
+ ['(x^2 − 9)(x^2 + 9) = 0','Use `a^2 − b^2 = (a − b)(a + b)`.'],
+ ['x^2 = 9 ~ "or" ~ x^2 = −9','Set each factor equal to 0.'],
+ ['x = 3, ~ −3, ~ 3i, ~ −3i','`x^2 = 9` gives the two real zeros. `x^2 = −9` gives the two complex zeros. Degree 4, so 4 zeros.'],
+],{start:'x^4 − 81 = 0',ans:'`3`, `−3`, `3i` and `−3i`'}),
+Q(6,'Find all zeros.',[
+ ['u^2 + 10u + 9 = 0, ~ u = x^2','Think of `x^2` as one thing, called u. Then `x^4 = u^2`.'],
+ ['(u + 1)(u + 9) = 0','Two numbers that multiply to 9 and add to 10 are 1 and 9.'],
+ ['(x^2 + 1)(x^2 + 9) = 0','Put `x^2` back in place of u.'],
+ ['x^2 = −1 ~ "or" ~ x^2 = −9','Set each factor equal to 0.'],
+ ['x = i, ~ −i, ~ 3i, ~ −3i','Take square roots. All four zeros are complex.'],
+],{start:'x^4 + 10x^2 + 9 = 0',ans:'`i`, `−i`, `3i` and `−3i`'}),
+]);
+
+sec('t5','5','Standard form and classifying polynomials','Degree, leading coefficient, names',[
+idea('What counts as a polynomial, and how to write one',[
+ ['"yes:" ~ 2x^3 − 5x + 4 ~~ "no:" ~ @s{x}, ~ @f{3}{x}','In a polynomial every power of x is a whole number: 0, 1, 2, 3 and so on. So x cannot be under a root and cannot be in a denominator.'],
+ ['!#b{7x} #o{− x^3} #g{+ 2x^5} #v{− 4}','Here is a polynomial with its terms in a mixed order.'],
+ ['#g{2x^5} #o{− x^3} #b{+ 7x} #v{− 4}','Standard form puts the biggest power first and goes down. Each term moves together with its sign.'],
+ ['!"degree" 5, ~ "leading coefficient" 2','The degree is the biggest power. The leading coefficient is the number in front of that power.'],
+ ['','Names by degree: 1 linear, 2 quadratic, 3 cubic, 4 quartic, 5 quintic. Names by number of terms: 1 monomial, 2 binomial, 3 trinomial.'],
+]),
+Q(1,'Write in standard form. State the degree, the leading coefficient and the name.',[
+ ['#g{4x^4} #o{− x^2} #b{+ 6}','Biggest power first. Each term keeps its sign.'],
+ ['"degree" 4, ~ "leading coefficient" 4','The biggest power is 4, and the number in front of it is 4.'],
+ ['','Degree 4 is called quartic. Three terms make a trinomial.'],
+],{start:'#b{6} #o{− x^2} #g{+ 4x^4}',ans:'`4x^4 − x^2 + 6`, degree 4, leading coefficient 4, a quartic trinomial.'}),
+Q(2,'Is `4x^2 + @f{3}{x}` a polynomial? Explain.',[
+ ['@f{3}{x} = 3x^{−1}','Dividing by x is the same as a power of `−1`.'],
+ ['','A polynomial only has whole-number powers such as 0, 1, 2, 3. The power `−1` is not allowed.'],
+],{ans:'No. `@f{3}{x}` has x in the denominator, which is a negative power.'}),
+Q(3,'Write in standard form and classify it.',[
+ ['#g{2x^3} #o{− x} #b{+ 3}','Biggest power first. Each term keeps its sign.'],
+ ['"degree" 3, ~ "leading coefficient" 2','The biggest power is 3, and the number in front of it is 2.'],
+ ['','Degree 3 is called cubic. Three terms make a trinomial.'],
+],{start:'#b{3} #g{+ 2x^3} #o{− x}',ans:'`2x^3 − x + 3`, a cubic trinomial with leading coefficient 2.'}),
+Q(4,'Is `@s{x} + 2` a polynomial? Explain.',[
+ ['@s{x} = x^{1/2}','A square root is the same as a power of one half.'],
+ ['','One half is not a whole number, so this power is not allowed in a polynomial.'],
+],{ans:'No. `@s{x}` is x to the power one half, which is not a whole-number power.'}),
+Q(5,'Write in standard form. State the degree and the leading coefficient.',[
+ ['#o{−5x^5} #g{+ x^2} #b{+ 2x}','Biggest power first. The term `−5x^5` keeps its minus sign.'],
+ ['"degree" 5, ~ "leading coefficient" −5','The biggest power is 5. The number in front of it is `−5`, and the sign is part of it.'],
+],{start:'#b{2x} #o{− 5x^5} #g{+ x^2}',ans:'`−5x^5 + x^2 + 2x`, degree 5, leading coefficient `−5`. It is a quintic trinomial.'}),
+Q(6,'Is `@f{x + 1}{x}` a polynomial? Explain.',[
+ ['@f{x + 1}{x} = @f{x}{x} + @f{1}{x} = 1 + @f{1}{x}','Split the fraction into two parts.'],
+ ['@f{1}{x} = x^{−1}','There is still an x in a denominator. That is a power of `−1`.'],
+],{ans:'No. It equals `1 + @f{1}{x}`, which has x in the denominator.'}),
+]);
+
+sec('t6','6','Adding, subtracting and multiplying polynomials','Like terms, the box method',[
+idea('Combine like terms. Multiply every term by every term.',[
+ ['(3x^2 + 2x − 5) − (x^2 − 4x + 1)','Like terms have the same power of x. Only like terms can be added or subtracted.'],
+ ['3x^2 + 2x − 5 #r{− x^2 + 4x − 1}','When you subtract, every sign in the second bracket changes.'],
+ ['2x^2 + 6x − 6','`3x^2 − x^2 = 2x^2`, then `2x + 4x = 6x`, then `−5 − 1 = −6`.'],
+ ['!(x + 2)(x^2 − 3x + 4)','To multiply, every term of one bracket multiplies every term of the other. A box keeps the six products in order.'],
+ ['x^3 #o{− 3x^2 + 2x^2} #g{+ 4x − 6x} + 8','Like terms sit on the diagonals of the box. They have the same colour.'],
+ ['x^3 #o{− x^2} #g{− 2x} + 8','Add each pair of like terms.'],
+],{viz:{box:{top:['x^2','−3x','4'],side:['x','2'],cells:[['x^3','−3x^2','4x'],['2x^2','−6x','8']],c:[['k','o','g'],['o','g','k']],at:[[4,4,4],[4,4,4]]}}}),
+Q(1,'Subtract.',[
+ ['4x^3 + x^2 − 7 #r{− 2x^3 + 3x^2 − x + 2}','Every sign in the second bracket changes.'],
+ ['#b{(4x^3 − 2x^3)} + #o{(x^2 + 3x^2)} − x + #g{(−7 + 2)}','Put like terms together.'],
+ ['#b{2x^3} + #o{4x^2} − x #g{− 5}','Add each group.'],
+],{start:'(4x^3 + x^2 − 7) − #r{(2x^3 − 3x^2 + x − 2)}',ans:'`2x^3 + 4x^2 − x − 5`'}),
+Q(2,'Multiply.',[
+ ['','Put `(x + 4)` down the side and `3x^2 − 2x + 5` along the top. Fill each box with a product.'],
+ ['3x^3 #o{− 2x^2 + 12x^2} #g{+ 5x − 8x} + 20','Write out the six products with like terms next to each other.'],
+ ['3x^3 #o{+ 10x^2} #g{− 3x} + 20','Add each pair of like terms.'],
+],{start:'(x + 4)(3x^2 − 2x + 5)',ans:'`3x^3 + 10x^2 − 3x + 20`',viz:{box:{top:['3x^2','−2x','5'],side:['x','4'],cells:[['3x^3','−2x^2','5x'],['12x^2','−8x','20']],c:[['k','o','g'],['o','g','k']],at:[[1,1,1],[1,1,1]]}}}),
+Q(3,'Add.',[
+ ['#b{(3x^3 + x^3)} + 4x^2 − x + #g{(2 − 6)}','Put like terms together. Only the `x^3` terms and the plain numbers have partners.'],
+ ['#b{4x^3} + 4x^2 − x #g{− 4}','Add each group.'],
+],{start:'(#b{3x^3} − x + #g{2}) + (#b{x^3} + 4x^2 #g{− 6})',ans:'`4x^3 + 4x^2 − x − 4`'}),
+Q(4,'Subtract.',[
+ ['x^2 + 7x − 3 #r{− 4x^2 + x − 9}','Every sign in the second bracket changes.'],
+ ['#b{(x^2 − 4x^2)} + #o{(7x + x)} + #g{(−3 − 9)}','Put like terms together.'],
+ ['#b{−3x^2} + #o{8x} #g{− 12}','Add each group.'],
+],{start:'(x^2 + 7x − 3) − #r{(4x^2 − x + 9)}',ans:'`−3x^2 + 8x − 12`'}),
+Q(5,'Multiply.',[
+ ['','Put `(3x − 2)` down the side and `x^2 + x − 4` along the top. Fill each box with a product.'],
+ ['3x^3 #o{+ 3x^2 − 2x^2} #g{− 12x − 2x} + 8','Write out the six products with like terms next to each other.'],
+ ['3x^3 #o{+ x^2} #g{− 14x} + 8','Add each pair of like terms.'],
+],{start:'(3x − 2)(x^2 + x − 4)',ans:'`3x^3 + x^2 − 14x + 8`',viz:{box:{top:['x^2','x','−4'],side:['3x','−2'],cells:[['3x^3','3x^2','−12x'],['−2x^2','−2x','8']],c:[['k','o','g'],['o','g','k']],at:[[1,1,1],[1,1,1]]}}}),
+Q(6,'Multiply.',[
+ ['#b{(x^2 − 9)}(x + 1)','Multiply the first two brackets. They are a sum and a difference of the same numbers, so `(x + 3)(x − 3) = x^2 − 9`.'],
+ ['x^3 + x^2 − 9x − 9','Now multiply by `(x + 1)`: `x^2 × x`, `x^2 × 1`, `−9 × x`, `−9 × 1`.'],
+],{start:'#b{(x + 3)(x − 3)}(x + 1)',ans:'`x^3 + x^2 − 9x − 9`'}),
+]);
+
+sec('t7','7','Interpreting and rewriting expressions','Growth and decay factors, difference of squares',[
+idea('Reading a model of the form `A = A_0 · b^t`',[
+ ['P = #b{1200}(#o{1.05})^t','This model gives a population after t years. The first number is the amount at the start, when `t = 0`.'],
+ ['','Each year the amount is multiplied by the factor 1.05.'],
+ ['#o{1.05} = 1 + 0.05','A factor above 1 means growth. The extra part, 0.05, is the percent change: the population grows by 5% each year.'],
+ ['!V = 20000(#o{0.85})^t, ~ #o{0.85} = 1 − 0.15','A factor between 0 and 1 means decay. This car loses 15% of its value each year.'],
+ ['!a^2 − b^2 = (a − b)(a + b)','Rewriting an expression can also show new information. The pattern used in this topic is the difference of two squares.'],
+],{viz:{bars:{vals:[1200,1260,1323,1389.15],t:['start','1 year','2 years','3 years'],mult:'× 1.05',at:[1,2,2,2]}}}),
+Q(1,'The amount of medicine in the blood is `A = 500(0.9)^t` after t hours. Interpret 500 and 0.9.',[
+ ['A = #b{500}(#o{0.9})^t','500 is the amount at the start, when `t = 0`.'],
+ ['#o{0.9} = 1 − 0.1','The factor is below 1, so this is decay. The amount is multiplied by 0.9 every hour.'],
+ ['','Losing 0.1 of the amount means losing 10%. The amount of medicine falls by 10% each hour.'],
+],{ans:'500 is the starting amount. 0.9 is a decay factor: the amount falls by 10% each hour.',
+ viz:{bars:{vals:[500,450,405,364.5],t:['start','1 hour','2 hours','3 hours'],mult:'× 0.9',at:[1,2,2,2],c:'v'}}}),
+Q(2,'Rewrite `x^4 − 16` as a product of factors.',[
+ ['(x^2)^2 − 4^2','`x^4` is `x^2` squared and 16 is 4 squared.'],
+ ['(x^2 − 4)(x^2 + 4)','Difference of two squares: `a^2 − b^2 = (a − b)(a + b)`.'],
+ ['(x − 2)(x + 2)(x^2 + 4)','`x^2 − 4` is again a difference of two squares. `x^2 + 4` is a sum, so it cannot be factored with real numbers.'],
+],{ans:'`(x − 2)(x + 2)(x^2 + 4)`'}),
+Q(3,'`B = 300(1.08)^t` gives a balance after t years. Interpret 300 and 1.08.',[
+ ['B = #b{300}(#o{1.08})^t','300 is the balance at the start, when `t = 0`.'],
+ ['#o{1.08} = 1 + 0.08','The factor is above 1, so this is growth. The balance is multiplied by 1.08 every year.'],
+ ['','Gaining 0.08 of the amount means gaining 8%. The balance grows by 8% each year.'],
+],{ans:'300 is the starting balance. 1.08 is a growth factor: the balance grows by 8% each year.',
+ viz:{bars:{vals:[300,324,349.92],t:['start','1 year','2 years'],mult:'× 1.08',at:[1,2,2]}}}),
+Q(4,'Rewrite `x^4 − 625` as a product of factors.',[
+ ['(x^2)^2 − 25^2','`x^4` is `x^2` squared and 625 is 25 squared.'],
+ ['(x^2 − 25)(x^2 + 25)','Difference of two squares.'],
+ ['(x − 5)(x + 5)(x^2 + 25)','`x^2 − 25` is again a difference of two squares. `x^2 + 25` stays as it is.'],
+],{ans:'`(x − 5)(x + 5)(x^2 + 25)`'}),
+Q(5,'`A = 1000(0.8)^t` gives the amount of a substance after t days. Interpret 1000 and 0.8.',[
+ ['A = #b{1000}(#o{0.8})^t','1000 is the amount at the start, when `t = 0`.'],
+ ['#o{0.8} = 1 − 0.2','The factor is below 1, so this is decay. The amount is multiplied by 0.8 every day.'],
+ ['','Losing 0.2 of the amount means losing 20%. The amount falls by 20% each day.'],
+],{ans:'1000 is the starting amount. 0.8 is a decay factor: the amount falls by 20% each day.',
+ viz:{bars:{vals:[1000,800,640,512],t:['start','1 day','2 days','3 days'],mult:'× 0.8',at:[1,2,2,2],c:'v'}}}),
+Q(6,'Rewrite `4x^2 − 49` as a product of factors.',[
+ ['(2x)^2 − 7^2','`4x^2` is `2x` squared and 49 is 7 squared.'],
+ ['(2x − 7)(2x + 7)','Difference of two squares: `a^2 − b^2 = (a − b)(a + b)` with `a = 2x` and `b = 7`.'],
+],{ans:'`(2x − 7)(2x + 7)`'}),
+]);
+
+sec('t8','8','Factoring using structure','Common factor, cubes, quadratic form',[
+idea('Three things to look for, in this order',[
+ ['3x^4 − 12x^2 = #b{3x^2}(x^2 − 4)','First, always take out the greatest common factor. Here every term can be divided by `3x^2`.'],
+ ['#b{3x^2}(x − 2)(x + 2)','Then look for a pattern in what is left. `x^2 − 4` is a difference of two squares.'],
+ ['!a^3 + b^3 = (a + b)(a^2 − ab + b^2)','Sum of two cubes. The first bracket keeps the plus sign. In the second bracket the middle term gets the opposite sign.'],
+ ['!a^3 − b^3 = (a − b)(a^2 + ab + b^2)','Difference of two cubes. The first bracket keeps the minus sign, and the middle term of the second bracket gets a plus. The last term is plus in both formulas.'],
+ ['!x^3 + 27 = x^3 + 3^3 = (x + 3)(x^2 − 3x + 9)','Example with `a = x` and `b = 3`. The second bracket is `a^2`, then `ab = 3x`, then `b^2 = 9`.'],
+ ['!x^4 − 5x^2 + 4 ~ → ~ u^2 − 5u + 4 = (u − 1)(u − 4)','Quadratic form: when you see `x^4`, `x^2` and a number, let `u = x^2`. Factor in u first.'],
+ ['(x^2 − 1)(x^2 − 4) = (x − 1)(x + 1)(x − 2)(x + 2)','Put `x^2` back in place of u. Then keep factoring until nothing more can be factored.'],
+]),
+Q(1,'Factor `3x^3 + 81`.',[
+ ['#b{3}(x^3 + 27)','Take out the common factor 3.'],
+ ['#b{3}(x^3 + 3^3)','27 is 3 cubed. The bracket is a sum of two cubes with `a = x` and `b = 3`.'],
+ ['#b{3}(x + 3)(x^2 − 3x + 9)','Use `a^3 + b^3 = (a + b)(a^2 − ab + b^2)`.'],
+],{ans:'`3(x + 3)(x^2 − 3x + 9)`'}),
+Q(2,'Factor `x^4 − 10x^2 + 9`.',[
+ ['u^2 − 10u + 9, ~ u = x^2','It has `x^4`, `x^2` and a number, so let `u = x^2`.'],
+ ['(u − 1)(u − 9)','Two numbers that multiply to 9 and add to `−10` are `−1` and `−9`.'],
+ ['(x^2 − 1)(x^2 − 9)','Put `x^2` back in place of u.'],
+ ['(x − 1)(x + 1)(x − 3)(x + 3)','Both brackets are differences of two squares.'],
+],{ans:'`(x − 1)(x + 1)(x − 3)(x + 3)`'}),
+Q(3,'Factor `x^3 − 125`.',[
+ ['x^3 − 5^3','125 is 5 cubed. This is a difference of two cubes with `a = x` and `b = 5`.'],
+ ['(x − 5)(x^2 + 5x + 25)','Use `a^3 − b^3 = (a − b)(a^2 + ab + b^2)`. Here `ab = 5x` and `b^2 = 25`.'],
+],{ans:'`(x − 5)(x^2 + 5x + 25)`'}),
+Q(4,'Factor `2x^3 + 54`.',[
+ ['#b{2}(x^3 + 27)','Take out the common factor 2.'],
+ ['#b{2}(x + 3)(x^2 − 3x + 9)','`x^3 + 27` is a sum of two cubes with `a = x` and `b = 3`.'],
+],{ans:'`2(x + 3)(x^2 − 3x + 9)`'}),
+Q(5,'Factor `x^4 − 5x^2 − 36`.',[
+ ['u^2 − 5u − 36, ~ u = x^2','It has `x^4`, `x^2` and a number, so let `u = x^2`.'],
+ ['(u − 9)(u + 4)','Two numbers that multiply to `−36` and add to `−5` are `−9` and 4.'],
+ ['(x^2 − 9)(x^2 + 4)','Put `x^2` back in place of u.'],
+ ['(x − 3)(x + 3)(x^2 + 4)','`x^2 − 9` is a difference of two squares. `x^2 + 4` is a sum, so it stays.'],
+],{ans:'`(x − 3)(x + 3)(x^2 + 4)`'}),
+Q(6,'Factor `4x^4 − 36x^2`.',[
+ ['#b{4x^2}(x^2 − 9)','Take out the greatest common factor. Both terms can be divided by `4x^2`.'],
+ ['#b{4x^2}(x − 3)(x + 3)','`x^2 − 9` is a difference of two squares.'],
+],{ans:'`4x^2(x − 3)(x + 3)`'}),
+]);
+
+sec('t9','9','The Remainder Theorem and Factor Theorem','Substitute a number to get the remainder',[
+idea('The remainder after dividing by `(x − c)` is `P(c)`',[
+ ['P(x) = x^3 − 2x^2 + 5x − 1 ~ "divided by" ~ (x − #b{2})','Remainder Theorem: when `P(x)` is divided by `(x − c)`, the remainder is `P(c)`. There is no need for long division. Substitute instead.'],
+ ['P(#b{2}) = (#b{2})^3 − 2(#b{2})^2 + 5(#b{2}) − 1','Here `c = 2`. Put 2 in place of every x.'],
+ ['8 − 8 + 10 − 1 = 9','The remainder is 9.'],
+ ['!P(x) = (x − c) · "quotient" + "remainder"','Why it works: every division can be written like this. Put `x = c` and the first part becomes 0, so only the remainder is left.'],
+ ['!P(c) = 0 ~ "means" ~ (x − c) ~ "is a factor"','Factor Theorem: if the remainder is 0, then `(x − c)` divides exactly. That makes it a factor.'],
+ ['!x + 2 = x − (−2), ~ "so" c = −2','Take care with the sign. For `(x + 2)` use `c = −2`.'],
+]),
+Q(1,'Find the remainder when `P(x) = 2x^3 − x^2 − 4x + 3` is divided by `(x + 2)`.',[
+ ['c = #b{−2}','`x + 2` is `x − (−2)`, so `c = −2`. The remainder is `P(−2)`.'],
+ ['P(#b{−2}) = 2(#b{−2})^3 − (#b{−2})^2 − 4(#b{−2}) + 3','Put `−2` in place of every x.'],
+ ['−16 − 4 + 8 + 3 = −9','`(−2)^3 = −8`, so `2(−8) = −16`. `(−2)^2 = 4`. And `−4(−2) = +8`.'],
+],{ans:'The remainder is `−9`.'}),
+Q(2,'Find k so that `(x − 3)` is a factor of `P(x) = x^3 − 4x^2 + kx + 6`.',[
+ ['P(#b{3}) = 0','`(x − 3)` is a factor exactly when `P(3) = 0`.'],
+ ['(#b{3})^3 − 4(#b{3})^2 + k(#b{3}) + 6 = 0','Put 3 in place of every x.'],
+ ['27 − 36 + 3k + 6 = 0','`3^3 = 27` and `4 × 9 = 36`.'],
+ ['3k − 3 = 0, ~ "so" k = 1','`27 − 36 + 6 = −3`. Add 3 to both sides, then divide by 3.'],
+],{ans:'`k = 1`'}),
+Q(3,'Find the remainder when `x^3 − 6x + 2` is divided by `(x − 3)`.',[
+ ['c = #b{3}','The divisor is `(x − 3)`, so `c = 3`. The remainder is `P(3)`.'],
+ ['P(#b{3}) = (#b{3})^3 − 6(#b{3}) + 2','Put 3 in place of every x.'],
+ ['27 − 18 + 2 = 11','`3^3 = 27` and `6 × 3 = 18`.'],
+],{ans:'The remainder is 11.'}),
+Q(4,'Show that `(x − 1)` is a factor of `x^3 − x^2 − 4x + 4`, and factor it fully.',[
+ ['P(1) = 1 − 1 − 4 + 4 = 0','Factor Theorem: `(x − 1)` is a factor if `P(1) = 0`. It is.'],
+ ['!x^2(x − 1) − 4(x − 1)','Now factor by grouping. Take `x^2` out of the first two terms and `−4` out of the last two.'],
+ ['(x − 1)(x^2 − 4)','Both parts contain `(x − 1)`. Take it out.'],
+ ['(x − 1)(x − 2)(x + 2)','`x^2 − 4` is a difference of two squares.'],
+],{ans:'`P(1) = 0`, so `(x − 1)` is a factor. Fully factored: `(x − 1)(x − 2)(x + 2)`.'}),
+Q(5,'Find k so that `(x − 2)` is a factor of `x^3 + kx − 10`.',[
+ ['P(#b{2}) = 0','`(x − 2)` is a factor exactly when `P(2) = 0`.'],
+ ['(#b{2})^3 + k(#b{2}) − 10 = 0','Put 2 in place of every x.'],
+ ['8 + 2k − 10 = 0','`2^3 = 8`.'],
+ ['2k − 2 = 0, ~ "so" k = 1','`8 − 10 = −2`. Add 2 to both sides, then divide by 2.'],
+],{ans:'`k = 1`'}),
+Q(6,'Find the remainder when `3x^3 − 2x^2 + x − 5` is divided by `(x + 1)`.',[
+ ['c = #b{−1}','`x + 1` is `x − (−1)`, so `c = −1`. The remainder is `P(−1)`.'],
+ ['P(#b{−1}) = 3(#b{−1})^3 − 2(#b{−1})^2 + (#b{−1}) − 5','Put `−1` in place of every x.'],
+ ['−3 − 2 − 1 − 5 = −11','`(−1)^3 = −1` and `(−1)^2 = 1`.'],
+],{ans:'The remainder is `−11`.'}),
+]);
+
+sec('t10','10','Polynomial zeros and sketching graphs','Cross or touch, y-intercept, end behaviour, signs',[
+idea('Four facts are enough to sketch a factored polynomial',[
+ ['x = −2 ~ "and" ~ x = 1','Zeros: set each factor equal to 0. `x + 2 = 0` gives `−2` and `x − 1 = 0` gives 1.'],
+ ['','The power on a factor tells you what happens at its zero. Power 1: the graph crosses the axis. Power 2: the graph touches the axis and turns back.'],
+ ['f(0) = (0 + 2)(0 − 1)^2 = (2)(1) = 2','y-intercept: put `x = 0`.'],
+ ['x · x^2 = x^3','End behaviour: multiply the leading terms of the factors. Degree 3 with a positive sign means the graph falls on the left and rises on the right.'],
+ ['','Join it up. Come up through `−2`, pass `(0, 2)`, come down to touch the axis at 1, then rise.'],
+ ['','All four end-behaviour cases: odd degree and positive, down then up. Odd and negative, up then down. Even and positive, both ends up. Even and negative, both ends down.'],
+],{start:'f(x) = (x + 2)(x − 1)^2',viz:{g:[-3.4,2.9,-5,9],tick:[1,2],alt:'Graph of f(x) = (x + 2)(x − 1) squared',items:[
+  {p:[-2,0],c:'o'},{p:[1,0],c:'o'},
+  {tx:[-2.2,1],s:'crosses',an:'end',c:'o',at:2},{tx:[1,-1.9],s:'touches',an:'middle',c:'o',at:2},
+  {p:[0,2],c:'g',at:3,t:'(0, 2)',d:'ne'},
+  {ar:[[-2.62,-1.2],[-2.88,-4.4]],c:'v',at:4},{ar:[[2.42,4.6],[2.7,8.2]],c:'v',at:4},
+  {f:x=>(x+2)*(x-1)*(x-1),c:'b',at:5}]}}),
+Q(1,'Sketch `f(x) = (x − 1)(x + 3)^2`. Give the zeros, the y-intercept and the end behaviour, and say which zeros cross or touch.',[
+ ['x = 1 ~ "and" ~ x = −3','Zeros: set each factor equal to 0.'],
+ ['','`(x − 1)` has power 1, so the graph crosses the axis at 1. `(x + 3)` is squared, so the graph touches the axis at `−3` and turns back.'],
+ ['f(0) = (0 − 1)(0 + 3)^2 = (−1)(9) = −9','y-intercept: put `x = 0`.'],
+ ['x · x^2 = x^3','Leading terms multiplied give degree 3 with a positive sign. The graph falls on the left and rises on the right.'],
+ ['','Join it up. Come up from the bottom left, touch the axis at `−3`, dip down, pass through `(0, −9)`, then rise and cross at 1.'],
+],{ans:'Zeros: `−3` (touches) and 1 (crosses). y-intercept `(0, −9)`. Falls on the left, rises on the right.',
+ viz:{g:[-5,2.4,-13,8],tick:[1,2],lab:[1,4],alt:'Graph of f(x) = (x − 1)(x + 3) squared',items:[
+  {p:[1,0],c:'o',at:1},{p:[-3,0],c:'o',at:1},
+  {tx:[1.25,-2.6],s:'crosses',c:'o',at:2},{tx:[-3,1.2],s:'touches',an:'middle',c:'o',at:2},
+  {p:[0,-9],c:'g',at:3,t:'(0, −9)',d:'se'},
+  {ar:[[-4.45,-5],[-4.8,-10.5]],c:'v',at:4},{ar:[[1.62,3],[1.78,7]],c:'v',at:4},
+  {f:x=>(x-1)*(x+3)*(x+3),c:'b',at:5}]}}),
+Q(2,'For `f(x) = x(x − 4)(x + 1)` give the zeros, the y-intercept, the end behaviour and the intervals where `f(x) > 0`.',[
+ ['x = 0, ~ x = 4, ~ x = −1','Zeros: set each factor equal to 0. Every factor has power 1, so the graph crosses the axis at all three.'],
+ ['f(0) = 0','y-intercept: put `x = 0`. The graph passes through the origin.'],
+ ['x · x · x = x^3','Degree 3 with a positive sign. The graph falls on the left and rises on the right.'],
+ ['f(−2) = −12, ~ f(−0.5) = 1.125, ~ f(1) = −6, ~ f(5) = 30','The zeros cut the x-axis into four parts. Test one x-value in each part to find the sign there.'],
+ ['f(x) > 0 ~ "on" ~ (−1, 0) ~ "and" ~ (4, ∞)','The graph is above the x-axis in the two parts where the test value was positive.'],
+],{ans:'Zeros `−1`, 0 and 4, all crossing. y-intercept `(0, 0)`. Falls left, rises right. `f(x) > 0` on `(−1, 0)` and `(4, ∞)`.',
+ viz:{g:[-2.3,5.5,-15,10],tick:[1,5],alt:'Graph of f(x) = x(x − 4)(x + 1)',items:[
+  {p:[-1,0],c:'o',at:1},{p:[0,0],c:'o',at:1},{p:[4,0],c:'o',at:1},
+  {f:x=>x*(x-4)*(x+1),c:'b',at:3},
+  {tx:[-1.9,-3.4],s:'−',an:'middle',big:1,c:'r',at:4},{tx:[-0.5,3.4],s:'+',an:'middle',big:1,c:'g',at:4},{tx:[2,-4.6],s:'−',an:'middle',big:1,c:'r',at:4},{tx:[5,2.6],s:'+',an:'middle',big:1,c:'g',at:4},
+  {xb:[-1,0],c:'g',at:5},{xb:[4,5.5],c:'g',at:5}]}}),
+Q(3,'Sketch `f(x) = x(x + 2)^2`. Give the zeros, the y-intercept and the end behaviour.',[
+ ['x = 0 ~ "and" ~ x = −2','Zeros: set each factor equal to 0.'],
+ ['','`x` has power 1, so the graph crosses the axis at 0. `(x + 2)` is squared, so the graph touches the axis at `−2` and turns back.'],
+ ['f(0) = 0','y-intercept: put `x = 0`. The graph passes through the origin.'],
+ ['x · x^2 = x^3','Degree 3 with a positive sign. The graph falls on the left and rises on the right.'],
+ ['','Join it up. Come up from the bottom left, touch the axis at `−2`, dip a little, then cross at 0 and keep rising.'],
+],{ans:'Zeros: `−2` (touches) and 0 (crosses). y-intercept `(0, 0)`. Falls on the left, rises on the right.',
+ viz:{g:[-3.7,1.5,-4,5],tick:[1,1],alt:'Graph of f(x) = x(x + 2) squared',items:[
+  {p:[0,0],c:'o',at:1},{p:[-2,0],c:'o',at:1},
+  {tx:[0.18,-1.05],s:'crosses',c:'o',at:2},{tx:[-2,0.55],s:'touches',an:'middle',c:'o',at:2},
+  {ar:[[-3.22,-1.2],[-3.46,-3.6]],c:'v',at:4},{ar:[[0.78,2.2],[0.98,4.6]],c:'v',at:4},
+  {f:x=>x*(x+2)*(x+2),c:'b',at:5}]}}),
+Q(4,'For `f(x) = −(x − 1)(x + 2)(x − 3)` give the zeros, the y-intercept, the end behaviour and the intervals where `f(x) > 0`.',[
+ ['x = 1, ~ x = −2, ~ x = 3','Zeros: set each factor equal to 0. Every factor has power 1, so the graph crosses at all three.'],
+ ['f(0) = −(−1)(2)(−3) = −6','y-intercept: put `x = 0`. `(−1)(2)(−3) = 6`, and the minus in front makes it `−6`.'],
+ ['−(x)(x)(x) = −x^3','Degree 3 with a negative sign. The graph rises on the left and falls on the right.'],
+ ['f(−3) = 24, ~ f(0) = −6, ~ f(2) = 4, ~ f(4) = −18','Test one x-value in each of the four parts of the x-axis.'],
+ ['f(x) > 0 ~ "on" ~ (−∞, −2) ~ "and" ~ (1, 3)','The graph is above the x-axis in the two parts where the test value was positive.'],
+],{ans:'Zeros `−2`, 1 and 3, all crossing. y-intercept `(0, −6)`. Rises left, falls right. `f(x) > 0` on `(−∞, −2)` and `(1, 3)`.',
+ viz:{g:[-3.3,4.5,-10,10],tick:[1,2],lab:[1,4],alt:'Graph of f(x) = −(x − 1)(x + 2)(x − 3)',items:[
+  {p:[-2,0],c:'o',at:1},{p:[1,0],c:'o',at:1},{p:[3,0],c:'o',at:1},
+  {p:[0,-6],c:'g',at:2,t:'(0, −6)',d:'se'},
+  {f:x=>-(x-1)*(x+2)*(x-3),c:'b',at:3},
+  {xb:[-3.3,-2],c:'g',at:5},{xb:[1,3],c:'g',at:5}]}}),
+Q(5,'Solve `(x + 1)(x − 3) < 0` using a graph.',[
+ ['x = −1 ~ "and" ~ x = 3','Think of the graph of `y = (x + 1)(x − 3)`. Its zeros are `−1` and 3.'],
+ ['(x + 1)(x − 3) = x^2 − 2x − 3','Expanded, the `x^2` term is positive. So this is a parabola that opens upward.'],
+ ['','“Less than 0” means below the x-axis. A parabola that opens upward is below the axis between its two zeros.'],
+ ['−1 < x < 3','The endpoints are left out. At `−1` and 3 the product equals 0, and 0 is not less than 0. Test `x = 0`: `(1)(−3) = −3`, which is below 0.'],
+],{ans:'`−1 < x < 3`',
+ viz:{g:[-3,5,-5,6],tick:[1,1],lab:[1,2],alt:'Parabola through −1 and 3, below the x-axis between them',items:[
+  {p:[-1,0],open:1,c:'o',at:1},{p:[3,0],open:1,c:'o',at:1},
+  {f:x=>(x+1)*(x-3),c:'b',at:2},
+  {xb:[-1,3],c:'g',at:3},{tx:[0.3,-2.3],s:'below 0',c:'g',at:3}]}}),
+Q(6,'Sketch `f(x) = x^2(x − 2)^2`. Say which zeros cross or touch, and describe the end behaviour.',[
+ ['x = 0 ~ "and" ~ x = 2','Zeros: `x^2 = 0` gives 0 and `(x − 2)^2 = 0` gives 2.'],
+ ['','Both factors are squared. So the graph touches the axis at 0 and at 2, and does not cross at either.'],
+ ['x^2 · x^2 = x^4','Degree 4 with a positive sign. Both ends of the graph rise.'],
+ ['f(1) = (1)^2(1 − 2)^2 = 1','Between the zeros the graph makes a small hill. Halfway, at `x = 1`, the height is 1.'],
+ ['f(x) ≥ 0 ~ "for every" x','Squares are never negative, so the graph never goes below the x-axis.'],
+],{ans:'Zeros 0 and 2, and the graph touches at both. Both ends rise. `f(x) ≥ 0` everywhere.',
+ viz:{g:[-1.3,3.3,-1,5],tick:[1,1],alt:'Graph of f(x) = x squared times (x − 2) squared',items:[
+  {p:[0,0],c:'o',at:1},{p:[2,0],c:'o',at:1},
+  {tx:[0.14,-0.78],s:'touches',c:'o',at:2},{tx:[2,-0.78],s:'touches',an:'middle',c:'o',at:2},
+  {ar:[[-0.76,1.6],[-1.02,4.4]],c:'v',at:3},{ar:[[2.76,1.6],[3.02,4.4]],c:'v',at:3},
+  {f:x=>x*x*(x-2)*(x-2),c:'b',at:4},{p:[1,1],c:'g',at:4,t:'(1, 1)',d:'n'}]}}),
+]);
+
+sec('t11','11','Rational equations and restrictions','Never divide by zero, clear the fractions, check',[
+idea('Write the restrictions first, then clear the fractions',[
+ ['!x ≠ 2, ~ x ≠ −4','You can never divide by 0. So first write down the x-values that would make a denominator 0. These are the restrictions.'],
+ ['#b{3}#v{(x + 4)} = #g{5}#o{(x − 2)}','One fraction equals one fraction, so cross-multiply. Each top multiplies the other bottom.'],
+ ['3x + 12 = 5x − 10','Expand both sides.'],
+ ['22 = 2x, ~ "so" x = 11','Add 10 to both sides and subtract `3x`. Then divide by 2.'],
+ ['!@f{3}{11 − 2} = @f{3}{9} = @f{1}{3}, ~ @f{5}{11 + 4} = @f{5}{15} = @f{1}{3} ✓','11 is not a restricted value, so it is allowed. Check: both sides give one third.'],
+ ['','If an answer is one of the restricted values, reject it. It would mean dividing by 0.'],
+],{start:'@f{#b{3}}{#o{x − 2}} = @f{#g{5}}{#v{x + 4}}',viz:{nl:1,g:[-6,12],alt:'Number line with 2 and −4 crossed out and 11 marked',items:[
+  {p:[2,0],x:1,c:'r',at:1,t:'not allowed',d:'n'},{p:[-4,0],x:1,c:'r',at:1,t:'not allowed',d:'n'},
+  {p:[11,0],c:'g',at:5,t:'x = 11',d:'n'}]}}),
+Q(1,'Solve. State the restrictions first.',[
+ ['!x ≠ 3, ~ x ≠ −1','Restrictions: `x − 3` and `x + 1` must not be 0.'],
+ ['#b{4}#v{(x + 1)} = #g{6}#o{(x − 3)}','Cross-multiply. Each top multiplies the other bottom.'],
+ ['4x + 4 = 6x − 18','Expand both sides.'],
+ ['22 = 2x, ~ "so" x = 11','Add 18 to both sides and subtract `4x`. Then divide by 2.'],
+ ['!@f{4}{11 − 3} = @f{4}{8} = @f{1}{2}, ~ @f{6}{11 + 1} = @f{6}{12} = @f{1}{2} ✓','11 is not restricted. Check: both sides give one half.'],
+],{start:'@f{#b{4}}{#o{x − 3}} = @f{#g{6}}{#v{x + 1}}',ans:'Restrictions `x ≠ 3` and `x ≠ −1`. Solution `x = 11`.'}),
+Q(2,'Solve. State the restrictions and check both answers.',[
+ ['x ≠ 0, ~ x ≠ −2','Restrictions: `x` and `x + 2` must not be 0.'],
+ ['4(x + 2) + 4x = 3x(x + 2)','There are three fractions, so multiply every term by the common denominator `4x(x + 2)`. In each term its own denominator cancels.'],
+ ['8x + 8 = 3x^2 + 6x','Expand both sides. On the left, `4x + 8 + 4x = 8x + 8`.'],
+ ['3x^2 − 2x − 8 = 0','Move everything to one side.'],
+ ['(3x + 4)(x − 2) = 0','Factor. Check by expanding: `3x^2 − 6x + 4x − 8`.'],
+ ['x = 2 ~ "or" ~ x = −@f{4}{3}','Set each factor equal to 0.'],
+ ['@f{1}{2} + @f{1}{4} = @f{3}{4} ✓ ~~ −@f{3}{4} + @f{3}{2} = @f{3}{4} ✓','Neither value is restricted. Check both. For `x = −@f{4}{3}`: `@f{1}{x} = −@f{3}{4}`, and `x + 2 = @f{2}{3}`, so `@f{1}{x + 2} = @f{3}{2}`.'],
+],{start:'@f{1}{x} + @f{1}{x + 2} = @f{3}{4}',ans:'Restrictions `x ≠ 0` and `x ≠ −2`. Solutions `x = 2` and `x = −@f{4}{3}`.'}),
+Q(3,'Solve.',[
+ ['!x ≠ −2, ~ x ≠ 4','Restrictions: `x + 2` and `x − 4` must not be 0.'],
+ ['#b{5}#v{(x − 4)} = #g{3}#o{(x + 2)}','Cross-multiply.'],
+ ['5x − 20 = 3x + 6','Expand both sides.'],
+ ['2x = 26, ~ "so" x = 13','Subtract `3x` and add 20. Then divide by 2.'],
+ ['!@f{5}{13 + 2} = @f{5}{15} = @f{1}{3}, ~ @f{3}{13 − 4} = @f{3}{9} = @f{1}{3} ✓','13 is not restricted. Check: both sides give one third.'],
+],{start:'@f{#b{5}}{#o{x + 2}} = @f{#g{3}}{#v{x − 4}}',ans:'`x = 13`'}),
+Q(4,'Solve.',[
+ ['x ≠ 5','Restriction: `x − 5` must not be 0.'],
+ ['x = 5 + 2(x − 5)','Multiply every term by `(x − 5)`. The two fractions lose their denominators, and the 2 becomes `2(x − 5)`.'],
+ ['x = 2x − 5','Expand: `5 + 2x − 10 = 2x − 5`.'],
+ ['#x{x = 5}','Subtract x and add 5. But 5 is the restricted value. It would make the denominators 0, so reject it.'],
+],{start:'@f{x}{x − 5} = @f{5}{x − 5} + 2',ans:'*No solution.* The only candidate, `x = 5`, is restricted.'}),
+Q(5,'Solve.',[
+ ['x ≠ 0','Restriction: x must not be 0.'],
+ ['8 + 6 = 7x','Multiply every term by the common denominator `4x`. `@f{2}{x} × 4x = 8`, `@f{3}{2x} × 4x = 6`, and `@f{7}{4} × 4x = 7x`.'],
+ ['x = 2','`14 = 7x`. Divide by 7.'],
+ ['@f{2}{2} + @f{3}{4} = 1 + @f{3}{4} = @f{7}{4} ✓','2 is not restricted. Check in the original equation.'],
+],{start:'@f{2}{x} + @f{3}{2x} = @f{7}{4}',ans:'`x = 2`'}),
+Q(6,'Solve.',[
+ ['x ≠ 3','Restriction: `x − 3` must not be 0.'],
+ ['x^2 = 9','Multiply both sides by `(x − 3)`. The denominators cancel.'],
+ ['#x{x = 3} ~ "or" ~ x = −3','Take the square root of both sides. 3 is the restricted value, so reject it.'],
+ ['@f{(−3)^2}{−3 − 3} = @f{9}{−6} = −@f{3}{2} ✓','Check `x = −3`. Both sides have the same top, 9, and the same bottom, `−6`.'],
+],{start:'@f{x^2}{x − 3} = @f{9}{x − 3}',ans:'`x = −3`'}),
+]);
+
+sec('t12','12','Radical equations and extraneous solutions','Square both sides, then always check',[
+idea('Squaring can add an answer that does not work',[
+ ['x + 7 = (x + 1)^2','Square both sides to remove the root. The root must be alone on its side first. Here it already is.'],
+ ['x + 7 = x^2 + 2x + 1','Expand `(x + 1)^2 = (x + 1)(x + 1)`.'],
+ ['x^2 + x − 6 = 0','Move everything to one side.'],
+ ['(x + 3)(x − 2) = 0, ~ "so" x = −3 ~ "or" ~ x = 2','Factor and set each factor equal to 0.'],
+ ['x = −3: ~ @s{4} = 2 ~ "but" ~ x + 1 = −2 ✗','Squaring hides signs, because `2^2` and `(−2)^2` are both 4. So always check each answer in the original equation. For `−3` the two sides are 2 and `−2`.'],
+ ['x = 2: ~ @s{9} = 3 ~ "and" ~ x + 1 = 3 ✓','This one works. An answer that fails the check, like `−3`, is called extraneous. The graph shows it too: the curve and the line meet only at `x = 2`.'],
+],{start:'@s{x + 7} = x + 1',viz:{g:[-8,5,-4,5],tick:[1,1],lab:[2,1],alt:'The curve y = root of (x + 7) and the line y = x + 1 meet once, at (2, 3)',items:[
+  {f:x=>x>=-7?Math.sqrt(x+7):NaN,dom:[-7,5],c:'b'},{f:x=>x+1,c:'o'},
+  {tx:[-7.8,4.2],s:'y = √(x + 7)',c:'b'},{tx:[-7.8,-3.5],s:'y = x + 1',c:'o'},
+  {l:[[-3,2],[-3,-2]],dash:1,c:'r',at:5},{p:[-3,2],c:'b',at:5},{p:[-3,-2],c:'o',at:5},
+  {p:[2,3],c:'g',at:6,t:'(2, 3)',d:'nw'}]}}),
+Q(1,'Solve and check for extraneous solutions.',[
+ ['x + 2 = (x − 4)^2 = x^2 − 8x + 16','Square both sides. `(x − 4)^2 = x^2 − 8x + 16`.'],
+ ['x^2 − 9x + 14 = 0','Move everything to one side.'],
+ ['(x − 2)(x − 7) = 0, ~ "so" x = 2 ~ "or" ~ x = 7','Two numbers that multiply to 14 and add to `−9` are `−2` and `−7`.'],
+ ['x = 2: ~ @s{4} = 2 ~ "but" ~ 2 − 4 = −2 ✗','Check in the original equation. The sides are 2 and `−2`, so 2 is extraneous.'],
+ ['x = 7: ~ @s{9} = 3 ~ "and" ~ 7 − 4 = 3 ✓','This one works.'],
+],{start:'@s{x + 2} = x − 4',ans:'`x = 7`. The value `x = 2` is extraneous.'}),
+Q(2,'Solve and check for extraneous solutions.',[
+ ['2x + 8 = x^2','Square both sides.'],
+ ['x^2 − 2x − 8 = 0','Move everything to one side.'],
+ ['(x − 4)(x + 2) = 0, ~ "so" x = 4 ~ "or" ~ x = −2','Two numbers that multiply to `−8` and add to `−2` are `−4` and 2.'],
+ ['x = 4: ~ @s{16} = 4 ✓','Check in the original equation. Both sides are 4.'],
+ ['x = −2: ~ @s{4} = 2 ~ "but" ~ x = −2 ✗','The sides are 2 and `−2`, so `−2` is extraneous.'],
+],{start:'@s{2x + 8} = x',ans:'`x = 4`. The value `x = −2` is extraneous.'}),
+Q(3,'Solve.',[
+ ['x + 3 = (x − 3)^2 = x^2 − 6x + 9','Square both sides.'],
+ ['x^2 − 7x + 6 = 0','Move everything to one side.'],
+ ['(x − 1)(x − 6) = 0, ~ "so" x = 1 ~ "or" ~ x = 6','Two numbers that multiply to 6 and add to `−7` are `−1` and `−6`.'],
+ ['x = 1: ~ @s{4} = 2 ~ "but" ~ 1 − 3 = −2 ✗','Check in the original equation. 1 is extraneous.'],
+ ['x = 6: ~ @s{9} = 3 ~ "and" ~ 6 − 3 = 3 ✓','This one works.'],
+],{start:'@s{x + 3} = x − 3',ans:'`x = 6`'}),
+Q(4,'Solve.',[
+ ['3x + 4 = x^2','Square both sides.'],
+ ['x^2 − 3x − 4 = 0','Move everything to one side.'],
+ ['(x − 4)(x + 1) = 0, ~ "so" x = 4 ~ "or" ~ x = −1','Two numbers that multiply to `−4` and add to `−3` are `−4` and 1.'],
+ ['x = 4: ~ @s{16} = 4 ✓','Check in the original equation. Both sides are 4.'],
+ ['x = −1: ~ @s{1} = 1 ~ "but" ~ x = −1 ✗','The sides are 1 and `−1`, so `−1` is extraneous.'],
+],{start:'@s{3x + 4} = x',ans:'`x = 4`'}),
+Q(5,'Solve.',[
+ ['2x − 1 = 25','Square both sides. `5^2 = 25`.'],
+ ['2x = 26, ~ "so" x = 13','Add 1, then divide by 2.'],
+ ['@s{2(13) − 1} = @s{25} = 5 ✓','Check in the original equation.'],
+],{start:'@s{2x − 1} = 5',ans:'`x = 13`'}),
+Q(6,'Solve.',[
+ ['','A square root is never negative. So it can never equal `−2`, and there is no solution.'],
+ ['x − 4 = 4, ~ "so" x = 8','If you square both sides anyway, you get 8.'],
+ ['@s{8 − 4} = @s{4} = 2 ≠ −2 ✗','The check fails, so 8 is extraneous.'],
+],{start:'@s{x − 4} = −2',ans:'*No solution.*'}),
+]);
+
+sec('t13','13','Explaining and justifying steps','Name the property used in each step',[
+idea('Each step in solving an equation uses a named property',[
+ ['2(x − 3) = 2x − 6','*Distributive property.* A number outside a bracket multiplies every term inside it.'],
+ ['!2x − 6 = 10 ~ → ~ 2x = 16','*Addition or subtraction property of equality.* The same number is added to, or subtracted from, both sides. Here 6 is added.'],
+ ['!2x = 16 ~ → ~ x = 8','*Multiplication or division property of equality.* Both sides are multiplied or divided by the same number that is not 0. Here both are divided by 2.'],
+ ['!x^2 − 5x + 6 = (x − 2)(x − 3)','*Factoring.* The expression is rewritten as a product.'],
+ ['!(x − 2)(x − 3) = 0 ~ → ~ x = 2 ~ "or" ~ x = 3','*Zero-product property.* If a product is 0, then one of its factors is 0.'],
+ ['','To justify a step, compare it with the line above. Ask what was done, then name the property.'],
+]),
+Q(1,'Give a reason for each step.',[
+ ['4x + 4 = 3x + 10','*Distributive property.* The 4 multiplies both x and 1.'],
+ ['x + 4 = 10','*Subtraction property of equality.* `3x` is subtracted from both sides.'],
+ ['x = 6','*Subtraction property of equality.* 4 is subtracted from both sides.'],
+],{start:'4(x + 1) = 3x + 10',ans:'Distributive property, then the subtraction property of equality twice.'}),
+Q(2,'(a) Justify each step of `x^2 − x − 12 = 0 → (x − 4)(x + 3) = 0 → x = 4` or `x = −3`. (b) Explain why squaring both sides of `@s{x} = −3` gives a false solution.',[
+ ['(x − 4)(x + 3) = 0','(a) *Factoring.* Two numbers that multiply to `−12` and add to `−1` are `−4` and 3.'],
+ ['x = 4 ~ "or" ~ x = −3','*Zero-product property.* If a product is 0, one of the factors is 0.'],
+ ['!@s{x} = −3 ~ → ~ x = 9','(b) Squaring both sides gives 9.'],
+ ['@s{9} = 3 ≠ −3 ✗','Check it: the root of 9 is 3. A square root is never negative, so the original equation has no solution. Squaring removed the minus sign and made the false answer 9.'],
+],{ans:'(a) Factoring, then the zero-product property. (b) Squaring loses the sign, so 9 appears, but `@s{9} = 3`. The value 9 is extraneous.'}),
+Q(3,'Give a reason for each step.',[
+ ['5x − 5 = 2x + 7','*Distributive property.* The 5 multiplies both x and `−1`.'],
+ ['3x − 5 = 7','*Subtraction property of equality.* `2x` is subtracted from both sides.'],
+ ['3x = 12','*Addition property of equality.* 5 is added to both sides.'],
+ ['x = 4','*Division property of equality.* Both sides are divided by 3.'],
+],{start:'5(x − 1) = 2x + 7',ans:'Distributive, subtraction, addition, then division property of equality.'}),
+Q(4,'Give a reason for each step.',[
+ ['(x − 2)(x − 5) = 0','*Factoring.* Two numbers that multiply to 10 and add to `−7` are `−2` and `−5`.'],
+ ['x = 2 ~ "or" ~ x = 5','*Zero-product property.* If a product is 0, one of the factors is 0.'],
+],{start:'x^2 − 7x + 10 = 0',ans:'Factoring, then the zero-product property.'}),
+]);
+
+sec('t14','14','Solving equations with graph intersections','Where two graphs meet, and where one is below the other',[
+idea('The solutions of `f(x) = g(x)` are where the two graphs meet',[
+ ['','Draw both sides as graphs: the parabola `y = x^2 − 4` and the line `y = x + 2`. Where they meet, the two sides are equal.'],
+ ['x^2 − x − 6 = 0','By algebra: set the two expressions equal and move everything to one side.'],
+ ['(x − 3)(x + 2) = 0, ~ "so" x = 3 ~ "or" ~ x = −2','Factor and set each factor equal to 0. These are the x-values of the meeting points.'],
+ ['y = 3 + 2 = 5, ~ y = −2 + 2 = 0','Put each x into the line `y = x + 2` to get its y-value. The meeting points are `(3, 5)` and `(−2, 0)`.'],
+ ['x^2 − 4 < x + 2 ~ "when" ~ −2 < x < 3','For an inequality, compare heights. Between the meeting points the parabola is below the line. Outside them it is above the line.'],
+],{start:'x^2 − 4 = x + 2',viz:{g:[-5,5,-6,9],tick:[1,1],lab:[1,2],alt:'A parabola and a line meeting at (−2, 0) and (3, 5)',items:[
+  {f:x=>x*x-4,c:'b'},{f:x=>x+2,c:'o'},
+  {tx:[0.4,-5.5],s:'y = x² − 4',c:'b'},{tx:[-4.8,-4.4],s:'y = x + 2',c:'o'},
+  {p:[3,5],c:'g',at:4,t:'(3, 5)',d:'se'},{p:[-2,0],c:'g',at:4,t:'(−2, 0)',d:'nw'},
+  {xb:[-2,3],c:'g',at:5}]}}),
+Q(1,'Find the intersection points of `y = x^2 + 2` and `y = 3x`.',[
+ ['x^2 − 3x + 2 = 0','Set the two expressions equal, then move everything to one side.'],
+ ['(x − 1)(x − 2) = 0, ~ "so" x = 1 ~ "or" ~ x = 2','Two numbers that multiply to 2 and add to `−3` are `−1` and `−2`.'],
+ ['y = 3(1) = 3, ~ y = 3(2) = 6','Put each x into `y = 3x` to get its y-value.'],
+],{start:'x^2 + 2 = 3x',ans:'`(1, 3)` and `(2, 6)`',
+ viz:{g:[-2,4.2,-2,12],tick:[1,2],alt:'The parabola y = x squared + 2 and the line y = 3x',items:[
+  {f:x=>x*x+2,c:'b'},{f:x=>3*x,c:'o'},
+  {p:[1,3],c:'g',at:3,t:'(1, 3)',d:'se'},{p:[2,6],c:'g',at:3,t:'(2, 6)',d:'se'}]}}),
+Q(2,'For the same functions, find the x-values where `x^2 + 2 > 3x`. Explain using the intersection points.',[
+ ['x = 1 ~ "and" ~ x = 2','From Question 1, the graphs meet at these x-values. They split the x-axis into three parts.'],
+ ['','The parabola opens upward. So it is above the line outside the meeting points and below the line between them.'],
+ ['x = 0: ~ 2 > 0 ✓ ~~ x = 1.5: ~ 4.25 > 4.5 ✗ ~~ x = 3: ~ 11 > 9 ✓','Test one value in each part to make sure.'],
+ ['x < 1 ~ "or" ~ x > 2','The endpoints are left out, because there the two sides are equal.'],
+],{ans:'`x < 1` or `x > 2`',
+ viz:{g:[-2,4.2,-2,12],tick:[1,2],alt:'The same parabola and line, shaded where the parabola is higher',items:[
+  {f:x=>x*x+2,c:'b'},{f:x=>3*x,c:'o'},{p:[1,3],open:1,c:'g'},{p:[2,6],open:1,c:'g'},
+  {xb:[-2,1],c:'g',at:2},{xb:[2,4.2],c:'g',at:2}]}}),
+Q(3,'Find the intersection points of `y = x^2 − 3` and `y = x − 1`.',[
+ ['x^2 − x − 2 = 0','Set the two expressions equal, then move everything to one side.'],
+ ['(x − 2)(x + 1) = 0, ~ "so" x = 2 ~ "or" ~ x = −1','Two numbers that multiply to `−2` and add to `−1` are `−2` and 1.'],
+ ['y = 2 − 1 = 1, ~ y = −1 − 1 = −2','Put each x into `y = x − 1` to get its y-value.'],
+],{start:'x^2 − 3 = x − 1',ans:'`(2, 1)` and `(−1, −2)`',
+ viz:{g:[-3.5,4,-5,7],tick:[1,1],lab:[1,2],alt:'The parabola y = x squared − 3 and the line y = x − 1',items:[
+  {f:x=>x*x-3,c:'b'},{f:x=>x-1,c:'o'},
+  {p:[2,1],c:'g',at:3,t:'(2, 1)',d:'se'},{p:[-1,-2],c:'g',at:3,t:'(−1, −2)',d:'nw'}]}}),
+Q(4,'For the same functions, find where `x^2 − 3 < x − 1`.',[
+ ['x = −1 ~ "and" ~ x = 2','From Question 3, the graphs meet at these x-values.'],
+ ['','The parabola opens upward, so it is below the line between the meeting points.'],
+ ['x = 0: ~ −3 < −1 ✓','Test a value between them.'],
+ ['−1 < x < 2','The endpoints are left out, because there the two sides are equal.'],
+],{ans:'`−1 < x < 2`',
+ viz:{g:[-3.5,4,-5,7],tick:[1,1],lab:[1,2],alt:'The same parabola and line, shaded where the parabola is lower',items:[
+  {f:x=>x*x-3,c:'b'},{f:x=>x-1,c:'o'},{p:[2,1],open:1,c:'g'},{p:[-1,-2],open:1,c:'g'},
+  {xb:[-1,2],c:'g',at:2}]}}),
+Q(5,'Find the intersection points of `y = x^2 − 6x` and `y = −5`.',[
+ ['x^2 − 6x + 5 = 0','Set the two expressions equal, then add 5 to both sides.'],
+ ['(x − 1)(x − 5) = 0, ~ "so" x = 1 ~ "or" ~ x = 5','Two numbers that multiply to 5 and add to `−6` are `−1` and `−5`.'],
+ ['y = −5 ~ "at both points"','The second graph is the flat line `y = −5`, so every point on it has y-value `−5`.'],
+],{start:'x^2 − 6x = −5',ans:'`(1, −5)` and `(5, −5)`',
+ viz:{g:[-1.5,7.5,-11,5],tick:[1,2],lab:[1,4],alt:'The parabola y = x squared − 6x and the flat line y = −5',items:[
+  {f:x=>x*x-6*x,c:'b'},{f:x=>-5,c:'o'},
+  {p:[1,-5],c:'g',at:3,t:'(1, −5)',d:'sw'},{p:[5,-5],c:'g',at:3,t:'(5, −5)',d:'se'}]}}),
+Q(6,'Find the intersection points of `y = 2x^2` and `y = x + 1`.',[
+ ['2x^2 − x − 1 = 0','Set the two expressions equal, then move everything to one side.'],
+ ['(2x + 1)(x − 1) = 0','Factor. Check by expanding: `2x^2 − 2x + x − 1`.'],
+ ['x = −@f{1}{2} ~ "or" ~ x = 1','Set each factor equal to 0. `2x + 1 = 0` gives `x = −@f{1}{2}`.'],
+ ['y = −@f{1}{2} + 1 = @f{1}{2}, ~ y = 1 + 1 = 2','Put each x into `y = x + 1` to get its y-value.'],
+],{start:'2x^2 = x + 1',ans:'`(−@f{1}{2}, @f{1}{2})` and `(1, 2)`',
+ viz:{g:[-2,2.2,-1,5],tick:[0.5,1],lab:[1,1],alt:'The parabola y = 2 x squared and the line y = x + 1',items:[
+  {f:x=>2*x*x,c:'b'},{f:x=>x+1,c:'o'},
+  {p:[-0.5,0.5],c:'g',at:4,t:'(−0.5, 0.5)',d:'nw'},{p:[1,2],c:'g',at:4,t:'(1, 2)',d:'se'}]}}),
+]);
+
+route();
+
+})();
+</script>
+</body>
+</html>
