@@ -8,7 +8,10 @@ const REDUCED=!FILM&&!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: 
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
 const SECTIONS=[];
-const sec=(id,n,title,sub,screens)=>SECTIONS.push({id,n,title,sub,screens});
+/* g: 1 = Sheet 1 (Checkpoint), 2 = Sheet 2 (worksheet topics), 3 = Sheet 3 (Algebra II parts) */
+const sec=(id,n,title,sub,screens)=>SECTIONS.push({id,n,title,sub,screens,g:id==='cp'?1:id[0]==='a'?3:2});
+const secName=s=>(s.g===1?'Sheet 1: ':s.g===2?'Topic '+s.n+': ':'Sheet 3, part '+s.n+': ')+s.title;
+const GROUPS={1:'Sheet 1: Checkpoint 1 Revision',2:'Sheet 2: Revision Worksheet, Term 1 topics',3:'Sheet 3: Algebra II Revision Sheet'};
 const idea=(q,steps,o)=>Object.assign({h:'Idea',k:'idea',q,steps},o||{});
 const Q=(n,q,steps,o)=>Object.assign({h:'Q'+n,k:'q',q,steps},o||{});
 
@@ -25,6 +28,7 @@ function M(src){
       if(c==='#'){const k=s[i+1];i+=2;o+='<span class="tk c-'+k+'" data-c="'+k+'">'+grp()+'</span>';}
       else if(c==='@'){const k=s[i+1];i+=2;
         if(k==='f'){const a=grp(),b=grp();o+='<span class="fr"><span class="nu">'+a+'</span><span class="de">'+b+'</span></span>';}
+        else if(k==='r'){const nn=grp(),bb=grp();o+='<span class="rt"><span class="ri">'+nn+'</span><span class="rs">√</span><span class="rb">'+bb+'</span></span>';}
         else if(k==='s'){o+='<span class="rt"><span class="rs">√</span><span class="rb">'+grp()+'</span></span>';}
         else fail();}
       else if(c==='^'){i++;o+='<sup>'+small()+'</sup>';}
@@ -176,7 +180,7 @@ function Wheel(spec,host){
 
 function Box(spec,host){
   const wrap=el('div','boxwrap'),t=el('table','boxm'),tr0=el('tr');
-  tr0.append(el('th','','×'));spec.top.forEach(h=>tr0.append(el('th','',M(h))));t.append(tr0);
+  tr0.append(el('th','',spec.corner?M(spec.corner):'×'));spec.top.forEach(h=>tr0.append(el('th','',M(h))));t.append(tr0);
   const cells=[];
   spec.side.forEach((h,r)=>{const tr=el('tr');tr.append(el('th','',M(h)));
     spec.cells[r].forEach((v,c)=>{const td=el('td',spec.c?'c-'+spec.c[r][c]:'',M(v));tr.append(td);cells.push({nd:td.firstChild,at:spec.at?spec.at[r][c]:1});});
@@ -249,10 +253,10 @@ function home(){
   const w=el('div','homew');
   const total=SECTIONS.reduce((a,s)=>a+s.screens.filter(x=>x.k==='q').length,0);
   w.append(el('h1','','Every revision question, solved one step at a time'));
-  w.append(el('p','lead','Both revision sheets are here: '+total+' questions. Pick a topic, read the question and try it on paper. Then press <b>Next</b> to see each step with its reason. Going through everything takes about three hours.'));
+  w.append(el('p','lead','All three revision sheets are here: '+total+' questions. Pick a topic, read the question and try it on paper. Then press <b>Next</b> to see each step with its reason. Going through everything takes about four hours.'));
   let grid=null;
   SECTIONS.forEach((sc,s)=>{
-    if(s===0||s===1){w.append(el('h2','grp',s===0?'Sheet 1: Checkpoint 1 Revision':'Sheet 2: Revision Worksheet, Term 1 topics'));grid=el('div','cards');w.append(grid);}
+    if(s===0||sc.g!==SECTIONS[s-1].g){w.append(el('h2','grp',GROUPS[sc.g]));grid=el('div','cards');w.append(grid);}
     const nq=sc.screens.filter(x=>x.k==='q').length,dn=sc.screens.filter((x,k)=>done[sc.id+'-'+k]).length;
     const b=el('button','card');b.type='button';
     b.innerHTML='<span class="cn">'+esc(sc.n)+'</span><span class="ct">'+esc(sc.title)+'</span><span class="cs">'+esc(sc.sub)+'</span><span class="cpg">'+nq+' questions'+(dn?' · '+dn+' of '+sc.screens.length+' screens done':'')+'</span>';
@@ -264,7 +268,7 @@ function show(s,k,full,animate){
   si=s;ki=k;const sc0=SECTIONS[s],sc=sc0.screens[k];
   document.body.classList.remove('athome');
   document.querySelectorAll('.ghost').forEach(g=>g.remove());
-  where.textContent=(sc0.n==='S1'?'Sheet 1: ':'Topic '+sc0.n+': ')+sc0.title;
+  where.textContent=secName(sc0);
   $('#qlab').textContent=sc.k==='idea'?'The idea':'Question '+sc.h.slice(1)+' of '+sc0.screens.filter(x=>x.k==='q').length;
   stage.innerHTML='';stage.scrollTop=0;
   const scr=el('div','screen'+(sc.viz?' hasviz':''));
@@ -390,9 +394,9 @@ function filmFits(scr,mode,f){
   return (mode==='C'||mode==='S')?(rw.scrollWidth<=rw.clientWidth+1&&rw.offsetHeight>H*.3):scr.offsetHeight<=H;
 }
 function filmApply(scr,key){const fit=FIT[key];if(!fit)return;document.documentElement.style.fontSize=fit.f+'px';filmLayout(scr,fit.mode,fit.k);}
-const plain=t=>String(t||'').replace(/@f\{([^{}]*)\}\{([^{}]*)\}/g,'($1)/($2)').replace(/@s\{([^{}]*)\}/g,'√($1)').replace(/#[a-z]\{([^{}]*)\}/g,'$1').replace(/[`*"~!]/g,' ').replace(/\s+/g,' ').trim();
+const plain=t=>String(t||'').replace(/@f\{([^{}]*)\}\{([^{}]*)\}/g,'($1)/($2)').replace(/@s\{([^{}]*)\}/g,'√($1)').replace(/@r\{([^{}]*)\}\{([^{}]*)\}/g,'root $1 of ($2)').replace(/#[a-z]\{([^{}]*)\}/g,'$1').replace(/[`*"~!]/g,' ').replace(/\s+/g,' ').trim();
 window.__film={
-  list:()=>SECTIONS.map((s,a)=>s.screens.map((sc,b)=>({s:a,k:b,id:s.id+'-'+(b+1),sec:(s.n==='S1'?'Sheet 1: ':'Topic '+s.n+': ')+s.title,h:sc.h}))).flat(),
+  list:()=>SECTIONS.map((s,a)=>s.screens.map((sc,b)=>({s:a,k:b,id:s.id+'-'+(b+1),sec:secName(s),h:sc.h}))).flat(),
   open(s,k){
     const key=SECTIONS[s].id+'-'+k;delete FIT[key];show(s,k,true,false);
     const scr=stage.firstChild,sc=cur();let best=null;const got={};

@@ -60,7 +60,7 @@ bg(s)
 nq = sum(1 for r in man if r['h'].startswith('Q'))
 text(s, 0.9, 1.15, 11.5, 0.5, 'GRADE 11 MATHS  ·  FINAL EXAM REVISION', 20, True, BLUE)
 text(s, 0.9, 1.8, 11.5, 2.2, 'Every revision question, solved one step at a time', 54, True)
-text(s, 0.9, 4.35, 11.2, 1.0, 'Both revision sheets are here: %d questions. Each slide is one question, or one short idea that opens a topic.' % nq, 24)
+text(s, 0.9, 4.35, 11.2, 1.0, 'All three revision sheets are here: %d questions. Each slide is one question, or one short idea that opens a topic.' % nq, 24)
 card = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.9), Inches(5.35), Inches(11.5), Inches(1.35))
 card.adjustments[0] = 0.18
 card.fill.solid()
@@ -72,8 +72,8 @@ text(s, 1.2, 5.98, 11.0, 0.6, 'Start the slide show (press F5). Read the questio
 # ---- slide 2: contents (filled in once the slide numbers are known)
 toc = prs.slides.add_slide(blank)
 bg(toc)
-text(toc, 0.9, 0.55, 11.5, 0.8, 'Topics', 40, True)
-text(toc, 0.9, 1.3, 11.5, 0.4, 'In the slide show, click a topic to jump to it.', 18)
+text(toc, 0.6, 0.55, 11.5, 0.8, 'Topics', 40, True)
+text(toc, 0.6, 1.3, 11.5, 0.4, 'In the slide show, click a topic to jump to it.', 18)
 
 sections, first_of = [], {}
 for r in man:
@@ -90,18 +90,21 @@ for r in man:
         mv.name = 'vd%02d_%03d' % (k, k)
     s.notes_slide.notes_text_frame.text = r['head'] + '\n' + r['note']
 
-# contents entries: one linked row per topic
+# contents entries: one linked row per topic; Sheets 1 and 2 on the left, Sheet 3 on the right
 names = list(first_of)
-for i, name in enumerate(names):
-    idx, target = first_of[name]
-    count = sum(1 for r in man if r['sec'] == name and r['h'].startswith('Q'))
-    tb = text(toc, 0.9, 1.95 + i * 0.35, 11.5, 0.33, name, 17, True, BLUE)
-    tb.text_frame.word_wrap = False
-    tb.click_action.target_slide = target
-    r2 = tb.text_frame.paragraphs[0].add_run()
-    r2.text = '     %d questions' % count
-    r2.font.size, r2.font.name = Pt(15), 'Segoe UI'
-    r2.font.color.rgb = RGBColor.from_string(INK)
+left = [n for n in names if not n.startswith('Sheet 3')]
+right = [n for n in names if n.startswith('Sheet 3')]
+for col, group in enumerate((left, right)):
+    for i, name in enumerate(group):
+        idx, target = first_of[name]
+        count = sum(1 for r in man if r['sec'] == name and r['h'].startswith('Q'))
+        tb = text(toc, 0.6 + col * 7.0, 1.95 + i * 0.35, 6.0, 0.33, name, 14, True, BLUE)
+        tb.text_frame.word_wrap = False
+        tb.click_action.target_slide = target
+        r2 = tb.text_frame.paragraphs[0].add_run()
+        r2.text = '   %d questions' % count
+        r2.font.size, r2.font.name = Pt(12), 'Segoe UI'
+        r2.font.color.rgb = RGBColor.from_string(INK)
 
 prs.save(out)
 json.dump(sections, io.open(os.path.splitext(out)[0] + '.sections.json', 'w', encoding='utf-8'))

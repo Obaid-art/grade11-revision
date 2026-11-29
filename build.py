@@ -10,7 +10,7 @@ def rd(name):
 
 
 head, body = rd('head.html'), rd('body.html')
-js = NL.join(rd(n) for n in ('engine.js', 'content1.js', 'content2.js', 'boot.js'))
+js = NL.join(rd(n) for n in ('engine.js', 'content1.js', 'content2.js', 'content3.js', 'boot.js'))
 script = '<script>' + NL + '(()=>{' + NL + js + NL + '})();' + NL + '</script>' + NL
 
 # page.html is the published page (the host adds the outer skeleton).

@@ -59,7 +59,8 @@ const encoder = file => {
 
 const all = await ev('__film.list()');
 const only = ONLY ? new Set(ONLY.split(',')) : null;
-const mine = all.filter((x, i) => only ? only.has(x.id) : i % +WN === +WI);
+const prefix = process.env.IDPREFIX || '';          // record only the screens whose id starts with this
+const mine = all.filter(x => (!only || only.has(x.id)) && x.id.startsWith(prefix)).filter((x, i) => only ? true : i % +WN === +WI);
 const manifest = [];
 const t0 = Date.now(); let frames = 0;
 for (const sc of mine) {
@@ -90,7 +91,7 @@ for (const sc of mine) {
   manifest.push(rec);
   console.log(`${info.id}: ${rec.clips.length} clips, font ${info.fit.f}px, layout ${info.fit.mode}${info.fit.over ? '  ** DOES NOT FIT **' : ''}  (${Math.round((Date.now() - t0) / 1000)} s, ${frames} frames)`);
 }
-fs.writeFileSync(path.join(OUT, `manifest_${WI}.json`), JSON.stringify(manifest, null, 1));
+fs.writeFileSync(path.join(OUT, `manifest_${process.env.TAG || ''}${WI}.json`), JSON.stringify(manifest, null, 1));
 ws.close(); chrome.kill();
 await sleep(400);
 try { fs.rmSync(profile, { recursive: true, force: true }); } catch (e) { /* Chrome may still hold a file */ }
